@@ -12,7 +12,8 @@
   const UNITS = {
     u1: { n: 1, title: { en: 'Data representation', vi: 'Biểu diễn dữ liệu' }, ids: ['1.1-e6', '1.2-e7', '1.3-e7', '1.4-e4', '1.5-e3', '1.6-e4', '1.7-e5'] },
     u2: { n: 2, title: { en: 'Data transmission & encryption', vi: 'Truyền dữ liệu & mã hóa' }, ids: ['2.1-e1', '2.1-e6', '2.2-e5', '2.3-e1', '2.3-e7', '2.4-e5'] },
-    u3: { n: 3, title: { en: 'Algorithm design & problem-solving', vi: 'Thiết kế thuật toán & giải quyết vấn đề' }, ids: ['3.1-e2', '3.1-e6', '3.2-e2', '3.3-e2', '3.4-e1', '3.5-e4', '3.6-e6', '3.7-e5'] },
+    // u3 now uses the separate 60-minute paper; old links redirect there.
+    u3: { n: 3, title: { en: 'Algorithm design & problem-solving', vi: 'Thiết kế thuật toán & giải quyết vấn đề' }, moved: 'test-u3-60-minutes-en.html', ids: ['3.1-e2', '3.1-e6', '3.2-e2', '3.3-e2', '3.4-e1', '3.5-e4', '3.6-e6', '3.7-e5'] },
     u4: { n: 4, title: { en: 'Hardware', vi: 'Phần cứng' }, ids: ['4.1-e1', '4.2-e5', '4.3-e1', '4.4-e2', '4.5-e3', '4.6-e1', '4.7-e2', '4.8-e1', '4.9-e2', '4.10-e1', '4.11-e1'] },
     u5: { n: 5, title: { en: 'Software', vi: 'Phần mềm' }, ids: ['5.1-e1', '5.1-e6', '5.2-e1', '5.2-e4', '5.3-e1', '5.3-e5', '5.4-e1', '5.4-e4'] },
     u6: { n: 6, title: { en: 'Boolean logic', vi: 'Logic Boole' }, ids: ['6.1-e1', '6.1-e2', '6.1-e5', '6.1-e6', '6.2-e2', '6.2-e3'] }
@@ -114,6 +115,7 @@
   // ---------- load the unit ----------
   const unitKey = new URLSearchParams(location.search).get('unit');
   const unit = unitKey && Object.prototype.hasOwnProperty.call(UNITS, unitKey) ? UNITS[unitKey] : null;
+  if (unit && unit.moved) { location.replace(unit.moved); return; }
   const byId = new Map(Object.values(window.EXERCISES || {}).flat().map((e) => [e.id, e]));
   const qs = unit ? unit.ids.map((id) => byId.get(id)).filter(Boolean) : [];
   const KEY = 'igcse9_unit_test_' + unitKey + '_v1';
