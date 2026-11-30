@@ -18,6 +18,40 @@
     .lesson-plan .file { margin: .7rem 0 0; font-size: .85rem; color: var(--muted); }
     .note { background: #fff8e1; border: 1px solid #f5d27a; border-radius: var(--radius); padding: .8rem 1rem; margin: 1rem 0 2rem; }
     h2 { margin-top: 2rem; }
+    details.lesson-plan > summary, details.part > summary { cursor: pointer; list-style: none; }
+    details.lesson-plan > summary::-webkit-details-marker, details.part > summary::-webkit-details-marker { display: none; }
+    details.lesson-plan > summary::before, details.part > summary::before { content: "\25B8"; display: inline-block; width: 1.2rem; color: var(--muted); }
+    details.lesson-plan[open] > summary::before, details.part[open] > summary::before { content: "\25BE"; }
+    details.lesson-plan > summary h3, details.part > summary h2 { display: inline; }
+    details.lesson-plan[open] > summary { margin-bottom: .4rem; }
+    details.part { margin-top: 2rem; }
+    details.part > summary h2 { margin: 0; }
+    details.lesson-plan, details.part { scroll-margin-top: 1rem; }
+    .toolbar { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1rem; }
+    .toolbar button { font: inherit; font-size: .9rem; padding: .35rem .9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); cursor: pointer; }
+    .toolbar button:hover { background: #f0f4ff; }
+    .src { font-size: .9rem; color: var(--muted); }
+    .demo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin: .5rem 0 1rem; }
+    .demo pre { margin: 0; }
+    .mock .screen { height: 170px; display: flex; gap: 4px; padding: 4px; border: 2px solid #334155; border-radius: 6px; background: #f1f5f9; }
+    .mock .v { flex-direction: column; }
+    .mock .lay { flex: 1; display: flex; gap: 4px; padding: 3px; border: 2px dashed #2563eb; border-radius: 4px; }
+    .mock .grid2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border: 2px dashed #b45309; border-radius: 4px; }
+    .mock .w { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: .3rem; border-radius: 4px; font-size: .78rem; padding: 2px; text-align: center; }
+    .mock .lbl { background: #e2e8f0; color: #0f172a; }
+    .mock .inp { background: #fff; border: 1px solid #94a3b8; color: #64748b; }
+    .mock .btn { background: #64748b; color: #fff; }
+    .mock .n { font-size: .68rem; background: #b45309; color: #fff; border-radius: 999px; padding: 0 .35rem; }
+    .mock .cap { margin: .35rem 0 0; font-size: .85rem; color: var(--muted); }
+    .legend { font-size: .85rem; color: var(--muted); }
+    .lc { list-style: none; counter-reset: lc; padding: 0; margin: .6rem 0 1rem; }
+    .lc li { counter-increment: lc; position: relative; margin: 0 0 1.15rem; padding: .5rem .8rem .5rem 2.6rem; border: 1px solid var(--border); border-radius: 6px; background: #f8fafc; }
+    .lc li::before { content: counter(lc); position: absolute; left: .7rem; top: .55rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #334155; color: #fff; font-size: .8rem; line-height: 1.4rem; text-align: center; }
+    .lc li:not(:last-child)::after { content: "\2193"; position: absolute; left: 1.2rem; bottom: -1.2rem; color: #64748b; }
+    .lc li.loop { background: #eff6ff; border: 2px solid #2563eb; }
+    .lc li.loop span { display: block; margin-top: .2rem; font-size: .88rem; color: var(--muted); }
+    .legend span { display: inline-block; padding: 0 .4rem; border-radius: 3px; margin-right: .3rem; }
+    @media (max-width: 720px) { .demo { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -47,7 +81,13 @@
       </ul>
     </div>
 
-    <h2>1. Mục tiêu</h2>
+    <div class="toolbar">
+      <button type="button" data-toggle="open">Mở tất cả</button>
+      <button type="button" data-toggle="close">Đóng tất cả</button>
+    </div>
+
+    <details class="part" id="s1" open>
+      <summary><h2>1. Mục tiêu</h2></summary>
     <p>Hết buổi, học viên tự làm được:</p>
     <ul>
       <li>Tự khởi tạo một dự án Kivy: thư mục riêng, virtual environment, cài Kivy, <code>.gitignore</code>, chạy được file đầu tiên và commit.</li>
@@ -56,27 +96,32 @@
       <li>Xếp <code>Label</code>, <code>TextInput</code>, <code>Button</code> bằng <code>BoxLayout</code> (dọc, ngang, lồng nhau) và <code>GridLayout</code>.</li>
       <li>Gắn <code>on_release</code> của nút với một method của app; trong method, đọc <code>self.root.ids.&lt;id&gt;.text</code> và ghi kết quả ra nhãn.</li>
       <li>Giải thích chương trình hướng sự kiện (event-driven) khác chương trình console ở chỗ nào.</li>
+      <li>Kể đúng vòng đời của app (<code>run()</code> &rarr; <code>build()</code> &rarr; <code>on_start()</code> &rarr; vòng lặp sự kiện &rarr; <code>on_stop()</code>) và biết nên đặt code khởi tạo, code lưu dữ liệu ở method nào.</li>
     </ul>
+    </details>
 
-    <h2>2. Tiến trình buổi học (90 phút)</h2>
+    <details class="part" id="s2" open>
+      <summary><h2>2. Tiến trình buổi học (90 phút)</h2></summary>
     <table class="grade">
       <thead><tr><th>Thời gian</th><th>Hoạt động</th><th>Kết quả cần có</th></tr></thead>
       <tbody>
         <tr><td>0&ndash;8</td><td>Chữa bài về nhà bài 08: xem pull request học viên đã review, nhắc lại quy tắc commit nhỏ</td><td>Repo sẵn sàng</td></tr>
-        <tr><td>8&ndash;15</td><td>Mục 3.1: console và GUI, khái niệm sự kiện</td><td>Học viên nói được "chương trình chờ sự kiện" nghĩa là gì</td></tr>
-        <tr><td>15&ndash;27</td><td>Mục 3.2: khởi tạo dự án, những dòng code đầu tiên, đọc từng dòng</td><td>Mọi máy có dự án <code>kivy_09/</code> với venv, cửa sổ "Hello Kivy" chạy được, commit 1</td></tr>
-        <tr><td>27&ndash;42</td><td>Mục 3.3: cú pháp cơ bản, app đếm số viết bằng Python rồi viết lại bằng kv</td><td>Hai app đếm số chạy được; học viên chỉ ra được dòng nào trong kv tương ứng dòng nào trong Python; commit 2</td></tr>
-        <tr><td>42&ndash;52</td><td>Mục 3.4: app chào tên: đọc ô nhập, ghi nhãn qua <code>ids</code></td><td>App chào tên chạy được, commit 3</td></tr>
-        <tr><td>52&ndash;60</td><td>Mục 3.5: layout: BoxLayout lồng nhau, <code>size_hint</code>, GridLayout</td><td>Học viên tự đổi bố cục app chào tên sang dạng hàng ngang + nút ở dưới</td></tr>
-        <tr><td>60&ndash;84</td><td>Mục 3.6: thực hành app đổi dặm sang km, rồi phần mở rộng</td><td>App đổi đơn vị chạy đúng, commit 4; học viên nhanh làm thêm phần mở rộng</td></tr>
-        <tr><td>84&ndash;90</td><td>Câu hỏi cuối buổi (mục 5), giao bài về nhà</td><td>Mỗi học viên trả lời 3 câu hỏi</td></tr>
+        <tr><td>8&ndash;13</td><td><a href="#s3-1">Mục 3.1</a>: console và GUI, khái niệm sự kiện</td><td>Học viên nói được "chương trình chờ sự kiện" nghĩa là gì</td></tr>
+        <tr><td>13&ndash;25</td><td><a href="#s3-2">Mục 3.2</a>: khởi tạo dự án, những dòng code đầu tiên, đọc từng dòng</td><td>Mọi máy có dự án <code>kivy_09/</code> với venv, cửa sổ "Hello Kivy" chạy được, commit 1</td></tr>
+        <tr><td>25&ndash;29</td><td><a href="#s3-3">Mục 3.3</a>: vòng đời của app, demo in ra từng bước</td><td>Học viên kể đúng thứ tự <code>run()</code> &rarr; <code>build()</code> &rarr; <code>on_start()</code> &rarr; vòng lặp sự kiện &rarr; <code>on_stop()</code></td></tr>
+        <tr><td>29&ndash;45</td><td><a href="#s3-4">Mục 3.4</a>: cú pháp cơ bản, app đếm số viết bằng Python rồi viết lại bằng kv, thử thuộc tính tự cập nhật</td><td>Hai app đếm số chạy được; học viên chỉ ra được dòng nào trong kv tương ứng dòng nào trong Python; commit 2</td></tr>
+        <tr><td>45&ndash;53</td><td><a href="#s3-5">Mục 3.5</a>: app chào tên: đọc ô nhập, ghi nhãn qua <code>ids</code></td><td>App chào tên chạy được, commit 3</td></tr>
+        <tr><td>53&ndash;66</td><td><a href="#s3-6">Mục 3.6</a>: layout: BoxLayout ngang/dọc, lồng nhau, <code>size_hint</code>, GridLayout, bảng phân biệt</td><td>Học viên chọn đúng layout theo số chiều; app chào tên có form GridLayout + hàng nút, commit</td></tr>
+        <tr><td>66&ndash;84</td><td><a href="#s3-7">Mục 3.7</a>: thực hành app đổi dặm sang km, rồi phần mở rộng</td><td>App đổi đơn vị chạy đúng, commit 4; học viên nhanh làm thêm phần mở rộng</td></tr>
+        <tr><td>84&ndash;90</td><td><a href="#s6">Câu hỏi cuối buổi (mục 6)</a>, giao bài về nhà</td><td>Mỗi học viên trả lời 4 câu hỏi</td></tr>
       </tbody>
     </table>
+    </details>
 
     <h2>3. Nội dung chi tiết</h2>
 
-    <div class="lesson-plan">
-      <h3>3.1 &mdash; Từ console sang GUI (7 phút)</h3>
+    <details class="lesson-plan" id="s3-1">
+      <summary><h3>3.1 &mdash; Từ console sang GUI (5 phút)</h3></summary>
       <h4>Giảng</h4>
       <ul>
         <li>Chương trình console chạy từ trên xuống; <code>input()</code> <em>dừng</em> chương trình để chờ người dùng gõ.</li>
@@ -85,10 +130,10 @@
       </ul>
       <h4>Hỏi lớp</h4>
       <ul><li>"Trong chương trình menu ở bài 01, ai quyết định bước tiếp theo? Trong app máy tính bỏ túi trên điện thoại thì sao?"</li></ul>
-    </div>
+    </details>
 
-    <div class="lesson-plan">
-      <h3>3.2 &mdash; Khởi tạo dự án và những dòng code đầu tiên (12 phút)</h3>
+    <details class="lesson-plan" id="s3-2">
+      <summary><h3>3.2 &mdash; Khởi tạo dự án và những dòng code đầu tiên (12 phút)</h3></summary>
       <h4>Bước 1&ndash;5: tạo dự án (học viên làm trước buổi; trên lớp giáo viên chạy lại nhanh trên màn hình)</h4>
       <ol>
         <li>Trong terminal, đi vào repo của bài 08, tạo thư mục dự án và vào thư mục đó:
@@ -113,12 +158,13 @@ __pycache__/</code></pre></li>
     .venv/                  (không commit)
     .gitignore
     hello.py                mục 3.2
-    counter.py              mục 3.3a
-    counter_kv.py           mục 3.3b
+    lifecycle.py            mục 3.3
+    counter.py              mục 3.4a
+    counter_kv.py           mục 3.4b
     counter_app.kv
-    greet.py                mục 3.4
+    greet.py                mục 3.5
     greet_app.kv
-    convert_miles_km.py     mục 3.6
+    convert_miles_km.py     mục 3.7
     convert_miles_km.kv</code></pre>
 
       <h4>Bước 6: dòng code đầu tiên (live code, học viên gõ theo, chạy sau mỗi bước)</h4>
@@ -162,12 +208,86 @@ git status
 git commit -m "Create first Kivy app"</code></pre>
       <ul>
         <li><code>git status</code> trước khi commit: phải <em>không</em> thấy <code>.venv/</code> trong danh sách. Nếu thấy thì <code>.gitignore</code> đặt sai chỗ hoặc sai tên.</li>
-        <li>Mốc kiểm tra: mọi máy hiện được cửa sổ "Hello Kivy" và đã commit. Máy nào lỗi thì xử lý ngay (xem mục 4), không đi tiếp.</li>
+        <li>Mốc kiểm tra: mọi máy hiện được cửa sổ "Hello Kivy" và đã commit. Máy nào lỗi thì xử lý ngay (xem <a href="#s5">mục 5</a>), không đi tiếp.</li>
       </ul>
-    </div>
+    </details>
 
-    <div class="lesson-plan">
-      <h3>3.3 &mdash; Cú pháp cơ bản: Python và ngôn ngữ kv (15 phút)</h3>
+    <details class="lesson-plan" id="s3-3">
+      <summary><h3>3.3 &mdash; Vòng đời của app (App Life Cycle) (4 phút)</h3></summary>
+      <p>Trả lời câu hỏi: từ lúc gõ <code>python lifecycle.py</code> tới lúc đóng cửa sổ, Kivy gọi những gì, theo thứ tự nào, và mình nên đặt code ở đâu. Theo tài liệu Kivy (<a href="https://kivy.org/doc/stable/guide/basic.html" rel="noopener">Kivy Basics</a>, <a href="https://kivy.org/doc/stable/api-kivy.app.html" rel="noopener">API kivy.app</a>).</p>
+      <h4>Các bước</h4>
+      <ol class="lc">
+        <li><b>Python chạy file</b>: các dòng trước <code>run()</code> chạy như chương trình bình thường.</li>
+        <li><b><code>LifeCycleApp().run()</code></b>: tạo object app và khởi động app. Tài liệu gọi <code>run()</code> là điểm vào của app.</li>
+        <li><b>Tự nạp file kv</b> trùng tên app, nếu có (xem <a href="#s4-1">mục 4.1</a>). Tài liệu ghi rõ <code>build()</code> được gọi <em>sau</em> bước này.</li>
+        <li><b><code>build()</code></b>: chỉ gọi một lần. Widget được return là widget gốc, đặt vào cửa sổ.</li>
+        <li><b><code>on_start()</code></b>: sau khi <code>build()</code> xong, trước khi app bắt đầu chạy.</li>
+        <li class="loop"><b>Vòng lặp sự kiện</b>: chờ &rarr; có sự kiện (nhấn nút, gõ phím, đổi kích thước) &rarr; gọi method đã gắn &rarr; vẽ lại &rarr; chờ tiếp. App ở bước này gần như suốt thời gian chạy.<span>Trên điện thoại/tablet: người dùng chuyển sang app khác thì Kivy gọi <code>on_pause()</code>, quay lại thì gọi <code>on_resume()</code>.</span></li>
+        <li><b><code>on_stop()</code></b>: khi app kết thúc, tức là cửa sổ sắp đóng.</li>
+        <li><b>Các dòng sau <code>run()</code></b> mới chạy, rồi chương trình Python kết thúc.</li>
+      </ol>
+
+      <h4>Demo: in ra từng bước (hỏi lớp đoán thứ tự trước khi chạy)</h4>
+      <p class="file">kivy_09/lifecycle.py</p>
+<pre><code>from kivy.app import App
+from kivy.uix.button import Button
+
+
+class LifeCycleApp(App):
+    """Print a message at each stage so the order can be seen in the console."""
+
+    def build(self):
+        print("2. build: create the root widget")
+        self.title = "Life cycle"
+        button = Button(text="Click me, then close the window")
+        button.bind(on_release=self.handle_click)
+        return button
+
+    def on_start(self):
+        print("3. on_start: the screen is built, the event loop is about to start")
+
+    def handle_click(self, instance):
+        print("4. event: button released")
+
+    def on_stop(self):
+        print("5. on_stop: the window is closing, save data here")
+
+
+print("1. before run()")
+LifeCycleApp().run()
+print("6. after run(): back in normal Python")</code></pre>
+      <p>Nhấn nút vài lần rồi đóng cửa sổ bằng nút X. Output dự kiến (bỏ qua các dòng log <code>[INFO]</code> của Kivy):</p>
+<pre><code>1. before run()
+2. build: create the root widget
+3. on_start: the screen is built, the event loop is about to start
+4. event: button released
+4. event: button released
+5. on_stop: the window is closing, save data here
+6. after run(): back in normal Python</code></pre>
+
+      <h4>Method nào Kivy tự gọi, mình viết gì vào</h4>
+      <table class="grade">
+        <thead><tr><th>Method</th><th>Khi nào Kivy gọi</th><th>Thường dùng để</th></tr></thead>
+        <tbody>
+          <tr><td><code>build()</code></td><td>Một lần, sau khi tự nạp file kv</td><td>Tạo hoặc nạp giao diện, đặt <code>self.title</code>, <code>self.icon</code>; return widget gốc</td></tr>
+          <tr><td><code>on_start()</code></td><td>Sau <code>build()</code>, trước khi app bắt đầu chạy</td><td>Việc cần giao diện đã dựng xong, ví dụ đọc dữ liệu từ file rồi hiện lên nhãn</td></tr>
+          <tr><td><code>on_stop()</code></td><td>Khi app kết thúc, cửa sổ sắp đóng</td><td>Lưu dữ liệu ra file (nối bài 02)</td></tr>
+          <tr><td><code>on_pause()</code></td><td>Điện thoại/tablet: người dùng chuyển sang app khác</td><td>Lưu dữ liệu. Return <code>True</code> để app "ngủ" chờ quay lại (mặc định từ Kivy 1.10.0); return <code>False</code> thì app bị dừng và <code>on_stop()</code> được gọi</td></tr>
+          <tr><td><code>on_resume()</code></td><td>Quay lại app sau khi pause</td><td>Khôi phục những gì cần</td></tr>
+        </tbody>
+      </table>
+      <h4>Nhấn mạnh</h4>
+      <ul>
+        <li>Không tự gọi các method này. Chỉ cần override trong class app (bài 06), Kivy gọi đúng lúc, giống cách <code>handle_click</code> được gọi khi có sự kiện.</li>
+        <li><code>print</code> ở đầu mỗi method là cách nhanh nhất để thấy method có được gọi không, và gọi lúc nào. Dùng lại khi debug (bài 07).</li>
+        <li>Tài liệu cảnh báo: sau <code>on_pause()</code> có thể không bao giờ có <code>on_resume()</code>, vì hệ điều hành có thể tắt app. Vì vậy dữ liệu quan trọng phải lưu ở cả <code>on_pause()</code> và <code>on_stop()</code>.</li>
+        <li>Muốn thoát app từ code, ví dụ nút Quit: gọi <code>self.stop()</code> trong Python, hoặc <code>on_release: app.stop()</code> trong kv.</li>
+        <li>Ví dụ trong tài liệu đặt <code>MyApp().run()</code> dưới <code>if __name__ == "__main__":</code>. Bài này viết thẳng cho gọn; khi cần <code>import</code> file app để viết test (bài 07) thì thêm dòng này để app không tự chạy lúc import.</li>
+      </ul>
+    </details>
+
+    <details class="lesson-plan" id="s3-4">
+      <summary><h3>3.4 &mdash; Cú pháp cơ bản: Python và ngôn ngữ kv (16 phút)</h3></summary>
       <h4>a) Dựng giao diện bằng Python: app đếm số lần nhấn</h4>
       <p>Viết bằng Python trước để học viên thấy widget là object bình thường. Sau đó viết lại bằng kv cho gọn.</p>
       <p class="file">kivy_09/counter.py</p>
@@ -263,12 +383,20 @@ CounterKvApp().run()</code></pre>
           <tr><td>Tham số của method xử lý</td><td><code>handle_click(self, instance)</code></td><td><code>handle_click(self)</code>, vì tự gọi trong kv nên chỉ truyền thứ mình muốn</td></tr>
         </tbody>
       </table>
-      <h4>Học viên tự làm (3 phút), rồi commit</h4>
+      <h4>c) Thử nhanh: giá trị thuộc tính là biểu thức Python và tự cập nhật (3 phút)</h4>
+      <p>Theo tài liệu Kivy, giá trị sau dấu <code>:</code> được tính như một biểu thức Python, và Kivy theo dõi mọi thuộc tính dùng trong biểu thức đó: thuộc tính kia đổi thì giá trị được tính lại. Sửa <code>counter_app.kv</code>, thêm nhãn này vào cuối:</p>
+<pre><code>    Label:
+        text: "Clicked " + count_label.text + " times"</code></pre>
+      <ul>
+        <li>Nhấn nút: nhãn mới tự đổi theo mà không cần thêm dòng Python nào, vì biểu thức có dùng <code>count_label.text</code>.</li>
+        <li>Trong kv, <code>id</code> dùng trực tiếp như tên biến (<code>count_label.text</code>) ở bên trong cùng file. Từ Python thì vẫn phải đi qua <code>self.root.ids</code>.</li>
+      </ul>
+      <h4>Nếu còn thời gian (hoặc làm ở nhà), rồi commit</h4>
       <ul><li>Thêm nút "Reset" đưa số đếm về 0 cho bản kv: một widget <code>Button</code> mới, một method <code>handle_reset</code>.</li></ul>
-    </div>
+    </details>
 
-    <div class="lesson-plan">
-      <h3>3.4 &mdash; App chào tên: đọc ô nhập, ghi nhãn qua ids (10 phút)</h3>
+    <details class="lesson-plan" id="s3-5">
+      <summary><h3>3.5 &mdash; App chào tên: đọc ô nhập, ghi nhãn qua ids (8 phút)</h3></summary>
       <h4>Live code: app chào tên</h4>
       <p class="file">kivy_09/greet_app.kv</p>
 <pre><code>BoxLayout:
@@ -316,25 +444,56 @@ GreetApp().run()</code></pre>
         <li><code>on_release</code> (khi thả chuột) và <code>on_press</code> (khi vừa nhấn) đều được; dùng <code>on_release</code> để người dùng còn kéo chuột ra ngoài mà hủy được.</li>
         <li>Khi đã gọi <code>Builder.load_file</code>, đặt tên file <code>.kv</code> <em>khác</em> tên mà Kivy tự nạp (tên class bỏ đuôi <code>App</code>, viết thường: <code>GreetApp</code> &rarr; <code>greet.kv</code>). Trùng tên thì file bị nạp hai lần và Kivy in cảnh báo. Vì vậy ví dụ dùng <code>greet_app.kv</code>.</li>
       </ul>
-    </div>
+    </details>
 
-    <div class="lesson-plan">
-      <h3>3.5 &mdash; Layout: BoxLayout lồng nhau, size_hint, GridLayout (8 phút)</h3>
-      <h4>Giảng kèm demo trên app chào tên</h4>
-      <ul>
-        <li><code>BoxLayout</code> xếp widget thành một hàng (<code>orientation: "horizontal"</code>, mặc định) hoặc một cột (<code>"vertical"</code>).</li>
-        <li>Lồng BoxLayout ngang trong BoxLayout dọc để có một hàng "nhãn + ô nhập".</li>
-        <li><code>size_hint_y</code> là tỷ lệ chiều cao so với các widget cùng cấp. Mặc định mọi widget bằng nhau.</li>
-        <li><code>GridLayout</code> xếp theo lưới, phải khai báo <code>cols</code> (hoặc <code>rows</code>); hợp với form nhiều hàng "nhãn + ô nhập".</li>
-      </ul>
+    <details class="lesson-plan" id="s3-6">
+      <summary><h3>3.6 &mdash; Layout: BoxLayout, size_hint, GridLayout (13 phút)</h3></summary>
+      <p><strong>Layout</strong> là widget dùng để chứa các widget khác. Nó quyết định widget con nằm ở đâu và to bao nhiêu. Học viên tự đặt toạ độ từng widget thì giao diện vỡ khi đổi kích thước cửa sổ; layout làm việc đó tự động.</p>
+      <p class="legend">Chú thích hình minh hoạ: <span class="mock"><span class="w lbl" style="display:inline-flex">Label</span></span> <span class="mock"><span class="w inp" style="display:inline-flex">TextInput</span></span> <span class="mock"><span class="w btn" style="display:inline-flex">Button</span></span>; viền nét đứt xanh là một BoxLayout lồng bên trong, viền nét đứt nâu là GridLayout. Hình vẽ bằng HTML, chỉ thể hiện vị trí và tỷ lệ, không phải giao diện thật của Kivy.</p>
+
+      <h4>Bước 1 (2 phút) &mdash; BoxLayout: xếp theo một chiều</h4>
+      <div class="demo">
+<pre><code>BoxLayout:
+    Button:
+        text: "A"
+    Button:
+        text: "B"
+    Button:
+        text: "C"</code></pre>
+        <div class="mock">
+          <div class="screen"><div class="w btn">A</div><div class="w btn">B</div><div class="w btn">C</div></div>
+          <p class="cap">Không khai báo <code>orientation</code> thì mặc định là <code>"horizontal"</code>: xếp thành <b>một hàng</b>, chia đều chiều ngang.</p>
+        </div>
+      </div>
+      <div class="demo">
+<pre><code>BoxLayout:
+    orientation: "vertical"
+    Button:
+        text: "A"
+    Button:
+        text: "B"
+    Button:
+        text: "C"</code></pre>
+        <div class="mock">
+          <div class="screen v"><div class="w btn">A</div><div class="w btn">B</div><div class="w btn">C</div></div>
+          <p class="cap">Thêm một dòng <code>orientation: "vertical"</code>: xếp thành <b>một cột</b>, chia đều chiều dọc. Thứ tự viết là thứ tự từ trên xuống.</p>
+        </div>
+      </div>
+      <ul><li>Cho học viên đổi qua lại hai giá trị <code>orientation</code> và chạy lại: chỉ một dòng mà bố cục xoay hẳn 90 độ.</li></ul>
+
+      <h4>Bước 2 (3 phút) &mdash; Lồng BoxLayout và size_hint</h4>
+      <p>BoxLayout chỉ xếp được một chiều. Muốn một cột có hàng "nhãn + ô nhập" ở trên thì đặt một BoxLayout ngang <em>bên trong</em> BoxLayout dọc.</p>
+      <div class="demo">
 <pre><code>BoxLayout:
     orientation: "vertical"
     BoxLayout:
         Label:
             text: "Name"
+            size_hint_x: 0.3
         TextInput:
             id: input_name
             multiline: False
+            size_hint_x: 0.7
     Label:
         id: output_label
         text: "Enter your name"
@@ -342,12 +501,135 @@ GreetApp().run()</code></pre>
         text: "Greet"
         size_hint_y: 0.5
         on_release: app.handle_greet()</code></pre>
-      <h4>Học viên tự làm (3 phút)</h4>
-      <ul><li>Đổi app chào tên thành form 2 hàng (Tên, Tuổi) bằng <code>GridLayout</code> với <code>cols: 2</code>, nút và nhãn kết quả ở dưới.</li></ul>
-    </div>
+        <div class="mock">
+          <div class="screen v">
+            <div class="lay"><div class="w lbl" style="flex:3">Name</div><div class="w inp" style="flex:7">input_name</div></div>
+            <div class="w lbl">Enter your name</div>
+            <div class="w btn" style="flex:.5">Greet</div>
+          </div>
+          <p class="cap">Hàng trên là BoxLayout ngang lồng bên trong (viền xanh). Trong hàng đó nhãn và ô nhập chia ngang theo tỷ lệ 3 : 7. Nút thấp bằng một nửa hai hàng kia.</p>
+        </div>
+      </div>
+      <ul>
+        <li><code>size_hint</code> là <b>tỷ lệ so với các widget cùng cấp</b>, không phải số pixel. Mặc định mọi widget có <code>size_hint</code> là 1, nên chia đều.</li>
+        <li><code>size_hint_x</code> chỉnh chiều ngang, dùng trong layout ngang; <code>size_hint_y</code> chỉnh chiều dọc, dùng trong layout dọc. Ví dụ: <code>size_hint_y: 0.5</code> so với 1 của hai widget còn lại nghĩa là nút cao bằng một nửa mỗi widget kia.</li>
+        <li>Sai lầm hay gặp: đặt <code>size_hint_x</code> cho widget trong layout <em>dọc</em> rồi thắc mắc chiều cao không đổi.</li>
+      </ul>
+      <p>Khi cần kích thước cố định (nút luôn cao 50 pixel dù phóng to cửa sổ), tắt tỷ lệ bằng <code>None</code> rồi đặt kích thước:</p>
+      <div class="demo">
+<pre><code>BoxLayout:
+    orientation: "vertical"
+    Label:
+        text: "Result"
+    Button:
+        text: "Greet"
+        size_hint_y: None
+        height: 50</code></pre>
+        <div class="mock">
+          <div class="screen v"><div class="w lbl">Result</div><div class="w btn" style="flex:0 0 38px">Greet (cao cố định)</div></div>
+          <p class="cap">Nút giữ nguyên chiều cao 50; phần còn lại thuộc về nhãn. Phóng to cửa sổ thì chỉ nhãn giãn ra.</p>
+        </div>
+      </div>
 
-    <div class="lesson-plan">
-      <h3>3.6 &mdash; Thực hành: app đổi dặm sang km (24 phút)</h3>
+      <h4>Bước 3 (3 phút) &mdash; GridLayout: xếp theo lưới hai chiều</h4>
+      <div class="demo">
+<pre><code>GridLayout:
+    cols: 2
+    Label:
+        text: "Name"
+    TextInput:
+        id: input_name
+    Label:
+        text: "Age"
+    TextInput:
+        id: input_age
+    Label:
+        text: "Email"
+    TextInput:
+        id: input_email</code></pre>
+        <div class="mock">
+          <div class="screen"><div class="grid2">
+            <div class="w lbl"><span class="n">1</span>Name</div><div class="w inp"><span class="n">2</span>input_name</div>
+            <div class="w lbl"><span class="n">3</span>Age</div><div class="w inp"><span class="n">4</span>input_age</div>
+            <div class="w lbl"><span class="n">5</span>Email</div><div class="w inp"><span class="n">6</span>input_email</div>
+          </div></div>
+          <p class="cap">Số màu nâu là thứ tự viết trong file kv. GridLayout điền <b>từ trái sang phải</b>; đủ <code>cols</code> ô thì <b>xuống hàng mới</b>. Không cần viết từng hàng.</p>
+        </div>
+      </div>
+      <ul>
+        <li>Bắt buộc khai báo <code>cols</code> (hoặc <code>rows</code>). Thiếu thì Kivy báo lỗi ngay khi chạy.</li>
+        <li>Muốn thêm một hàng: chỉ cần viết thêm 2 widget. Thứ tự viết sai (ví dụ hai Label liền nhau) thì nhãn và ô nhập bị lệch cột.</li>
+        <li>So với cách dùng BoxLayout lồng nhau: form 3 hàng sẽ phải viết 1 BoxLayout dọc chứa 3 BoxLayout ngang, dài gấp đôi, và cột chỉ thẳng hàng nếu mọi hàng dùng cùng tỷ lệ.</li>
+      </ul>
+
+      <h4>Phân biệt nhanh</h4>
+      <table class="grade">
+        <thead><tr><th></th><th>BoxLayout</th><th>GridLayout</th></tr></thead>
+        <tbody>
+          <tr><td>Xếp theo</td><td>Một chiều: một hàng hoặc một cột</td><td>Hai chiều: lưới hàng &times; cột</td></tr>
+          <tr><td>Thuộc tính chính</td><td><code>orientation: "horizontal"</code> (mặc định) / <code>"vertical"</code></td><td><code>cols</code> hoặc <code>rows</code> (bắt buộc)</td></tr>
+          <tr><td>Thứ tự widget con</td><td>Trái sang phải, hoặc trên xuống dưới</td><td>Trái sang phải, hết <code>cols</code> ô thì xuống hàng</td></tr>
+          <tr><td>Dùng khi</td><td>Khung chính của màn hình; thanh nút; một hàng "nhãn + ô nhập"</td><td>Form nhiều hàng có cột thẳng nhau; bàn phím số; bảng nút đều nhau</td></tr>
+          <tr><td>size_hint</td><td>Chia tỷ lệ theo chiều đang xếp</td><td>Thường để mặc định cho các ô đều nhau</td></tr>
+        </tbody>
+      </table>
+      <p>Quy tắc chọn: <b>đếm số chiều</b>. Chỉ một hàng hoặc một cột thì dùng BoxLayout. Có cả hàng lẫn cột thẳng nhau thì dùng GridLayout. Màn hình thật thường là BoxLayout dọc làm khung, bên trong chứa GridLayout và BoxLayout ngang.</p>
+
+      <h4>Học viên tự làm (5 phút)</h4>
+      <p>Đổi app chào tên (<a href="#s3-5">mục 3.5</a>) thành: form 2 hàng Name, Age bằng <code>GridLayout</code>; một hàng 2 nút Greet và Clear; nhãn kết quả ở dưới. Nhãn in <code>Hello &lt;name&gt;, you are &lt;age&gt;</code>; nút Clear xoá hai ô và đặt lại nhãn.</p>
+      <h4>Lời giải tham khảo (chiếu sau khi học viên đã làm)</h4>
+      <div class="demo">
+<pre><code>BoxLayout:
+    orientation: "vertical"
+    GridLayout:
+        cols: 2
+        Label:
+            text: "Name"
+        TextInput:
+            id: input_name
+            multiline: False
+        Label:
+            text: "Age"
+        TextInput:
+            id: input_age
+            multiline: False
+            input_filter: "int"
+    BoxLayout:
+        size_hint_y: 0.5
+        Button:
+            text: "Greet"
+            on_release: app.handle_greet()
+        Button:
+            text: "Clear"
+            on_release: app.handle_clear()
+    Label:
+        id: output_label
+        text: "Enter your name and age"</code></pre>
+        <div class="mock">
+          <div class="screen v" style="height:220px">
+            <div class="grid2"><div class="w lbl">Name</div><div class="w inp">input_name</div><div class="w lbl">Age</div><div class="w inp">input_age</div></div>
+            <div class="lay" style="flex:.5"><div class="w btn">Greet</div><div class="w btn">Clear</div></div>
+            <div class="w lbl">Enter your name and age</div>
+          </div>
+          <p class="cap">Khung BoxLayout dọc chứa ba phần: GridLayout form (viền nâu), BoxLayout ngang chứa hai nút (viền xanh, thấp bằng một nửa), nhãn kết quả.</p>
+        </div>
+      </div>
+      <p class="file">Thêm vào greet.py</p>
+<pre><code>    def handle_greet(self):
+        """Called by the Greet button."""
+        name = self.root.ids.input_name.text
+        age = self.root.ids.input_age.text
+        self.root.ids.output_label.text = f"Hello {name}, you are {age}"
+
+    def handle_clear(self):
+        """Called by the Clear button: empty both boxes and reset the label."""
+        self.root.ids.input_name.text = ""
+        self.root.ids.input_age.text = ""
+        self.root.ids.output_label.text = "Enter your name and age"</code></pre>
+    </details>
+
+    <details class="lesson-plan" id="s3-7">
+      <summary><h3>3.7 &mdash; Thực hành: app đổi dặm sang km (18 phút)</h3></summary>
       <h4>Đề</h4>
       <p>Người dùng nhập số dặm, nhấn <b>Convert</b>, nhãn hiện số km (1 dặm = 1.609344 km), làm tròn 3 chữ số thập phân.</p>
       <h4>Các bước (giáo viên chỉ gợi ý hướng, không đưa code ngay)</h4>
@@ -404,9 +686,126 @@ MilesConverterApp().run()</code></pre>
         <li>Hai nút <b>+1</b> và <b>&minus;1</b> tăng giảm số dặm trong ô: một method <code>handle_increment(self, change)</code>, gọi bằng <code>app.handle_increment(1)</code> và <code>app.handle_increment(-1)</code>.</li>
         <li>Bắt <code>ValueError</code> trong <code>handle_convert</code>, hiện "Enter a number" trên nhãn thay vì crash.</li>
       </ul>
-    </div>
+    </details>
 
-    <h2>4. Lỗi hay gặp và cách xử lý</h2>
+    <h2>4. Tham khảo: ngôn ngữ kv cơ bản</h2>
+    <p class="src">Tóm tắt các phần cơ bản trong hướng dẫn chính thức <a href="https://kivy.org/doc/stable/guide/lang.html" rel="noopener">Kivy &middot; Programming Guide &middot; Kv language</a>. Dùng để học viên tra cứu sau buổi; trên lớp giáo viên chọn 1&ndash;2 mục nếu còn thời gian.</p>
+
+    <details class="lesson-plan" id="s4-1">
+      <summary><h3>4.1 &mdash; Hai cách nạp file kv</h3></summary>
+      <h4>Cách 1: tự nạp theo tên app (không cần Builder)</h4>
+      <ul>
+        <li>Kivy tìm file <code>.kv</code> trùng tên class app viết thường, bỏ đuôi <code>App</code>. Tài liệu lấy ví dụ <code>MyApp</code> &rarr; <code>my.kv</code>.</li>
+        <li>Nếu file đó có widget gốc thì widget gốc được gắn vào <code>app.root</code>; không cần viết <code>build()</code>.</li>
+      </ul>
+      <p class="file">kivy_09/greet_auto.py, đi cùng file kivy_09/greetauto.kv (chép nội dung từ greet_app.kv)</p>
+<pre><code>from kivy.app import App
+
+
+class GreetAutoApp(App):
+    """greetauto.kv is loaded automatically because of the class name."""
+
+    def handle_greet(self):
+        name = self.root.ids.input_name.text
+        self.root.ids.output_label.text = f"Hello {name}"
+
+
+GreetAutoApp().run()</code></pre>
+      <h4>Cách 2: nạp bằng Builder (cách dùng trong bài này)</h4>
+      <ul>
+        <li><code>Builder.load_file("ten_file.kv")</code> hoặc <code>Builder.load_string(chuoi_kv)</code>. Nếu nội dung có widget gốc thì hàm trả về widget đó.</li>
+        <li>Ưu điểm: đặt tên file tuỳ ý, đọc code là biết file nào được nạp. Nhớ đừng để trùng với tên tự nạp ở cách 1 (xem <a href="#s3-5">mục 3.5</a>).</li>
+      </ul>
+    </details>
+
+    <details class="lesson-plan" id="s4-2">
+      <summary><h3>4.2 &mdash; Quy tắc gốc và quy tắc class</h3></summary>
+      <ul>
+        <li>Một file kv gồm các <em>quy tắc</em> (rule). Có tối đa <strong>một quy tắc gốc</strong> và bao nhiêu quy tắc class cũng được.</li>
+        <li><strong>Quy tắc gốc</strong>: tên class widget viết sát lề trái, theo sau là dấu <code>:</code>, ví dụ <code>BoxLayout:</code>. Đây là widget gốc của app. Mọi ví dụ trong bài 09 chỉ dùng loại này.</li>
+        <li><strong>Quy tắc class</strong>: tên class trong ngoặc nhọn, ví dụ <code>&lt;MyWidget&gt;:</code>. Quy tắc áp dụng cho <em>mọi</em> widget thuộc class đó. Sẽ dùng khi tự viết class widget trong Python, ở các bài sau.</li>
+        <li>Nhiều class dùng chung một quy tắc: <code>&lt;MyFirstWidget,MySecondWidget&gt;:</code>.</li>
+      </ul>
+    </details>
+
+    <details class="lesson-plan" id="s4-3">
+      <summary><h3>4.3 &mdash; Từ khoá app, root, self và args</h3></summary>
+      <table class="grade">
+        <thead><tr><th>Từ khoá</th><th>Nghĩa (theo tài liệu Kivy)</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><code>app</code></td><td>Luôn là object app đang chạy</td><td><code>on_release: app.handle_greet()</code></td></tr>
+          <tr><td><code>root</code></td><td>Widget gốc của quy tắc đang viết</td><td><code>on_release: print(root.orientation)</code></td></tr>
+          <tr><td><code>self</code></td><td>Luôn là chính widget đang viết</td><td><code>on_release: print(self.text)</code></td></tr>
+          <tr><td><code>args</code></td><td>Chỉ có trong sự kiện: các giá trị sự kiện gửi kèm</td><td><code>on_focus: print(args)</code> trên một <code>TextInput</code></td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details class="lesson-plan" id="s4-4">
+      <summary><h3>4.4 &mdash; Thuộc tính: giá trị là biểu thức Python</h3></summary>
+      <ul>
+        <li>Viết <code>tên: giá trị</code> dưới widget. Giá trị được tính như một biểu thức Python: <code>font_size: 24 * 2</code>, <code>text: "Total: " + str(10)</code>.</li>
+        <li>Mọi thuộc tính được dùng trong biểu thức đều được theo dõi, đổi thì biểu thức tính lại. Ví dụ trong tài liệu: <code>cols: len(root.data)</code> tự cập nhật khi <code>data</code> đổi. Ví dụ trong bài: <a href="#s3-4">mục 3.4c</a>.</li>
+        <li>Quy ước của tài liệu: tên widget viết hoa chữ đầu (<code>Label</code>), tên thuộc tính viết thường (<code>font_size</code>).</li>
+      </ul>
+    </details>
+
+    <details class="lesson-plan" id="s4-5">
+      <summary><h3>4.5 &mdash; Sự kiện</h3></summary>
+      <ul>
+        <li>Cú pháp <code>on_&lt;tên sự kiện&gt;: &lt;lệnh Python&gt;</code>: <code>on_press</code>, <code>on_release</code> cho <code>Button</code>; <code>on_text</code>, <code>on_focus</code> cho <code>TextInput</code>.</li>
+        <li>Nhiều lệnh trên một dòng thì ngăn bằng dấu <code>;</code>. Ví dụ dựa theo tài liệu:
+<pre><code>    Button:
+        text: "Greet"
+        on_release: app.handle_greet(); self.text = "Again"</code></pre></li>
+        <li>Lời khuyên của tài liệu: giữ logic trong file <code>.py</code>, file <code>.kv</code> chỉ gọi method. Lệnh trong kv nên ngắn.</li>
+      </ul>
+    </details>
+
+    <details class="lesson-plan" id="s4-6">
+      <summary><h3>4.6 &mdash; id và ids</h3></summary>
+      <ul>
+        <li><code>id: input_name</code>, <strong>không</strong> có dấu nháy (tài liệu cảnh báo riêng điểm này).</li>
+        <li>Trong kv, <code>id</code> dùng như tên biến, nhưng chỉ trong quy tắc nơi nó được khai báo.</li>
+        <li>Từ Python, các <code>id</code> nằm trong dictionary <code>ids</code> của widget gốc. Hai cách viết tương đương:
+<pre><code>self.root.ids.input_name.text
+self.root.ids["input_name"].text</code></pre></li>
+        <li>Tài liệu dùng <code>self.ids</code> vì ví dụ viết bên trong một class widget. Trong bài này method nằm trong class App, nên đi qua <code>self.root.ids</code>.</li>
+      </ul>
+    </details>
+
+    <details class="lesson-plan" id="s4-7">
+      <summary><h3>4.7 &mdash; Chỉ thị #:set và #:import</h3></summary>
+      <ul>
+        <li>Dòng bắt đầu bằng <code>#:</code> là chỉ thị, không phải chú thích.</li>
+        <li><code>#:set tên giá_trị</code> tương đương <code>tên = giá_trị</code> trong Python. Hợp để đặt một hằng số dùng nhiều chỗ:
+<pre><code>#:set big_font 32
+BoxLayout:
+    Label:
+        text: "Total"
+        font_size: big_font</code></pre></li>
+        <li><code>#:import tên x.y.z</code> tương đương <code>from x.y import z as tên</code>. Ví dụ trong tài liệu: <code>#:import isdir os.path.isdir</code>.</li>
+      </ul>
+    </details>
+
+    <details class="lesson-plan" id="s4-8">
+      <summary><h3>4.8 &mdash; Đọc thêm: lớp động cho các nút cùng kiểu</h3></summary>
+      <ul>
+        <li><code>&lt;BigButton@Button&gt;:</code> tạo class mới <code>BigButton</code> kế thừa <code>Button</code> ngay trong kv, không cần Python. Mọi <code>BigButton</code> có chung thuộc tính.</li>
+      </ul>
+<pre><code>&lt;BigButton@Button&gt;:
+    font_size: 32
+
+BoxLayout:
+    BigButton:
+        text: "+1"
+    BigButton:
+        text: "-1"</code></pre>
+      <ul><li>Dùng được ngay cho phần mở rộng nút +1/&minus;1 ở <a href="#s3-7">mục 3.7</a>.</li></ul>
+    </details>
+
+    <details class="part" id="s5">
+      <summary><h2>5. Lỗi hay gặp và cách xử lý</h2></summary>
     <table class="grade">
       <thead><tr><th>Triệu chứng</th><th>Nguyên nhân thường gặp</th><th>Cách xử lý</th></tr></thead>
       <tbody>
@@ -415,22 +814,29 @@ MilesConverterApp().run()</code></pre>
         <tr><td><code>ParserException</code> khi chạy</td><td>Thụt lề sai trong <code>.kv</code>, thiếu dấu <code>:</code>, trộn tab và dấu cách</td><td>Đọc số dòng trong thông báo lỗi; dùng 4 dấu cách, widget con thụt sâu hơn cha</td></tr>
         <tr><td><code>AttributeError</code> khi truy cập <code>self.root.ids...</code></td><td>Gõ sai tên <code>id</code>, hoặc widget chưa đặt <code>id</code></td><td>So từng chữ giữa <code>.kv</code> và Python</td></tr>
         <tr><td>Nhấn nút không có gì xảy ra</td><td>Trong <code>.kv</code> viết <code>app.handle_convert</code> thiếu <code>()</code>, hoặc tên method trong <code>.kv</code> khác trong Python</td><td>Thêm <code>print</code> đầu method để biết method có được gọi không, hoặc đặt breakpoint (bài 07)</td></tr>
-        <tr><td>Cảnh báo file <code>.kv</code> được nạp nhiều lần, giao diện lạ</td><td>Tên file trùng tên Kivy tự nạp và còn gọi <code>Builder.load_file</code></td><td>Đổi tên file <code>.kv</code> (xem mục 3.4)</td></tr>
+        <tr><td>Cảnh báo file <code>.kv</code> được nạp nhiều lần, giao diện lạ</td><td>Tên file trùng tên Kivy tự nạp và còn gọi <code>Builder.load_file</code></td><td>Đổi tên file <code>.kv</code> (xem <a href="#s3-5">mục 3.5</a>)</td></tr>
         <tr><td><code>TypeError</code> khi nhấn nút ở app viết bằng Python</td><td>Viết <code>bind(on_release=self.handle_click())</code> có <code>()</code>, hoặc method thiếu tham số <code>instance</code></td><td>Truyền tên method không có <code>()</code>; khai báo <code>def handle_click(self, instance)</code></td></tr>
+        <tr><td>Lỗi GridLayout ngay khi chạy, báo cần <code>cols</code> hoặc <code>rows</code></td><td>Khai báo <code>GridLayout:</code> mà quên <code>cols</code></td><td>Thêm <code>cols: 2</code> (hoặc số cột cần có)</td></tr>
+        <tr><td><code>size_hint</code> không có tác dụng</td><td>Dùng sai chiều: <code>size_hint_x</code> trong layout dọc, hoặc đặt <code>height</code> mà chưa có <code>size_hint_y: None</code></td><td>Layout dọc chỉnh <code>size_hint_y</code>; muốn kích thước cố định thì <code>size_hint_y: None</code> rồi mới <code>height</code></td></tr>
         <tr><td><code>FileNotFoundError</code> hoặc không thấy file <code>.kv</code></td><td>Chạy chương trình từ thư mục khác</td><td>Đặt thư mục làm việc của IDE là <code>kivy_09/</code></td></tr>
         <tr><td><code>ValueError: could not convert string to float</code></td><td>Ô nhập trống</td><td>Ghi nhận, xử lý ở bài 10 (hoặc phần mở rộng)</td></tr>
       </tbody>
     </table>
+    </details>
 
-    <h2>5. Câu hỏi cuối buổi</h2>
+    <details class="part" id="s6">
+      <summary><h2>6. Câu hỏi cuối buổi</h2></summary>
     <ol>
       <li>Khi nhấn nút Convert, liệt kê theo thứ tự những gì xảy ra, từ file <code>.kv</code> tới dòng code Python cập nhật nhãn.</li>
       <li>Một widget có <code>id: output_label</code> trong <code>.kv</code>. Viết dòng Python đổi chữ của nó thành <code>"Done"</code>.</li>
       <li>Cần một form 3 hàng, mỗi hàng một nhãn và một ô nhập. Dùng layout nào, khai báo thuộc tính gì?</li>
+      <li>App cần lưu danh sách ra file khi người dùng đóng cửa sổ. Viết code lưu ở method nào? Còn đọc file lên giao diện lúc mở app?</li>
     </ol>
-    <p>Đáp án gợi ý: (1) <code>on_release</code> &rarr; <code>app.handle_convert()</code> &rarr; đọc <code>ids.input_miles.text</code> &rarr; tính &rarr; gán <code>ids.output_label.text</code>. (2) <code>self.root.ids.output_label.text = "Done"</code>. (3) <code>GridLayout</code> với <code>cols: 2</code>.</p>
+    <p>Đáp án gợi ý: (1) <code>on_release</code> &rarr; <code>app.handle_convert()</code> &rarr; đọc <code>ids.input_miles.text</code> &rarr; tính &rarr; gán <code>ids.output_label.text</code>. (2) <code>self.root.ids.output_label.text = "Done"</code>. (3) <code>GridLayout</code> với <code>cols: 2</code>. (4) Lưu trong <code>on_stop()</code>; đọc trong <code>on_start()</code> (hoặc trong <code>build()</code> sau khi tạo giao diện).</p>
+    </details>
 
-    <h2>6. Bài về nhà</h2>
+    <details class="part" id="s7">
+      <summary><h2>7. Bài về nhà</h2></summary>
     <ul>
       <li>App nhỏ tự chọn có <strong>ít nhất 2 ô nhập và 2 nút</strong>, ví dụ:
         <ul>
@@ -441,11 +847,30 @@ MilesConverterApp().run()</code></pre>
       <li>Yêu cầu: giao diện trong file <code>.kv</code>; mỗi nút gọi một method riêng; hằng số viết hoa; ít nhất 3 commit có message rõ ràng.</li>
       <li>Nộp link repo (hoặc pull request) trước buổi 10. Buổi 10 sẽ dùng chính app này để thêm phần kiểm tra input.</li>
     </ul>
+    </details>
+
   </main>
 
   <footer class="site-footer">
     <div class="container">&copy; <span id="year"></span> ITS ICT</div>
   </footer>
   <script src="../../assets/js/main.js"></script>
+  <script>
+    // Mở/đóng các mục thu gọn; mở mục được trỏ tới bằng #hash; mở hết khi in.
+    (function () {
+      const all = () => document.querySelectorAll('main details');
+      document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+        const open = b.dataset.toggle === 'open';
+        all().forEach(d => { d.open = open; });
+      }));
+      function openHash() {
+        const t = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+        if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); }
+      }
+      window.addEventListener('hashchange', openHash);
+      openHash();
+      window.addEventListener('beforeprint', () => all().forEach(d => { d.open = true; }));
+    })();
+  </script>
 </body>
 </html>

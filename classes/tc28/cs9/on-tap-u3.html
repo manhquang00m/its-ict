@@ -6,29 +6,7 @@
   <title>Ôn tập Unit 3 theo dạng bài | IGCSE CS 9 | ITS ICT</title>
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/learn.css">
-  <style>
-    html[lang="en"] .vi, html:not([lang="en"]) .en { display: none !important; }
-    .rv { max-width: 820px; padding-bottom: 3rem; }
-    .rv h1 { margin: .4rem 0 .2rem; font-size: clamp(1.45rem, 3vw, 1.85rem); line-height: 1.25; color: var(--ink); }
-    .rv .lead { margin: .2rem 0 1rem; font-size: 1rem; }
-    .rv h2 { margin: 2rem 0 .6rem; font-size: 1.25rem; color: var(--ink); }
-    .rv-box { background: var(--soft); border-radius: 8px; padding: .8rem 1rem; margin: .8rem 0; }
-    .rv-box ul, .rv-box ol { margin: .3rem 0 0; padding-left: 1.2rem; }
-    .rv-toc { columns: 2; padding-left: 1.2rem; margin: .4rem 0; }
-    .rv-toc li { margin: .15rem 0; }
-    .rv-plan { width: 100%; border-collapse: collapse; font-size: .92rem; }
-    .rv-plan th, .rv-plan td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
-    .rv-plan th { background: var(--soft); }
-    .rv-type { border-top: 2px solid var(--ink); margin-top: 2rem; padding-top: .2rem; scroll-margin-top: 60px; }
-    .rv-type h2 { margin-top: .8rem; }
-    .rv-type .tag-k { font-size: .8rem; color: var(--muted); font-weight: 400; }
-    .rv-type h3 { margin: 1rem 0 .3rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-    .rv-type ul, .rv-type ol { margin: .2rem 0; padding-left: 1.2rem; }
-    .rv-type li { margin: .2rem 0; }
-    .rv-type .bad li::marker { color: var(--bad); }
-    .rv-missing { color: var(--bad); font-weight: 600; }
-    @media (max-width: 640px) { .rv-toc { columns: 1; } }
-  </style>
+  <link rel="stylesheet" href="../../../assets/css/revise.css">
 </head>
 <body class="learn" data-chapter="3">
   <header class="site-header">
@@ -53,24 +31,40 @@
       <span class="en">Algorithm design &amp; problem-solving. All 49 written exercises in chapter 3 are grouped into 9 question types. Each type shows how to spot it, how to answer it, common mistakes, and practice questions with mark schemes.</span>
     </p>
 
+    <div class="rv-box rv-route">
+      <strong class="vi">Lộ trình ôn thi cuối kỳ 1 (Unit 1–3, thi tuần bắt đầu 04/01/2027)</strong><strong class="en">Route to the end of semester 1 exam (Units 1–3, exam week starting 4 January 2027)</strong>
+      <div class="tbl-wrap">
+        <table class="rv-plan">
+          <thead><tr><th><span class="vi">Giai đoạn</span><span class="en">Stage</span></th><th><span class="vi">Thời gian</span><span class="en">Dates</span></th><th><span class="vi">Nội dung</span><span class="en">What to do</span></th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><span class="vi">01/12 – 13/12</span><span class="en">1–13 Dec</span></td><td><span class="vi"><a href="on-tap-u1.html">Unit 1</a>, 6 buổi</span><span class="en"><a href="on-tap-u1.html">Unit 1</a>, 6 sessions</span></td></tr>
+            <tr><td>2</td><td><span class="vi">14/12 – 20/12</span><span class="en">14–20 Dec</span></td><td><span class="vi"><a href="on-tap-u2.html">Unit 2</a>, 4 buổi. Tuần này lớp cũng có bài kiểm tra Unit 3.</span><span class="en"><a href="on-tap-u2.html">Unit 2</a>, 4 sessions. The class also has the Unit 3 test this week.</span></td></tr>
+            <tr class="here"><td>3</td><td><span class="vi">21/12 – 31/12</span><span class="en">21–31 Dec</span></td><td><span class="vi">Unit 3, 8 buổi (trang này)</span><span class="en">Unit 3, 8 sessions (this page)</span></td></tr>
+            <tr><td>4</td><td><span class="vi">01/01 – 03/01</span><span class="en">1–3 Jan</span></td><td><span class="vi">Làm đề có bấm giờ: <a href="../igcse9/test-45-minutes-en.html">bài 45 phút Unit 1–2</a> và <a href="../igcse9/unit-test.html?unit=u3">bài kiểm tra Unit 3</a>. Sau đó làm lại mọi bài đã ghi là mất điểm ở cả 3 trang ôn.</span><span class="en">Timed papers: the <a href="../igcse9/test-45-minutes-en.html">45-minute Units 1–2 test</a> and the <a href="../igcse9/unit-test.html?unit=u3">Unit 3 test</a>. Then redo every question you noted as lost marks on all 3 revision pages.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small"><span class="vi">Ngày theo lịch hiện tại của lớp. Nếu lịch đổi thì giữ thứ tự, dồn hoặc giãn các buổi.</span><span class="en">Dates follow the current class plan. If the plan changes, keep the order and squeeze or spread the sessions.</span></p>
+    </div>
+
     <div class="rv-box">
       <strong class="vi">Cách dùng trang này</strong><strong class="en">How to use this page</strong>
       <ol class="vi">
         <li>Đọc phần <b>Nhận diện</b> và <b>Cách làm</b> của dạng bài.</li>
         <li>Mở <b>Luyện tập</b>, làm từng bài <b>ra giấy</b> trước. Bí quá thì mới mở <b>Gợi ý</b>.</li>
-        <li>Mở <b>Đáp án &amp; cách chấm</b>, tự chấm theo từng [1]. Ghi lại id các bài bị mất điểm để làm lại ở buổi 7.</li>
+        <li>Mở <b>Đáp án &amp; cách chấm</b>, tự chấm theo từng [1]. Ghi lại id các bài bị mất điểm để làm lại ở buổi 7 và ở giai đoạn 4.</li>
       </ol>
       <ol class="en">
         <li>Read <b>How to spot it</b> and <b>How to answer</b> for the question type.</li>
         <li>Open <b>Practice</b> and answer each question <b>on paper</b> first. Open the <b>Hint</b> only if you are stuck.</li>
-        <li>Open the <b>Mark scheme</b> and mark yourself, one [1] at a time. Write down the ids of questions where you lost marks and redo them in session 7.</li>
+        <li>Open the <b>Mark scheme</b> and mark yourself, one [1] at a time. Write down the ids of questions where you lost marks and redo them in session 7 and in stage 4.</li>
       </ol>
     </div>
 
-    <h2><span class="vi">Lịch tự ôn (8 buổi, mỗi buổi 45–60 phút)</span><span class="en">Self-study plan (8 sessions, 45–60 minutes each)</span></h2>
+    <h2><span class="vi">Lịch ôn Unit 3 (8 buổi, mỗi buổi 45–60 phút, 21/12 – 31/12)</span><span class="en">Unit 3 plan (8 sessions, 45–60 minutes each, 21–31 Dec)</span></h2>
     <p>
-      <span class="vi">Cho kỳ thi cuối học kỳ 1 (đề gồm Unit 1–3, tuần bắt đầu 04/01/2027 theo lịch hiện tại). Gợi ý làm từ 19/12 đến 03/01, khoảng hai ngày một buổi. Đổi ngày tùy em, nhưng giữ thứ tự.</span>
-      <span class="en">For the end of semester 1 exam (Units 1–3, week starting 4 January 2027 on the current plan). Suggested from 19 December to 3 January, about one session every two days. Move the dates if you need to, but keep the order.</span>
+      <span class="vi">Cho kỳ thi cuối học kỳ 1 (đề gồm Unit 1–3, tuần bắt đầu 04/01/2027 theo lịch hiện tại). Gợi ý làm từ 21/12 đến 31/12, gần như mỗi ngày một buổi, sau khi đã ôn Unit 1 và 2. Đổi ngày tùy em, nhưng giữ thứ tự.</span>
+      <span class="en">For the end of semester 1 exam (Units 1–3, week starting 4 January 2027 on the current plan). Suggested from 21 to 31 December, about one session a day, after revising Units 1 and 2. Move the dates if you need to, but keep the order.</span>
     </p>
     <div class="tbl-wrap">
       <table class="rv-plan">
@@ -83,7 +77,7 @@
           <tr><td>5</td><td><span class="vi">Dạng <a href="#E">E</a> và <a href="#G">G</a>.</span><span class="en">Types <a href="#E">E</a> and <a href="#G">G</a>.</span></td></tr>
           <tr><td>6</td><td><span class="vi">Dạng <a href="#H">H</a>.</span><span class="en">Type <a href="#H">H</a>.</span></td></tr>
           <tr><td>7</td><td><span class="vi">Dạng <a href="#I">I</a>, rồi làm lại các bài đã mất điểm ở buổi 1–6.</span><span class="en">Type <a href="#I">I</a>, then redo every question you lost marks on in sessions 1–6.</span></td></tr>
-          <tr><td>8</td><td><span class="vi">Làm lại <a href="../igcse9/unit-test.html?unit=u3">bài kiểm tra Unit 3 (20 phút)</a> có bấm giờ, rồi làm phần trắc nghiệm tự kiểm tra ở cuối <a href="chapter.html?c=3#selftest">trang chương 3</a>. Sau đó ôn tiếp Unit 1 và 2.</span><span class="en">Redo the <a href="../igcse9/unit-test.html?unit=u3">Unit 3 test (20 minutes)</a> with a timer, then the self-test quiz at the end of the <a href="chapter.html?c=3#selftest">chapter 3 page</a>. Then move on to Units 1 and 2.</span></td></tr>
+          <tr><td>8</td><td><span class="vi">Làm lại <a href="../igcse9/unit-test.html?unit=u3">bài kiểm tra Unit 3 (20 phút)</a> có bấm giờ, rồi làm phần trắc nghiệm tự kiểm tra ở cuối <a href="chapter.html?c=3#selftest">trang chương 3</a>. Sau đó sang giai đoạn 4 ở bảng lộ trình phía trên.</span><span class="en">Redo the <a href="../igcse9/unit-test.html?unit=u3">Unit 3 test (20 minutes)</a> with a timer, then the self-test quiz at the end of the <a href="chapter.html?c=3#selftest">chapter 3 page</a>. Then go on to stage 4 in the route table above.</span></td></tr>
         </tbody>
       </table>
     </div>
