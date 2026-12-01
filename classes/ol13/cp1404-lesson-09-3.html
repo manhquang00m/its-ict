@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CP1404 Bài 09 · Buổi 3: Sự kiện và ids: nút gọi method, đọc ô nhập, ghi nhãn | OL13 | ITS ICT</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/kivy-lesson.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../../">ITS ICT</a>
+      <nav>
+        <a href="../tc28/">IGCSE 9+10</a>
+        <a href="./" class="active">OL13</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p><a href="cp1404-lesson-09.html">&larr; Bài 09: GUI với Kivy (tổng quan)</a></p>
+    <ul class="sess-list"><li><a href="cp1404-lesson-09-1.html" title="Dự án Kivy đầu tiên và vòng đời của app">Buổi 1</a></li><li><a href="cp1404-lesson-09-2.html" title="Ngôn ngữ kv: tách giao diện ra file .kv">Buổi 2</a></li><li><span aria-current="page">Buổi 3</span></li><li><a href="cp1404-lesson-09-4.html" title="BoxLayout lồng nhau và size_hint">Buổi 4</a></li><li><a href="cp1404-lesson-09-5.html" title="GridLayout: form, bàn phím, bảng nút">Buổi 5</a></li><li><a href="cp1404-lesson-09-6.html" title="App tổng hợp: từ bản vẽ đến app chạy được">Buổi 6</a></li></ul>
+    <h1>CP1404 &middot; Bài 09 &middot; Buổi 3: Sự kiện và ids: nút gọi method, đọc ô nhập, ghi nhãn</h1>
+    <p class="lead">Gắn sự kiện trong file kv với method của app, dùng <code>id</code>/<code>ids</code> để đọc <code>TextInput</code> và cập nhật <code>Label</code> từ Python.</p>
+
+    <div class="note">
+      <strong>Cách dùng trang này</strong>
+      <ul>
+        <li>Mỗi bài có <b>UI mẫu</b> và <b>yêu cầu</b>. Tự làm trước; bí thì mở gợi ý <b>lần lượt</b> 1 &rarr; 2 &rarr; 3, mở một gợi ý rồi thử tiếp đã.</li>
+        <li>Không có lời giải. Làm xong thì đối chiếu với mục <b>Tự kiểm tra</b> cuối mỗi bài.</li>
+        <li>Mọi file đặt trong thư mục dự án <code>kivy_09/</code> (xem Buổi 1) và chạy từ thư mục này. Mỗi bài chạy được thì commit một lần.</li>
+      </ul>
+    </div>
+
+    <table class="grade">
+      <thead><tr><th>Phút (khoảng 60)</th><th>Hoạt động</th></tr></thead>
+      <tbody><tr><td>0–12</td><td>Lý thuyết: sự kiện, app/root/self, id và ids, luồng chạy khi nhấn nút</td></tr><tr><td>12–52</td><td>Bài 3.1 – 3.4</td></tr><tr><td>52–60</td><td>Commit, câu hỏi cuối buổi. Bài 3.5 làm thêm ở nhà</td></tr></tbody>
+    </table>
+
+    <h2>Lý thuyết</h2>
+    <div class="theory">
+      <details class="lesson-plan" open id="lt-1">
+        <summary><h3>Sự kiện trong kv</h3></summary>
+        <table class="grade">
+  <thead><tr><th>Sự kiện</th><th>Widget</th><th>Xảy ra khi</th></tr></thead>
+  <tbody>
+    <tr><td><code>on_press</code></td><td>Button</td><td>Vừa nhấn xuống</td></tr>
+    <tr><td><code>on_release</code></td><td>Button</td><td>Thả chuột trên nút (kéo ra ngoài rồi thả thì không tính). Nên dùng cái này.</td></tr>
+    <tr><td><code>on_text</code></td><td>TextInput</td><td>Mỗi lần nội dung ô đổi (gõ, xoá)</td></tr>
+    <tr><td><code>on_text_validate</code></td><td>TextInput</td><td>Nhấn Enter trong ô có <code>multiline: False</code></td></tr>
+  </tbody>
+</table>
+<table class="grade">
+  <thead><tr><th>Từ khoá trong kv</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+  <tbody>
+    <tr><td><code>app</code></td><td>App đang chạy</td><td><code>on_release: app.handle_greet()</code></td></tr>
+    <tr><td><code>root</code></td><td>Widget gốc của file</td><td><code>on_release: print(root.orientation)</code></td></tr>
+    <tr><td><code>self</code></td><td>Chính widget đang viết</td><td><code>on_release: app.handle_digit(self.text)</code></td></tr>
+  </tbody>
+</table>
+      </details>
+      <details class="lesson-plan" open id="lt-2">
+        <summary><h3>id và ids</h3></summary>
+        <div class="mock-pair"><p class="file">greet.kv</p><pre><code>BoxLayout:
+    orientation: "vertical"
+    Label:
+        id: output_label
+        text: "Enter your name"
+    TextInput:
+        id: input_name
+        multiline: False
+    Button:
+        text: "Greet"
+        on_release: app.handle_greet()</code></pre><p class="file">greet.py (trích)</p><pre><code>    def handle_greet(self):
+        """Called by the Greet button."""
+        name = self.root.ids.input_name.text
+        self.root.ids.output_label.text = f"Hello {name}"</code></pre></div>
+<ul>
+  <li><code>id: input_name</code> <b>không</b> có dấu nháy. Từ Python đi qua <code>self.root.ids.input_name</code>.</li>
+  <li>Method gọi từ kv chỉ nhận những gì mình truyền: <code>handle_greet(self)</code> không có <code>instance</code>. Muốn truyền thêm thì viết trong kv: <code>app.handle_change(1)</code>.</li>
+  <li><code>text</code> luôn là chuỗi: đọc số thì <code>int(...)</code>/<code>float(...)</code>, ghi số thì <code>str(...)</code> hoặc f-string.</li>
+</ul>
+<p><b>Luồng chạy khi nhấn Greet:</b> thả chuột &rarr; <code>on_release</code> &rarr; <code>app.handle_greet()</code> &rarr; đọc <code>ids.input_name.text</code> &rarr; gán <code>ids.output_label.text</code> &rarr; Kivy tự vẽ lại nhãn.</p>
+      </details>
+    </div>
+
+    <h2>Bài tập thực hành</h2>
+    <ul><li><a href="#bai-3-1">Bài 3.1</a> Bộ đếm có nút Reset <span class="lv lv1">Dễ</span></li><li><a href="#bai-3-2">Bài 3.2</a> Tăng giảm có giới hạn 0 đến 10 <span class="lv lv2">Vừa</span></li><li><a href="#bai-3-3">Bài 3.3</a> Chào theo tên (nút và phím Enter) <span class="lv lv2">Vừa</span></li><li><a href="#bai-3-4">Bài 3.4</a> Công tắc đèn <span class="lv lv2">Vừa</span></li><li><a href="#bai-3-5">Bài 3.5</a> Thử thách: phân tích chữ khi đang gõ <span class="lv lv3">Khó</span></li></ul>
+    <div class="toolbar">
+      <button type="button" data-toggle="close" data-target="details.hint">Đóng tất cả gợi ý</button>
+    </div>
+    
+    <section class="ex" id="bai-3-1">
+      <h3><span class="ex-no">Bài 3.1</span> Bộ đếm có nút Reset <span class="lv lv1">Dễ</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:220px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.1</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-lbl" style="font-size:48px">7</div><div class="k-w k-btn">+1</div><div class="k-w k-btn">Reset</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Nhãn số ở trên (bắt đầu từ <code>0</code>, cỡ 64).</li>
+  <li><code>+1</code> tăng số; <code>Reset</code> đưa về 0.</li>
+  <li>Mỗi nút gọi một method riêng: <code>handle_add</code>, <code>handle_reset</code>.</li>
+</ul>
+          <p class="files">File: <code>ex31_counter.py</code>, <code>ex31_counter.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:286px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.1</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-lbl"><b>Label</b><small>id: count_label</small></div><div class="k-w k-btn"><b>Button</b><small>+1</small></div><div class="k-w k-btn"><b>Button</b><small>Reset</small></div></div></div></div></figure><div><p>Nhãn số cần <code>id</code> vì Python phải đọc và ghi nó. Hai nút không cần <code>id</code>.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ol>
+  <li>Đọc số hiện tại: <code>int(self.root.ids.count_label.text)</code>.</li>
+  <li>Cộng 1, ghi lại bằng <code>str(...)</code>.</li>
+  <li><code>handle_reset</code> chỉ cần một dòng.</li>
+</ol></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex31_counter.kv</p><pre><code>BoxLayout:
+    orientation: "vertical"
+    Label:
+        id: ____
+        text: "0"
+        font_size: 64
+    Button:
+        text: "+1"
+        on_release: app.____()
+    Button:
+        text: "Reset"
+        on_release: ____</code></pre><p class="file">ex31_counter.py</p><pre><code>    def handle_add(self):
+        count = int(self.root.ids.____.text) + 1
+        self.root.ids.count_label.text = ____
+
+    def handle_reset(self):
+        ____</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Bấm +1 năm lần, Reset, rồi +1: hiện <code>1</code>.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-3-2">
+      <h3><span class="ex-no">Bài 3.2</span> Tăng giảm có giới hạn 0 đến 10 <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:240px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.2</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-lbl" style="font-size:48px">10</div><div class="k-w k-btn">+1</div><div class="k-w k-btn">-1</div><div class="k-w k-lbl" style="color:#fca5a5">Maximum is 10</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Số bắt đầu từ 5. <code>+1</code> tăng, <code>-1</code> giảm, không bao giờ ra ngoài khoảng 0–10.</li>
+  <li>Nhãn thông báo dưới cùng: <code>Maximum is 10</code> khi đã ở 10 mà còn bấm +1, <code>Minimum is 0</code> khi ở 0 mà bấm −1; các lúc khác để trống.</li>
+  <li>Chỉ dùng <b>một</b> method <code>handle_change(self, step)</code> cho cả hai nút.</li>
+</ul>
+          <p class="files">File: <code>ex32_limits.py</code>, <code>ex32_limits.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:312px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.2</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-lbl"><b>Label</b><small>id: count_label</small></div><div class="k-w k-btn"><b>Button</b><small>+1</small></div><div class="k-w k-btn"><b>Button</b><small>-1</small></div><div class="k-w k-lbl"><b>Label</b><small>id: message_label</small></div></div></div></div></figure><div><p>Hai nhãn cần <code>id</code>: nhãn số và nhãn thông báo.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Truyền tham số từ kv: <code>app.handle_change(1)</code> và <code>app.handle_change(-1)</code>.</li>
+  <li>Tính giá trị mới <code>new = count + step</code>, rồi kiểm tra <code>new &gt; MAXIMUM</code> và <code>new &lt; MINIMUM</code> <em>trước khi</em> ghi.</li>
+  <li>Hằng số viết hoa ở đầu file: <code>MINIMUM = 0</code>, <code>MAXIMUM = 10</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex32_limits.py</p><pre><code>MINIMUM = 0
+MAXIMUM = 10
+
+
+class LimitsApp(App):
+    ...
+
+    def handle_change(self, step):
+        count = int(self.root.ids.count_label.text)
+        new_count = count + ____
+        if new_count &gt; ____:
+            self.root.ids.message_label.text = "Maximum is 10"
+        elif ____:
+            self.root.ids.message_label.text = "____"
+        else:
+            self.root.ids.count_label.text = str(____)
+            self.root.ids.message_label.text = ____</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Từ 5 bấm +1 sáu lần: dừng ở 10 và hiện thông báo.</li><li>Bấm −1 một lần: thông báo biến mất.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-3-3">
+      <h3><span class="ex-no">Bài 3.3</span> Chào theo tên (nút và phím Enter) <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:240px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.3</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-lbl">What is your name?</div><div class="k-w k-inp">Minh</div><div class="k-w k-btn">Greet</div><div class="k-w k-lbl" style="font-size:24px;color:#86efac">Hello Minh!</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Nhập tên, bấm <code>Greet</code> <b>hoặc nhấn Enter</b>: nhãn dưới hiện <code>Hello &lt;tên&gt;!</code>.</li>
+  <li>Ô trống (hoặc chỉ có dấu cách): hiện <code>Please enter your name</code>.</li>
+  <li>Bỏ dấu cách thừa ở hai đầu tên.</li>
+</ul>
+          <p class="files">File: <code>ex33_greet.py</code>, <code>ex33_greet.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:312px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.3</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-lbl"><b>Label</b><small>What is your name?</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_name</small></div><div class="k-w k-btn"><b>Button</b><small>Greet</small></div><div class="k-w k-lbl"><b>Label</b><small>id: output_label</small></div></div></div></div></figure><div><p><code>TextInput</code> có <code>id: input_name</code>, nhãn kết quả có <code>id: output_label</code>. Cả nút và ô nhập đều gọi cùng một method.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Phím Enter: thêm <code>on_text_validate: app.handle_greet()</code> vào <code>TextInput</code> (cần <code>multiline: False</code>).</li>
+  <li><code>.strip()</code> bỏ dấu cách hai đầu; chuỗi rỗng là <code>False</code> trong <code>if</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex33_greet.py</p><pre><code>    def handle_greet(self):
+        name = self.root.ids.input_name.text.____()
+        if ____:
+            self.root.ids.output_label.text = f"Hello {name}!"
+        else:
+            self.root.ids.output_label.text = "____"</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Gõ <code>&nbsp;&nbsp;Minh&nbsp;&nbsp;</code> rồi Enter: <code>Hello Minh!</code> không có dấu cách thừa.</li><li>Chỉ gõ dấu cách: hiện lời nhắc.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-3-4">
+      <h3><span class="ex-no">Bài 3.4</span> Công tắc đèn <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:200px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.4</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-lbl" style="font-size:34px;color:#facc15;font-weight:700">Light is ON</div><div class="k-w k-btn">Turn off</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Ban đầu: nhãn <code>Light is OFF</code> màu xám, nút <code>Turn on</code>.</li>
+  <li>Bấm nút: nhãn thành <code>Light is ON</code> màu vàng, nút thành <code>Turn off</code>. Bấm lần nữa thì ngược lại.</li>
+</ul>
+          <p class="files">File: <code>ex34_light.py</code>, <code>ex34_light.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:260px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.4</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-lbl"><b>Label</b><small>id: light_label</small></div><div class="k-w k-btn"><b>Button</b><small>Turn off</small></div></div></div></div></figure><div><p>Nhãn có <code>id</code>. Nút thì có thể có <code>id</code>, hoặc truyền chính nó vào method bằng <code>app.handle_toggle(self)</code>.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Lưu trạng thái bằng một attribute <code>self.is_on</code>; đặt giá trị đầu trong <code>build()</code>.</li>
+  <li>Đổi cả <code>text</code> và <code>color</code> của nhãn: <code>label.color = (1, 0.8, 0, 1)</code>.</li>
+  <li>Nếu truyền <code>self</code> từ kv thì method có tham số <code>button</code> và đổi <code>button.text</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex34_light.py</p><pre><code>    def handle_toggle(self, button):
+        self.is_on = not self.____
+        label = self.root.ids.light_label
+        if self.is_on:
+            label.text = "Light is ON"
+            label.color = ____
+            button.text = "____"
+        else:
+            ____</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Bấm 3 lần: đèn đang bật. Bấm 4 lần: tắt.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-3-5">
+      <h3><span class="ex-no">Bài 3.5</span> Thử thách: phân tích chữ khi đang gõ <span class="lv lv3">Khó</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:260px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.5</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-inp">Kivy is fun</div><div class="k-w k-lbl" style="font-size:22px">KIVY IS FUN</div><div class="k-w k-lbl" style="color:#cbd5e1">Characters: 11</div><div class="k-w k-lbl" style="color:#cbd5e1">Reversed: nuf si yviK</div><div class="k-w k-btn">Clear</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Mỗi lần nội dung ô nhập đổi, ba nhãn cập nhật: chữ in hoa, số ký tự, chuỗi đảo ngược.</li>
+  <li>Nút <code>Clear</code> xoá ô nhập (ba nhãn tự cập nhật theo).</li>
+  <li>Xử lý trong một method Python <code>handle_text(self, text)</code>.</li>
+</ul>
+          <p class="files">File: <code>ex35_text.py</code>, <code>ex35_text.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:338px;max-width:380px"><div class="kwin-bar"><span>Exercise 3.5</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-inp"><b>TextInput</b><small>id: input_text</small></div><div class="k-w k-lbl"><b>Label</b><small>id: upper_label</small></div><div class="k-w k-lbl"><b>Label</b><small>id: length_label</small></div><div class="k-w k-lbl"><b>Label</b><small>id: reversed_label</small></div><div class="k-w k-btn"><b>Button</b><small>Clear</small></div></div></div></div></figure><div><p><code>BoxLayout</code> dọc: <code>TextInput</code>, 3 <code>Label</code> có <code>id</code>, 1 <code>Button</code>.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Sự kiện <code>on_text</code> của <code>TextInput</code>: <code>on_text: app.handle_text(self.text)</code>.</li>
+  <li>Đảo chuỗi: <code>text[::-1]</code>; in hoa: <code>text.upper()</code>.</li>
+  <li><code>Clear</code> chỉ cần gán <code>text = ""</code> cho ô nhập, viết ngay trong kv bằng <code>id</code> của ô (trong cùng file kv, <code>id</code> dùng như tên biến). Việc gán đó tự kích hoạt <code>on_text</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex35_text.kv (trích)</p><pre><code>    TextInput:
+        id: input_text
+        hint_text: "Type something"
+        ____: app.handle_text(self.text)
+    ...
+    Button:
+        text: "Clear"
+        on_release: ____.text = ""</code></pre><p class="file">ex35_text.py</p><pre><code>    def handle_text(self, text):
+        self.root.ids.upper_label.text = ____
+        self.root.ids.length_label.text = f"Characters: {____}"
+        self.root.ids.reversed_label.text = f"Reversed: {____}"</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Gõ từng chữ: nhãn đổi theo từng phím, không cần nút.</li><li>Bấm Clear: <code>Characters: 0</code>.</li></ul></div>
+    </section>
+
+    <details class="part" id="cuoi-buoi" open>
+      <summary><h2>Cuối buổi</h2></summary>
+      <ul>
+  <li>Commit các file <code>ex3*</code>.</li>
+  <li>Câu hỏi: một widget có <code>id: output_label</code>. Viết dòng Python đổi chữ của nó thành <code>Done</code>. Viết lệnh kv làm việc đó khi nhấn một nút trong cùng file.</li>
+</ul>
+    </details>
+
+    <nav class="sess-nav"><a href="cp1404-lesson-09-2.html">&larr; Buổi 2</a><a href="cp1404-lesson-09-4.html">Buổi 4 &rarr;</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year"></span> ITS ICT</div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    // Mở/đóng các mục thu gọn; mở mục được trỏ tới bằng #hash; mở hết khi in.
+    (function () {
+      const all = (sel) => document.querySelectorAll(sel);
+      document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+        const open = b.dataset.toggle === 'open';
+        all(b.dataset.target || 'main details').forEach(d => { d.open = open; });
+      }));
+      function openHash() {
+        const t = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+        if (!t) return;
+        if (t.tagName === 'DETAILS') t.open = true;
+        t.scrollIntoView();
+      }
+      window.addEventListener('hashchange', openHash);
+      openHash();
+      window.addEventListener('beforeprint', () => all('main details').forEach(d => { d.open = true; }));
+    })();
+  </script>
+</body>
+</html>

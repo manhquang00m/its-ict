@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CP1404 Bài 09 · Buổi 1: Dự án Kivy đầu tiên và vòng đời của app | OL13 | ITS ICT</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/kivy-lesson.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../../">ITS ICT</a>
+      <nav>
+        <a href="../tc28/">IGCSE 9+10</a>
+        <a href="./" class="active">OL13</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p><a href="cp1404-lesson-09.html">&larr; Bài 09: GUI với Kivy (tổng quan)</a></p>
+    <ul class="sess-list"><li><span aria-current="page">Buổi 1</span></li><li><a href="cp1404-lesson-09-2.html" title="Ngôn ngữ kv: tách giao diện ra file .kv">Buổi 2</a></li><li><a href="cp1404-lesson-09-3.html" title="Sự kiện và ids: nút gọi method, đọc ô nhập, ghi nhãn">Buổi 3</a></li><li><a href="cp1404-lesson-09-4.html" title="BoxLayout lồng nhau và size_hint">Buổi 4</a></li><li><a href="cp1404-lesson-09-5.html" title="GridLayout: form, bàn phím, bảng nút">Buổi 5</a></li><li><a href="cp1404-lesson-09-6.html" title="App tổng hợp: từ bản vẽ đến app chạy được">Buổi 6</a></li></ul>
+    <h1>CP1404 &middot; Bài 09 &middot; Buổi 1: Dự án Kivy đầu tiên và vòng đời của app</h1>
+    <p class="lead">Tạo dự án Kivy, viết app đầu tiên bằng Python, gắn sự kiện cho nút, và thấy được thứ tự Kivy gọi các method trong vòng đời của app.</p>
+
+    <div class="note">
+      <strong>Cách dùng trang này</strong>
+      <ul>
+        <li>Mỗi bài có <b>UI mẫu</b> và <b>yêu cầu</b>. Tự làm trước; bí thì mở gợi ý <b>lần lượt</b> 1 &rarr; 2 &rarr; 3, mở một gợi ý rồi thử tiếp đã.</li>
+        <li>Không có lời giải. Làm xong thì đối chiếu với mục <b>Tự kiểm tra</b> cuối mỗi bài.</li>
+        <li>Mọi file đặt trong thư mục dự án <code>kivy_09/</code> (xem Buổi 1) và chạy từ thư mục này. Mỗi bài chạy được thì commit một lần.</li>
+      </ul>
+    </div>
+
+    <table class="grade">
+      <thead><tr><th>Phút (khoảng 60)</th><th>Hoạt động</th></tr></thead>
+      <tbody><tr><td>0–15</td><td>Lý thuyết: console và GUI, chạy <code>hello.py</code>, vòng đời app</td></tr><tr><td>15–50</td><td>Bài 1.1 – 1.4</td></tr><tr><td>50–60</td><td>Commit, câu hỏi cuối buổi. Bài 1.5 làm thêm ở nhà</td></tr></tbody>
+    </table>
+
+    <h2>Lý thuyết</h2>
+    <div class="theory">
+      <details class="lesson-plan" open id="lt-1">
+        <summary><h3>Từ console sang GUI</h3></summary>
+        
+<ul>
+  <li>Chương trình console chạy từ trên xuống; <code>input()</code> <em>dừng</em> chương trình để chờ người dùng gõ.</li>
+  <li>Chương trình GUI chạy một <b>vòng lặp sự kiện</b> (event loop): vẽ màn hình rồi <em>chờ</em>. Nhấn nút, gõ phím, đổi kích thước cửa sổ đều là sự kiện; mỗi sự kiện gọi tới đoạn code đã gắn sẵn.</li>
+  <li>Lập trình viên không quyết định thứ tự người dùng bấm, nên mỗi method xử lý sự kiện phải tự đọc dữ liệu nó cần.</li>
+</ul>
+      </details>
+      <details class="lesson-plan" open id="lt-2">
+        <summary><h3>Chuẩn bị dự án (làm trước buổi học)</h3></summary>
+        
+<ol>
+  <li>Trong repo của bài 08: <code>mkdir kivy_09</code> rồi <code>cd kivy_09</code>.</li>
+  <li>Tạo virtual environment: <code>python -m venv .venv</code> (macOS/Linux có thể là <code>python3</code>).</li>
+  <li>Cài Kivy vào venv: <code>.venv\Scripts\python -m pip install kivy</code> (Windows) hoặc <code>.venv/bin/python -m pip install kivy</code>. Kiểm tra: <code>.venv\Scripts\python -c "import kivy; print(kivy.__version__)"</code>.</li>
+  <li>Tạo <code>kivy_09/.gitignore</code> gồm hai dòng <code>.venv/</code> và <code>__pycache__/</code>.</li>
+  <li>Mở <code>kivy_09</code> trong PyCharm/VS Code, chọn interpreter là <code>.venv</code>.</li>
+</ol>
+<p>Quy ước tên file trong Bài 09: bài 2.3 dùng <code>ex23_card.py</code> và <code>ex23_card.kv</code>. Mọi file để thẳng trong <code>kivy_09/</code> và chạy từ thư mục này.</p>
+      </details>
+      <details class="lesson-plan" open id="lt-3">
+        <summary><h3>App nhỏ nhất</h3></summary>
+        <p class="file">kivy_09/hello.py</p><pre><code>from kivy.app import App
+from kivy.uix.label import Label
+
+
+class HelloApp(App):
+    """Smallest useful Kivy app: one label."""
+
+    def build(self):
+        self.title = "Hello"
+        return Label(text="Hello Kivy")
+
+
+HelloApp().run()
+print("closed")</code></pre>
+<table class="grade">
+  <thead><tr><th>Dòng</th><th>Ý nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td><code>class HelloApp(App):</code></td><td>App của mình kế thừa <code>App</code> (bài 06). Tên class nên kết thúc bằng <code>App</code>.</td></tr>
+    <tr><td><code>def build(self):</code></td><td>Kivy tự gọi một lần khi khởi động. Widget được <code>return</code> là widget gốc, chiếm cả cửa sổ.</td></tr>
+    <tr><td><code>Label(text="Hello Kivy")</code></td><td>Tạo widget như tạo object; thuộc tính truyền bằng keyword argument.</td></tr>
+    <tr><td><code>HelloApp().run()</code></td><td>Chạy vòng lặp sự kiện. Chương trình dừng ở đây đến khi đóng cửa sổ, nên <code>print("closed")</code> chỉ chạy sau đó.</td></tr>
+  </tbody>
+</table>
+<p>Gắn sự kiện bằng Python: <code>button.bind(on_release=self.handle_click)</code>, truyền <b>tên method, không có <code>()</code></b>. Khi nút được thả, Kivy gọi <code>handle_click(self, instance)</code> với <code>instance</code> là chính cái nút.</p>
+      </details>
+      <details class="lesson-plan" open id="lt-4">
+        <summary><h3>Vòng đời của app</h3></summary>
+        
+<ol class="lc">
+  <li><b>Python chạy file</b>: các dòng trước <code>run()</code> chạy như bình thường.</li>
+  <li><b><code>run()</code></b>: khởi động app (và tự nạp file kv trùng tên app nếu có).</li>
+  <li><b><code>build()</code></b>: một lần; return widget gốc.</li>
+  <li><b><code>on_start()</code></b>: giao diện đã dựng xong, app sắp chạy.</li>
+  <li class="loop"><b>Vòng lặp sự kiện</b>: chờ &rarr; có sự kiện &rarr; gọi method đã gắn &rarr; vẽ lại &rarr; chờ tiếp.<span>Trên điện thoại: chuyển sang app khác thì gọi <code>on_pause()</code>, quay lại thì <code>on_resume()</code>.</span></li>
+  <li><b><code>on_stop()</code></b>: cửa sổ sắp đóng; chỗ để lưu dữ liệu.</li>
+  <li><b>Các dòng sau <code>run()</code></b> chạy, chương trình kết thúc.</li>
+</ol>
+<p>Không tự gọi các method này: chỉ cần viết (override) trong class app, Kivy gọi đúng lúc. Muốn thoát app từ code thì gọi <code>self.stop()</code>.</p>
+      </details>
+    </div>
+
+    <h2>Bài tập thực hành</h2>
+    <ul><li><a href="#bai-1-1">Bài 1.1</a> Hello, Kivy! <span class="lv lv1">Dễ</span></li><li><a href="#bai-1-2">Bài 1.2</a> Nhãn có màu, hai dòng <span class="lv lv1">Dễ</span></li><li><a href="#bai-1-3">Bài 1.3</a> Nút bấm đầu tiên <span class="lv lv2">Vừa</span></li><li><a href="#bai-1-4">Bài 1.4</a> Đếm số lần bấm và báo cáo khi đóng <span class="lv lv2">Vừa</span></li><li><a href="#bai-1-5">Bài 1.5</a> Thử thách: nút thoát hỏi lại <span class="lv lv3">Khó</span></li></ul>
+    <div class="toolbar">
+      <button type="button" data-toggle="close" data-target="details.hint">Đóng tất cả gợi ý</button>
+    </div>
+    
+    <section class="ex" id="bai-1-1">
+      <h3><span class="ex-no">Bài 1.1</span> Hello, Kivy! <span class="lv lv1">Dễ</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:170px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.1</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-lbl" style="font-size:34px">Hello, Kivy!</div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Class <code>HelloApp</code> kế thừa <code>App</code>.</li>
+  <li>Tiêu đề cửa sổ là <code>Exercise 1.1</code>.</li>
+  <li>Cả cửa sổ là một nhãn <code>Hello, Kivy!</code> cỡ chữ 40.</li>
+  <li>Đóng cửa sổ thì console in <code>Bye</code>.</li>
+</ul>
+          <p class="files">File: <code>ex11_hello.py</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:221px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.1</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-lbl"><b>Label</b><small>Hello, Kivy!</small></div></div></div></figure><div><p>Chỉ có <b>một widget</b>: <code>Label</code> là widget gốc, được <code>return</code> từ <code>build()</code>. Chưa cần layout.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ol>
+  <li>Import <code>App</code> từ <code>kivy.app</code> và <code>Label</code> từ <code>kivy.uix.label</code>.</li>
+  <li>Trong <code>build()</code>: gán <code>self.title</code>, rồi return một <code>Label</code> với <code>text</code> và <code>font_size</code>.</li>
+  <li>Dòng <code>print</code> đặt <b>sau</b> <code>run()</code>, vì <code>run()</code> chỉ trả về khi cửa sổ đóng.</li>
+</ol></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><pre><code>from kivy.app import ____
+from kivy.uix.label import ____
+
+
+class HelloApp(____):
+    """Show one big label."""
+
+    def build(self):
+        self.title = "____"
+        return Label(text="____", font_size=____)
+
+
+HelloApp().____()
+print("____")</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Thanh tiêu đề ghi <code>Exercise 1.1</code>, chữ to ở giữa cửa sổ.</li><li>Đổi kích thước cửa sổ: chữ vẫn ở giữa.</li><li>Đóng cửa sổ: console in <code>Bye</code>.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-1-2">
+      <h3><span class="ex-no">Bài 1.2</span> Nhãn có màu, hai dòng <span class="lv lv1">Dễ</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:170px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.2</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body" style="background:#1a3366"><div class="k-w k-lbl" style="font-size:28px;color:#ffd900;font-weight:700">CP1404
+Programming II</div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Nền cửa sổ màu xanh đậm (0.1, 0.2, 0.4).</li>
+  <li>Nhãn hai dòng <code>CP1404</code> và <code>Programming II</code>, chữ vàng, in đậm, cỡ 32.</li>
+  <li>Tiêu đề cửa sổ <code>Exercise 1.2</code>.</li>
+</ul>
+          <p class="files">File: <code>ex12_colour.py</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:221px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.2</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-lbl"><b>Label</b><small>CP1404</small></div></div></div></figure><div><p>Vẫn là một <code>Label</code> làm widget gốc. Màu nền là của <em>cửa sổ</em>, không phải của nhãn.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Màu trong Kivy là bộ 4 số <code>(r, g, b, a)</code>, mỗi số từ 0 đến 1 (không phải 0–255). Vàng: <code>(1, 0.85, 0, 1)</code>.</li>
+  <li>Màu nền cửa sổ: <code>from kivy.core.window import Window</code> rồi gán <code>Window.clearcolor</code> trong <code>build()</code>.</li>
+  <li>Xuống dòng trong chuỗi bằng <code>\n</code>. Chữ đậm: <code>bold=True</code>; màu chữ: <code>color=...</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><pre><code>from kivy.app import App
+from kivy.core.window import ____
+from kivy.uix.label import Label
+
+
+class ColourApp(App):
+    def build(self):
+        self.title = "Exercise 1.2"
+        Window.clearcolor = (____, ____, ____, 1)
+        return Label(text="CP1404____Programming II",
+                     font_size=32, bold=____, color=(____))
+
+
+ColourApp().run()</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Đổi chữ thành màu đỏ <code>(1, 0, 0, 1)</code> và nền trắng, chạy lại để chắc là hiểu bộ 4 số.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-1-3">
+      <h3><span class="ex-no">Bài 1.3</span> Nút bấm đầu tiên <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:170px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.3</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-btn" style="font-size:24px">Click me</div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Cả cửa sổ là một nút <code>Click me</code>, cỡ chữ 28.</li>
+  <li>Khi thả chuột trên nút: console in <code>Button released</code> và chữ trên nút đổi thành <code>Clicked!</code>.</li>
+  <li>Gắn sự kiện bằng <code>bind</code> trong Python, xử lý trong method <code>handle_click</code>.</li>
+</ul>
+          <p class="files">File: <code>ex13_button.py</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:221px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.3</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-btn"><b>Button</b><small>Click me</small></div></div></div></figure><div><p>Widget gốc là một <code>Button</code> (module <code>kivy.uix.button</code>).</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ol>
+  <li>Trong <code>build()</code>: tạo nút, lưu vào biến, gọi <code>button.bind(on_release=self.handle_click)</code>, rồi return nút.</li>
+  <li>Không viết <code>self.handle_click()</code> có ngoặc: viết vậy là <em>gọi ngay</em> method, và thứ được gắn là giá trị trả về (<code>None</code>).</li>
+  <li>Method nhận thêm tham số <code>instance</code>: chính là cái nút. Đổi chữ bằng <code>instance.text = "..."</code>.</li>
+</ol></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><pre><code>from kivy.app import App
+from kivy.uix.button import ____
+
+
+class ButtonApp(App):
+    def build(self):
+        self.title = "Exercise 1.3"
+        button = Button(text="Click me", font_size=28)
+        button.bind(on_release=____)
+        return ____
+
+    def handle_click(self, ____):
+        """Called by Kivy with the button that was released."""
+        print("____")
+        instance.____ = "Clicked!"
+
+
+ButtonApp().run()</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Bấm nút: console in dòng chữ, chữ trên nút đổi.</li><li>Nhấn giữ rồi kéo chuột ra ngoài nút mới thả: <em>không</em> có gì xảy ra (vì dùng <code>on_release</code>).</li></ul></div>
+    </section>
+    <section class="ex" id="bai-1-4">
+      <h3><span class="ex-no">Bài 1.4</span> Đếm số lần bấm và báo cáo khi đóng <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:170px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.4</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-btn" style="font-size:26px">Clicks: 3</div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Một nút ban đầu ghi <code>Clicks: 0</code>; mỗi lần bấm tăng 1: <code>Clicks: 1</code>, <code>Clicks: 2</code>…</li>
+  <li><code>on_start</code> in ra <code>App started</code>.</li>
+  <li>Khi đóng cửa sổ, <code>on_stop</code> in ra <code>You clicked 3 times</code> (đúng số lần đã bấm).</li>
+</ul>
+          <p class="files">File: <code>ex14_count.py</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:221px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.4</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-btn"><b>Button</b><small>Clicks: 3</small></div></div></div></figure><div><p>Vẫn một <code>Button</code> làm widget gốc. Phần mới nằm ở các method vòng đời.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Số đếm phải sống qua nhiều lần bấm, nên lưu thành attribute: <code>self.count = 0</code> trong <code>build()</code>.</li>
+  <li>Trong <code>handle_click</code>: tăng <code>self.count</code>, rồi gán chữ cho nút. <code>text</code> luôn là chuỗi, dùng f-string.</li>
+  <li>Viết thêm hai method <code>on_start(self)</code> và <code>on_stop(self)</code>. Không gọi chúng ở đâu cả.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><pre><code>class CountApp(App):
+    def build(self):
+        self.title = "Exercise 1.4"
+        self.count = ____
+        button = Button(text="Clicks: 0", font_size=28)
+        button.bind(on_release=self.handle_click)
+        return button
+
+    def on_start(self):
+        print("____")
+
+    def handle_click(self, instance):
+        self.count ____ 1
+        instance.text = f"Clicks: {____}"
+
+    def on_stop(self):
+        print(f"You clicked {____} times")</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Thứ tự trong console: <code>App started</code> trước, <code>You clicked …</code> sau cùng.</li><li>Không bấm lần nào rồi đóng: in <code>You clicked 0 times</code>.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-1-5">
+      <h3><span class="ex-no">Bài 1.5</span> Thử thách: nút thoát hỏi lại <span class="lv lv3">Khó</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:170px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.5</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-btn" style="font-size:20px;background:#7f1d1d">Click again to quit</div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Nút ban đầu ghi <code>Quit</code>.</li>
+  <li>Bấm lần 1: chữ đổi thành <code>Click again to quit</code> (chưa thoát).</li>
+  <li>Bấm lần 2: app tự đóng. <code>on_stop</code> in <code>Goodbye</code>, dòng sau <code>run()</code> in <code>Program finished</code>.</li>
+</ul>
+          <p class="files">File: <code>ex15_quit.py</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:221px;max-width:380px"><div class="kwin-bar"><span>Exercise 1.5</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-w k-btn"><b>Button</b><small>Click again to quit</small></div></div></div></figure><div><p>Một <code>Button</code>. Cái khó là app phải "nhớ" đã bấm lần 1 hay chưa.</p><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Dùng một attribute kiểu <code>bool</code>, ví dụ <code>self.confirming = False</code>.</li>
+  <li>Trong method xử lý: nếu chưa <code>confirming</code> thì đặt thành <code>True</code> và đổi chữ; ngược lại gọi <code>self.stop()</code>.</li>
+  <li>Thêm màu cho nút: <code>background_color=(1, 0.3, 0.3, 1)</code> (màu này "nhuộm" lên nền xám mặc định của nút).</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><pre><code>    def handle_quit(self, instance):
+        if not self.____:
+            self.confirming = ____
+            instance.text = "____"
+        else:
+            self.____()</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Đóng bằng nút X của cửa sổ: <code>on_stop</code> cũng chạy, giống khi gọi <code>self.stop()</code>.</li></ul></div>
+    </section>
+
+    <details class="part" id="cuoi-buoi" open>
+      <summary><h2>Cuối buổi</h2></summary>
+      <ul>
+  <li>Commit: <code>git add .gitignore ex1*.py</code>, kiểm tra <code>git status</code> không có <code>.venv/</code>, rồi <code>git commit -m "Add session 1 Kivy exercises"</code>.</li>
+  <li>Câu hỏi: viết code lưu dữ liệu ra file khi người dùng đóng app thì đặt ở method nào? Đọc dữ liệu lên giao diện lúc mở app thì sao?</li>
+</ul>
+    </details>
+
+    <nav class="sess-nav"><a href="cp1404-lesson-09.html">&larr; Tổng quan Bài 09</a><a href="cp1404-lesson-09-2.html">Buổi 2 &rarr;</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year"></span> ITS ICT</div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    // Mở/đóng các mục thu gọn; mở mục được trỏ tới bằng #hash; mở hết khi in.
+    (function () {
+      const all = (sel) => document.querySelectorAll(sel);
+      document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+        const open = b.dataset.toggle === 'open';
+        all(b.dataset.target || 'main details').forEach(d => { d.open = open; });
+      }));
+      function openHash() {
+        const t = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+        if (!t) return;
+        if (t.tagName === 'DETAILS') t.open = true;
+        t.scrollIntoView();
+      }
+      window.addEventListener('hashchange', openHash);
+      openHash();
+      window.addEventListener('beforeprint', () => all('main details').forEach(d => { d.open = true; }));
+    })();
+  </script>
+</body>
+</html>

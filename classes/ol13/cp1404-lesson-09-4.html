@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CP1404 Bài 09 · Buổi 4: BoxLayout lồng nhau và size_hint | OL13 | ITS ICT</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/kivy-lesson.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../../">ITS ICT</a>
+      <nav>
+        <a href="../tc28/">IGCSE 9+10</a>
+        <a href="./" class="active">OL13</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p><a href="cp1404-lesson-09.html">&larr; Bài 09: GUI với Kivy (tổng quan)</a></p>
+    <ul class="sess-list"><li><a href="cp1404-lesson-09-1.html" title="Dự án Kivy đầu tiên và vòng đời của app">Buổi 1</a></li><li><a href="cp1404-lesson-09-2.html" title="Ngôn ngữ kv: tách giao diện ra file .kv">Buổi 2</a></li><li><a href="cp1404-lesson-09-3.html" title="Sự kiện và ids: nút gọi method, đọc ô nhập, ghi nhãn">Buổi 3</a></li><li><span aria-current="page">Buổi 4</span></li><li><a href="cp1404-lesson-09-5.html" title="GridLayout: form, bàn phím, bảng nút">Buổi 5</a></li><li><a href="cp1404-lesson-09-6.html" title="App tổng hợp: từ bản vẽ đến app chạy được">Buổi 6</a></li></ul>
+    <h1>CP1404 &middot; Bài 09 &middot; Buổi 4: BoxLayout lồng nhau và size_hint</h1>
+    <p class="lead">Xếp widget bằng <code>BoxLayout</code> ngang/dọc, lồng layout trong layout, chia tỷ lệ bằng <code>size_hint</code>, đặt kích thước cố định, thêm <code>padding</code> và <code>spacing</code>.</p>
+
+    <div class="note">
+      <strong>Cách dùng trang này</strong>
+      <ul>
+        <li>Mỗi bài có <b>UI mẫu</b> và <b>yêu cầu</b>. Tự làm trước; bí thì mở gợi ý <b>lần lượt</b> 1 &rarr; 2 &rarr; 3, mở một gợi ý rồi thử tiếp đã.</li>
+        <li>Không có lời giải. Làm xong thì đối chiếu với mục <b>Tự kiểm tra</b> cuối mỗi bài.</li>
+        <li>Mọi file đặt trong thư mục dự án <code>kivy_09/</code> (xem Buổi 1) và chạy từ thư mục này. Mỗi bài chạy được thì commit một lần.</li>
+      </ul>
+    </div>
+
+    <table class="grade">
+      <thead><tr><th>Phút (khoảng 60)</th><th>Hoạt động</th></tr></thead>
+      <tbody><tr><td>0–15</td><td>Lý thuyết: orientation, lồng nhau, size_hint, kích thước cố định, padding/spacing</td></tr><tr><td>15–52</td><td>Bài 4.1 – 4.4</td></tr><tr><td>52–60</td><td>Commit, câu hỏi cuối buổi. Bài 4.5 làm thêm ở nhà</td></tr></tbody>
+    </table>
+
+    <h2>Lý thuyết</h2>
+    <div class="theory">
+      <details class="lesson-plan" open id="lt-1">
+        <summary><h3>Layout là gì</h3></summary>
+        <p><b>Layout</b> là widget dùng để chứa widget khác; nó quyết định widget con nằm ở đâu và to bao nhiêu. Tự đặt toạ độ từng widget thì giao diện vỡ khi đổi kích thước cửa sổ; layout làm việc đó tự động.</p>
+<p class="legend">Hình trong mục này vẽ ở chế độ "khung layout": viền nét đứt xanh là BoxLayout, viền nâu là GridLayout, mỗi ô ghi loại widget. Chỉ thể hiện vị trí và tỷ lệ.</p><div class="mock-pair"><pre><code>BoxLayout:
+    Button:
+        text: "A"
+    Button:
+        text: "B"
+    Button:
+        text: "C"</code></pre><div><div class="kwin lay" style="height:221px;max-width:380px"><div class="kwin-bar"><span>Demo</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-h" data-tag="BoxLayout horizontal"><div class="k-w k-btn"><b>Button</b><small>A</small></div><div class="k-w k-btn"><b>Button</b><small>B</small></div><div class="k-w k-btn"><b>Button</b><small>C</small></div></div></div></div><p>Không khai báo <code>orientation</code> thì mặc định <code>"horizontal"</code>: <b>một hàng</b>, chia đều chiều ngang.</p></div></div><div class="mock-pair"><pre><code>BoxLayout:
+    orientation: "vertical"
+    Button:
+        text: "A"
+    Button:
+        text: "B"
+    Button:
+        text: "C"</code></pre><div><div class="kwin lay" style="height:221px;max-width:380px"><div class="kwin-bar"><span>Demo</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-btn"><b>Button</b><small>A</small></div><div class="k-w k-btn"><b>Button</b><small>B</small></div><div class="k-w k-btn"><b>Button</b><small>C</small></div></div></div></div><p><code>orientation: "vertical"</code>: <b>một cột</b>, thứ tự viết là thứ tự từ trên xuống.</p></div></div>
+      </details>
+      <details class="lesson-plan" open id="lt-2">
+        <summary><h3>Lồng layout và size_hint</h3></summary>
+        <p>BoxLayout chỉ xếp một chiều. Muốn trong một cột có một hàng "nhãn + ô nhập" thì đặt BoxLayout ngang <em>bên trong</em> BoxLayout dọc.</p><div class="mock-pair"><pre><code>BoxLayout:
+    orientation: "vertical"
+    BoxLayout:
+        Label:
+            text: "Name"
+            size_hint_x: 0.3
+        TextInput:
+            size_hint_x: 0.7
+    Label:
+        text: "Result"
+    Button:
+        text: "Go"
+        size_hint_y: 0.5</code></pre><div><div class="kwin lay" style="height:273px;max-width:380px"><div class="kwin-bar"><span>Demo</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-box k-h" data-tag="BoxLayout horizontal"><div class="k-w k-lbl" style="flex:0.3 1 0"><b>Label</b><small>Name</small></div><div class="k-w k-inp" style="flex:0.7 1 0"><b>TextInput</b></div></div><div class="k-w k-lbl"><b>Label</b><small>Result</small></div><div class="k-w k-btn" style="flex:0.5 1 0"><b>Button</b><small>Go</small></div></div></div></div><p>Hàng trên là BoxLayout ngang lồng bên trong: nhãn và ô nhập chia ngang 3 : 7. Nút cao bằng nửa mỗi hàng kia.</p></div></div><ul>
+  <li><code>size_hint</code> là <b>tỷ lệ so với các widget cùng cấp</b>, không phải pixel. Mặc định là 1, nên chia đều.</li>
+  <li>Layout ngang thì chỉnh <code>size_hint_x</code>; layout dọc thì chỉnh <code>size_hint_y</code>. Đặt nhầm chiều thì không có tác dụng.</li>
+</ul>
+      </details>
+      <details class="lesson-plan" open id="lt-3">
+        <summary><h3>Kích thước cố định, padding, spacing</h3></summary>
+        <div class="mock-pair"><pre><code>BoxLayout:
+    orientation: "vertical"
+    padding: 10
+    spacing: 6
+    Label:
+        text: "Content"
+    Button:
+        text: "Save"
+        size_hint_y: None
+        height: 50</code></pre><div><div class="kwin lay" style="height:221px;max-width:380px"><div class="kwin-bar"><span>Demo</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical" style="padding:22px 8px 8px;gap:6px"><div class="k-w k-lbl"><b>Label</b><small>Content</small></div><div class="k-w k-btn" style="flex:0 0 38px"><b>Button</b><small>Save</small></div></div></div></div><p>Nút luôn cao 50 dù phóng to cửa sổ; phần còn lại thuộc về nhãn. <code>padding</code>: khoảng trống quanh mép layout; <code>spacing</code>: khoảng cách giữa các con.</p></div></div><ul>
+  <li>Muốn cố định chiều cao: <code>size_hint_y: None</code> <b>rồi mới</b> <code>height: 50</code>. Thiếu dòng đầu thì <code>height</code> bị bỏ qua.</li>
+  <li>Chiều ngang tương tự: <code>size_hint_x: None</code> và <code>width: 80</code>.</li>
+  <li>Quy trình: <b>vẽ khung ra giấy trước</b>, khoanh từng hàng/cột thành một BoxLayout, rồi mới viết kv.</li>
+</ul>
+      </details>
+    </div>
+
+    <h2>Bài tập thực hành</h2>
+    <ul><li><a href="#bai-4-1">Bài 4.1</a> Header, nội dung, footer <span class="lv lv1">Dễ</span></li><li><a href="#bai-4-2">Bài 4.2</a> Form hai hàng bằng BoxLayout lồng nhau <span class="lv lv1">Dễ</span></li><li><a href="#bai-4-3">Bài 4.3</a> Thanh công cụ và menu bên trái <span class="lv lv2">Vừa</span></li><li><a href="#bai-4-4">Bài 4.4</a> Khung chat <span class="lv lv2">Vừa</span></li><li><a href="#bai-4-5">Bài 4.5</a> Thử thách: màn hình đăng nhập căn giữa <span class="lv lv3">Khó</span></li></ul>
+    <div class="toolbar">
+      <button type="button" data-toggle="close" data-target="details.hint">Đóng tất cả gợi ý</button>
+    </div>
+    
+    <section class="ex" id="bai-4-1">
+      <h3><span class="ex-no">Bài 4.1</span> Header, nội dung, footer <span class="lv lv1">Dễ</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:260px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.1</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-lbl" style="flex:0 0 46px;font-size:22px;font-weight:700">My Notes</div><div class="k-w k-lbl" style="color:#cbd5e1">Content area
+(fills the rest of the window)</div><div class="k-w k-lbl" style="flex:0 0 28px;font-size:12px;color:#9ca3af">v1.0 · CP1404</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Header <code>My Notes</code> cao cố định 60, chữ đậm cỡ 28.</li>
+  <li>Footer <code>v1.0 · CP1404</code> cao cố định 30, chữ xám cỡ 14.</li>
+  <li>Phần giữa chiếm toàn bộ chỗ còn lại. Phóng to cửa sổ: chỉ phần giữa giãn ra.</li>
+</ul>
+          <p class="files">File: <code>ex41_page.py</code>, <code>ex41_page.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:338px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.1</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-lbl" style="flex:0 0 46px"><b>Label</b><small>My Notes</small></div><div class="k-w k-lbl"><b>Label</b><small>Content area</small></div><div class="k-w k-lbl" style="flex:0 0 28px"><b>Label</b><small>v1.0 · CP1404</small></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Cả header và footer cần cặp <code>size_hint_y: None</code> + <code>height</code>.</li>
+  <li>Phần giữa giữ <code>size_hint</code> mặc định, nên nhận hết chỗ còn lại.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex41_page.kv</p><pre><code>BoxLayout:
+    orientation: "vertical"
+    Label:
+        text: "My Notes"
+        bold: True
+        font_size: 28
+        size_hint_y: ____
+        height: ____
+    Label:
+        text: "Content area"
+    Label:
+        text: "v1.0 · CP1404"
+        ____</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Kéo cửa sổ cao gấp đôi: header và footer giữ nguyên chiều cao.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-4-2">
+      <h3><span class="ex-no">Bài 4.2</span> Form hai hàng bằng BoxLayout lồng nhau <span class="lv lv1">Dễ</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:250px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.2</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" style="padding:6px;gap:6px"><div class="k-box k-h"><div class="k-w k-lbl" style="flex:0.3 1 0">Name</div><div class="k-w k-inp" style="flex:0.7 1 0">Lan</div></div><div class="k-box k-h"><div class="k-w k-lbl" style="flex:0.3 1 0">City</div><div class="k-w k-inp" style="flex:0.7 1 0">Hue</div></div><div class="k-w k-btn" style="flex:0 0 40px">Save</div><div class="k-w k-lbl" style="color:#86efac">Lan from Hue</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Hai hàng: nhãn chiếm 30% chiều ngang, ô nhập 70%.</li>
+  <li>Nút <code>Save</code> cao cố định 50; nhãn kết quả ở dưới: <code>Lan from Hue</code>.</li>
+  <li>Layout ngoài có <code>padding: 10</code>, <code>spacing: 8</code>.</li>
+</ul>
+          <p class="files">File: <code>ex42_form.py</code>, <code>ex42_form.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:325px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.2</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical" style="padding:20px 6px 6px;gap:6px"><div class="k-box k-h" data-tag="BoxLayout horizontal"><div class="k-w k-lbl" style="flex:0.3 1 0"><b>Label</b><small>Name</small></div><div class="k-w k-inp" style="flex:0.7 1 0"><b>TextInput</b><small>id: input_name</small></div></div><div class="k-box k-h" data-tag="BoxLayout horizontal"><div class="k-w k-lbl" style="flex:0.3 1 0"><b>Label</b><small>City</small></div><div class="k-w k-inp" style="flex:0.7 1 0"><b>TextInput</b><small>id: input_city</small></div></div><div class="k-w k-btn" style="flex:0 0 40px"><b>Button</b><small>Save</small></div><div class="k-w k-lbl"><b>Label</b><small>id: output_label</small></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Mỗi hàng là một <code>BoxLayout</code> ngang (không cần viết <code>orientation</code>) chứa <code>Label</code> + <code>TextInput</code>.</li>
+  <li>Tỷ lệ trong hàng ngang dùng <code>size_hint_x</code>.</li>
+  <li>Method <code>handle_save</code> đọc hai ô, ghi vào nhãn.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex42_form.kv</p><pre><code>BoxLayout:
+    orientation: "vertical"
+    padding: 10
+    spacing: ____
+    BoxLayout:
+        Label:
+            text: "Name"
+            size_hint_x: ____
+        TextInput:
+            id: input_name
+            multiline: False
+            size_hint_x: ____
+    ____:
+        # City row, same pattern
+    Button:
+        text: "Save"
+        size_hint_y: None
+        height: 50
+        on_release: app.____()
+    Label:
+        id: output_label</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Hai cột nhãn thẳng hàng vì hai hàng dùng cùng tỷ lệ 0.3 / 0.7. Đổi một hàng thành 0.5 / 0.5 để thấy cột bị lệch.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-4-3">
+      <h3><span class="ex-no">Bài 4.3</span> Thanh công cụ và menu bên trái <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:250px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.3</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-box k-h" style="flex:0 0 40px"><div class="k-w k-btn">New</div><div class="k-w k-btn">Open</div><div class="k-w k-btn">Save</div><div class="k-w k-btn">Help</div></div><div class="k-box k-h"><div class="k-box k-v" style="flex:0.25 1 0"><div class="k-w k-btn">Home</div><div class="k-w k-btn">Profile</div><div class="k-w k-btn">Settings</div></div><div class="k-w k-lbl" style="flex:0.75 1 0;font-size:18px">You clicked: Profile</div></div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Hàng trên cùng cao cố định 50, có 4 nút đều nhau: New, Open, Save, Help.</li>
+  <li>Bên dưới: cột menu bên trái (25% chiều ngang) gồm Home, Profile, Settings; vùng nội dung bên phải (75%).</li>
+  <li>Bấm <b>bất kỳ</b> nút nào trong 7 nút: vùng nội dung hiện <code>You clicked: &lt;tên nút&gt;</code>.</li>
+</ul>
+          <p class="files">File: <code>ex43_menu.py</code>, <code>ex43_menu.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:325px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.3</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-box k-h" data-tag="BoxLayout horizontal" style="flex:0 0 58px"><div class="k-w k-btn"><b>Button</b><small>New</small></div><div class="k-w k-btn"><b>Button</b><small>Open</small></div><div class="k-w k-btn"><b>Button</b><small>Save</small></div><div class="k-w k-btn"><b>Button</b><small>Help</small></div></div><div class="k-box k-h" data-tag="BoxLayout horizontal"><div class="k-box k-v" data-tag="BoxLayout vertical" style="flex:0.25 1 0"><div class="k-w k-btn"><b>Button</b><small>Home</small></div><div class="k-w k-btn"><b>Button</b><small>Profile</small></div><div class="k-w k-btn"><b>Button</b><small>Settings</small></div></div><div class="k-w k-lbl" style="flex:0.75 1 0"><b>Label</b><small>You clicked: Profile</small></div></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Khung ngoài dọc gồm 2 phần: hàng nút (BoxLayout ngang, cao cố định) và phần dưới (BoxLayout ngang).</li>
+  <li>Phần dưới chứa một BoxLayout <em>dọc</em> (menu) và một Label; chia bằng <code>size_hint_x</code> 0.25 / 0.75.</li>
+  <li>Một method cho cả 7 nút: <code>on_release: app.handle_menu(self.text)</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex43_menu.kv (khung)</p><pre><code>BoxLayout:
+    orientation: "vertical"
+    BoxLayout:
+        size_hint_y: None
+        height: ____
+        Button:
+            text: "New"
+            on_release: app.handle_menu(____)
+        # Open, Save, Help ...
+    BoxLayout:
+        BoxLayout:
+            orientation: "____"
+            size_hint_x: ____
+            # Home, Profile, Settings ...
+        Label:
+            id: content_label
+            size_hint_x: ____</code></pre><p class="file">ex43_menu.py</p><pre><code>    def handle_menu(self, name):
+        self.root.ids.content_label.text = ____</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Có 3 mức lồng nhau. Đếm số <code>BoxLayout</code> trong file: phải là 4.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-4-4">
+      <h3><span class="ex-no">Bài 4.4</span> Khung chat <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:250px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.4</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" style="padding:4px;gap:4px"><div class="k-w k-lbl k-tl">You: Hi
+You: Is the lab open today?
+You: Thanks!</div><div class="k-box k-h" style="flex:0 0 40px;gap:4px"><div class="k-w k-inp ph">Type a message</div><div class="k-w k-btn" style="flex:0 0 70px">Send</div></div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Vùng tin nhắn chiếm gần hết cửa sổ, chữ căn <b>trái, trên</b>.</li>
+  <li>Hàng dưới cao 50: ô nhập giãn theo cửa sổ, nút <code>Send</code> rộng cố định 80.</li>
+  <li>Bấm Send hoặc Enter: thêm dòng <code>You: &lt;tin nhắn&gt;</code> vào vùng tin nhắn, xoá ô nhập. Tin nhắn rỗng thì bỏ qua.</li>
+</ul>
+          <p class="files">File: <code>ex44_chat.py</code>, <code>ex44_chat.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:325px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.4</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical" style="padding:18px 4px 4px;gap:4px"><div class="k-w k-lbl k-tl"><b>Label</b><small>id: messages_label</small></div><div class="k-box k-h" data-tag="BoxLayout horizontal" style="flex:0 0 58px;gap:4px"><div class="k-w k-inp"><b>TextInput</b><small>id: input_message</small></div><div class="k-w k-btn" style="flex:0 0 70px"><b>Button</b><small>Send</small></div></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Căn trái-trên cho Label nhiều dòng: <code>text_size: self.size</code>, <code>halign: "left"</code>, <code>valign: "top"</code>. Thiếu <code>text_size</code> thì <code>halign</code>/<code>valign</code> không có tác dụng.</li>
+  <li>Nút rộng cố định: <code>size_hint_x: None</code> + <code>width: 80</code>.</li>
+  <li>Nối thêm dòng: <code>label.text += f"You: {message}\n"</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex44_chat.kv (trích)</p><pre><code>    Label:
+        id: messages_label
+        text: ""
+        text_size: ____
+        halign: "____"
+        valign: "____"
+    BoxLayout:
+        size_hint_y: None
+        height: 50
+        TextInput:
+            id: input_message
+            multiline: False
+            on_text_validate: app.handle_send()
+        Button:
+            text: "Send"
+            size_hint_x: ____
+            width: ____
+            on_release: app.handle_send()</code></pre><p class="file">ex44_chat.py</p><pre><code>    def handle_send(self):
+        message = self.root.ids.input_message.text.strip()
+        if ____:
+            self.root.ids.messages_label.text += ____
+        self.root.ids.input_message.text = ____</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Gửi 3 tin: hiện 3 dòng từ trên xuống, sát lề trái.</li><li>Kéo rộng cửa sổ: chỉ ô nhập rộng ra, nút giữ nguyên.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-4-5">
+      <h3><span class="ex-no">Bài 4.5</span> Thử thách: màn hình đăng nhập căn giữa <span class="lv lv3">Khó</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:330px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.5</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" style="padding:14px;gap:6px"><div class="k-w k-spc"></div><div class="k-w k-lbl" style="flex:0 0 40px;font-size:26px;font-weight:700">Login</div><div class="k-box k-h" style="flex:0 0 34px"><div class="k-w k-lbl" style="flex:0.35 1 0">User</div><div class="k-w k-inp" style="flex:0.65 1 0">lan</div></div><div class="k-box k-h" style="flex:0 0 34px"><div class="k-w k-lbl" style="flex:0.35 1 0">Password</div><div class="k-w k-inp" style="flex:0.65 1 0">••••••</div></div><div class="k-box k-h" style="flex:0 0 36px;gap:6px"><div class="k-w k-btn">Login</div><div class="k-w k-btn">Clear</div></div><div class="k-w k-lbl" style="flex:0 0 30px;color:#86efac">Welcome, lan!</div><div class="k-w k-spc"></div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Khối đăng nhập nằm giữa theo chiều dọc: tiêu đề, hai hàng User/Password (mỗi hàng cao 40), hàng hai nút Login/Clear, nhãn thông báo.</li>
+  <li>Ô mật khẩu hiện dấu chấm thay cho chữ.</li>
+  <li>Login: thiếu ô nào thì báo <code>Please fill in both fields</code>; đủ thì <code>Welcome, &lt;user&gt;!</code>. (Bài này không kiểm tra mật khẩu thật; không bao giờ viết mật khẩu thật vào code.)</li>
+  <li>Clear: xoá hai ô và thông báo.</li>
+</ul>
+          <p class="files">File: <code>ex45_login.py</code>, <code>ex45_login.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:429px;max-width:380px"><div class="kwin-bar"><span>Exercise 4.5</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical" style="padding:28px 14px 14px;gap:6px"><div class="k-w k-spc"><b>Widget</b></div><div class="k-w k-lbl" style="flex:0 0 40px"><b>Label</b><small>Login</small></div><div class="k-box k-h" data-tag="BoxLayout horizontal" style="flex:0 0 52px"><div class="k-w k-lbl" style="flex:0.35 1 0"><b>Label</b><small>User</small></div><div class="k-w k-inp" style="flex:0.65 1 0"><b>TextInput</b><small>lan</small></div></div><div class="k-box k-h" data-tag="BoxLayout horizontal" style="flex:0 0 52px"><div class="k-w k-lbl" style="flex:0.35 1 0"><b>Label</b><small>Password</small></div><div class="k-w k-inp" style="flex:0.65 1 0"><b>TextInput</b><small>secret</small></div></div><div class="k-box k-h" data-tag="BoxLayout horizontal" style="flex:0 0 54px;gap:6px"><div class="k-w k-btn"><b>Button</b><small>Login</small></div><div class="k-w k-btn"><b>Button</b><small>Clear</small></div></div><div class="k-w k-lbl" style="flex:0 0 30px"><b>Label</b><small>Welcome, lan!</small></div><div class="k-w k-spc"><b>Widget</b></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Đẩy khối vào giữa: đặt một <code>Widget:</code> rỗng ở <b>đầu</b> và một ở <b>cuối</b> layout dọc. Hai widget rỗng chia đều chỗ thừa.</li>
+  <li>Các hàng có chiều cao cố định (<code>size_hint_y: None</code>, <code>height</code>), nên phóng to cửa sổ thì chỉ hai widget rỗng giãn ra.</li>
+  <li>Ô mật khẩu: <code>password: True</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex45_login.kv (khung)</p><pre><code>BoxLayout:
+    orientation: "vertical"
+    padding: 20
+    spacing: 8
+    ____:
+    Label:
+        text: "Login"
+        size_hint_y: None
+        height: 50
+    BoxLayout:
+        size_hint_y: None
+        height: 40
+        Label:
+            text: "User"
+            size_hint_x: 0.35
+        TextInput:
+            id: input_user
+            multiline: False
+            size_hint_x: 0.65
+    # Password row: same pattern + password: ____
+    # Buttons row, message label ...
+    ____:</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Phóng to cửa sổ: khối đăng nhập luôn ở giữa, các hàng không bị kéo cao ra.</li></ul></div>
+    </section>
+
+    <details class="part" id="cuoi-buoi" open>
+      <summary><h2>Cuối buổi</h2></summary>
+      <ul>
+  <li>Commit các file <code>ex4*</code>.</li>
+  <li>Câu hỏi: nút đặt <code>height: 50</code> nhưng vẫn cao bằng các widget khác. Thiếu dòng nào?</li>
+</ul>
+    </details>
+
+    <nav class="sess-nav"><a href="cp1404-lesson-09-3.html">&larr; Buổi 3</a><a href="cp1404-lesson-09-5.html">Buổi 5 &rarr;</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year"></span> ITS ICT</div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    // Mở/đóng các mục thu gọn; mở mục được trỏ tới bằng #hash; mở hết khi in.
+    (function () {
+      const all = (sel) => document.querySelectorAll(sel);
+      document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+        const open = b.dataset.toggle === 'open';
+        all(b.dataset.target || 'main details').forEach(d => { d.open = open; });
+      }));
+      function openHash() {
+        const t = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+        if (!t) return;
+        if (t.tagName === 'DETAILS') t.open = true;
+        t.scrollIntoView();
+      }
+      window.addEventListener('hashchange', openHash);
+      openHash();
+      window.addEventListener('beforeprint', () => all('main details').forEach(d => { d.open = true; }));
+    })();
+  </script>
+</body>
+</html>

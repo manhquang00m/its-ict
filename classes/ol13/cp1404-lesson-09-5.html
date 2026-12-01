@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CP1404 Bài 09 · Buổi 5: GridLayout: form, bàn phím, bảng nút | OL13 | ITS ICT</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/kivy-lesson.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../../">ITS ICT</a>
+      <nav>
+        <a href="../tc28/">IGCSE 9+10</a>
+        <a href="./" class="active">OL13</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p><a href="cp1404-lesson-09.html">&larr; Bài 09: GUI với Kivy (tổng quan)</a></p>
+    <ul class="sess-list"><li><a href="cp1404-lesson-09-1.html" title="Dự án Kivy đầu tiên và vòng đời của app">Buổi 1</a></li><li><a href="cp1404-lesson-09-2.html" title="Ngôn ngữ kv: tách giao diện ra file .kv">Buổi 2</a></li><li><a href="cp1404-lesson-09-3.html" title="Sự kiện và ids: nút gọi method, đọc ô nhập, ghi nhãn">Buổi 3</a></li><li><a href="cp1404-lesson-09-4.html" title="BoxLayout lồng nhau và size_hint">Buổi 4</a></li><li><span aria-current="page">Buổi 5</span></li><li><a href="cp1404-lesson-09-6.html" title="App tổng hợp: từ bản vẽ đến app chạy được">Buổi 6</a></li></ul>
+    <h1>CP1404 &middot; Bài 09 &middot; Buổi 5: GridLayout: form, bàn phím, bảng nút</h1>
+    <p class="lead">Dùng <code>GridLayout</code> cho bố cục hai chiều (form nhiều hàng, bàn phím số, bảng nút), kết hợp với BoxLayout, và dùng một method chung cho nhiều nút.</p>
+
+    <div class="note">
+      <strong>Cách dùng trang này</strong>
+      <ul>
+        <li>Mỗi bài có <b>UI mẫu</b> và <b>yêu cầu</b>. Tự làm trước; bí thì mở gợi ý <b>lần lượt</b> 1 &rarr; 2 &rarr; 3, mở một gợi ý rồi thử tiếp đã.</li>
+        <li>Không có lời giải. Làm xong thì đối chiếu với mục <b>Tự kiểm tra</b> cuối mỗi bài.</li>
+        <li>Mọi file đặt trong thư mục dự án <code>kivy_09/</code> (xem Buổi 1) và chạy từ thư mục này. Mỗi bài chạy được thì commit một lần.</li>
+      </ul>
+    </div>
+
+    <table class="grade">
+      <thead><tr><th>Phút (khoảng 60)</th><th>Hoạt động</th></tr></thead>
+      <tbody><tr><td>0–12</td><td>Lý thuyết: cols/rows, thứ tự điền, chọn Box hay Grid, một method cho nhiều nút</td></tr><tr><td>12–52</td><td>Bài 5.1 – 5.4</td></tr><tr><td>52–60</td><td>Commit, câu hỏi cuối buổi. Bài 5.5 làm thêm ở nhà</td></tr></tbody>
+    </table>
+
+    <h2>Lý thuyết</h2>
+    <div class="theory">
+      <details class="lesson-plan" open id="lt-1">
+        <summary><h3>GridLayout</h3></summary>
+        <div class="mock-pair"><pre><code>GridLayout:
+    cols: 2
+    Label:
+        text: "Name"
+    TextInput:
+        id: input_name
+    Label:
+        text: "Age"
+    TextInput:
+        id: input_age
+    Label:
+        text: "Email"
+    TextInput:
+        id: input_email</code></pre><div><div class="kwin lay" style="height:260px;max-width:380px"><div class="kwin-bar"><span>Demo</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-grid" data-tag="GridLayout cols: 2" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="k-w k-lbl"><b>Label</b><small>Name</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_name</small></div><div class="k-w k-lbl"><b>Label</b><small>Age</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_age</small></div><div class="k-w k-lbl"><b>Label</b><small>Email</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_email</small></div></div></div></div><p>GridLayout điền <b>từ trái sang phải</b>; đủ <code>cols</code> ô thì <b>xuống hàng</b>. Không cần viết từng hàng.</p></div></div><ul>
+  <li>Bắt buộc có <code>cols</code> hoặc <code>rows</code>; thiếu thì Kivy báo lỗi khi chạy.</li>
+  <li>Viết sai thứ tự (hai Label liền nhau) thì nhãn và ô nhập lệch cột.</li>
+  <li>Các ô trong lưới mặc định bằng nhau. Lưới cũng có <code>padding</code> và <code>spacing</code>.</li>
+</ul>
+      </details>
+      <details class="lesson-plan" open id="lt-2">
+        <summary><h3>Chọn BoxLayout hay GridLayout</h3></summary>
+        <table class="grade">
+  <thead><tr><th></th><th>BoxLayout</th><th>GridLayout</th></tr></thead>
+  <tbody>
+    <tr><td>Xếp theo</td><td>Một chiều: một hàng hoặc một cột</td><td>Hai chiều: hàng &times; cột</td></tr>
+    <tr><td>Thuộc tính chính</td><td><code>orientation</code></td><td><code>cols</code> hoặc <code>rows</code></td></tr>
+    <tr><td>Dùng khi</td><td>Khung màn hình, thanh nút, một hàng "nhãn + ô nhập"</td><td>Form nhiều hàng có cột thẳng, bàn phím số, bảng nút đều</td></tr>
+  </tbody>
+</table>
+<p>Quy tắc: <b>đếm số chiều</b>. Màn hình thật thường là BoxLayout dọc làm khung, bên trong có GridLayout và BoxLayout ngang.</p>
+      </details>
+      <details class="lesson-plan" open id="lt-3">
+        <summary><h3>Một method cho nhiều nút</h3></summary>
+        <div class="mock-pair"><p class="file">kv</p><pre><code>    Button:
+        text: "7"
+        on_release: app.handle_digit(self.text)
+    Button:
+        text: "8"
+        on_release: app.handle_digit(self.text)</code></pre><p class="file">py</p><pre><code>    def handle_digit(self, digit):
+        """digit is the text of the button."""
+        display = self.root.ids.display_label
+        display.text += digit</code></pre></div>
+<p>Truyền <code>self.text</code> (chữ trên nút) hoặc <code>self</code> (cả cái nút) để method biết nút nào được bấm, thay vì viết 10 method gần giống nhau.</p>
+      </details>
+    </div>
+
+    <h2>Bài tập thực hành</h2>
+    <ul><li><a href="#bai-5-1">Bài 5.1</a> Form hồ sơ ba hàng <span class="lv lv1">Dễ</span></li><li><a href="#bai-5-2">Bài 5.2</a> Bàn phím số <span class="lv lv2">Vừa</span></li><li><a href="#bai-5-3">Bài 5.3</a> Bảng màu <span class="lv lv2">Vừa</span></li><li><a href="#bai-5-4">Bài 5.4</a> Máy tính hai số <span class="lv lv2">Vừa</span></li><li><a href="#bai-5-5">Bài 5.5</a> Thử thách: cờ ca-rô 3 × 3 <span class="lv lv3">Khó</span></li></ul>
+    <div class="toolbar">
+      <button type="button" data-toggle="close" data-target="details.hint">Đóng tất cả gợi ý</button>
+    </div>
+    
+    <section class="ex" id="bai-5-1">
+      <h3><span class="ex-no">Bài 5.1</span> Form hồ sơ ba hàng <span class="lv lv1">Dễ</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:260px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.1</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="k-w k-lbl">Name</div><div class="k-w k-inp">An</div><div class="k-w k-lbl">Age</div><div class="k-w k-inp">20</div><div class="k-w k-lbl">Email</div><div class="k-w k-inp">an@example.com</div></div><div class="k-box k-h" style="flex:0 0 40px"><div class="k-w k-btn">Save</div><div class="k-w k-btn">Clear</div></div><div class="k-w k-lbl" style="flex:0 0 40px;color:#86efac">An (20) - an@example.com</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Form 3 hàng Name, Age, Email bằng <code>GridLayout</code> 2 cột. Ô Age chỉ cho gõ số nguyên.</li>
+  <li>Hàng 2 nút Save, Clear cao 50; nhãn kết quả cao 50.</li>
+  <li>Save: <code>An (20) - an@example.com</code>. Clear: xoá ba ô và nhãn.</li>
+</ul>
+          <p class="files">File: <code>ex51_profile.py</code>, <code>ex51_profile.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:338px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.1</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-grid" data-tag="GridLayout cols: 2" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="k-w k-lbl"><b>Label</b><small>Name</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_name</small></div><div class="k-w k-lbl"><b>Label</b><small>Age</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_age</small></div><div class="k-w k-lbl"><b>Label</b><small>Email</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_email</small></div></div><div class="k-box k-h" data-tag="BoxLayout horizontal" style="flex:0 0 58px"><div class="k-w k-btn"><b>Button</b><small>Save</small></div><div class="k-w k-btn"><b>Button</b><small>Clear</small></div></div><div class="k-w k-lbl" style="flex:0 0 40px"><b>Label</b><small>id: output_label</small></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Khung ngoài: BoxLayout dọc chứa GridLayout, BoxLayout ngang (hai nút), Label.</li>
+  <li>Chỉ cho gõ số nguyên: <code>input_filter: "int"</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex51_profile.kv (trích)</p><pre><code>BoxLayout:
+    orientation: "vertical"
+    GridLayout:
+        cols: ____
+        Label:
+            text: "Name"
+        TextInput:
+            id: input_name
+            multiline: False
+        # Age row: input_filter: "____"
+        # Email row
+    BoxLayout:
+        size_hint_y: None
+        height: 50
+        # Save, Clear</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Thử gõ chữ vào ô Age: không gõ được.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-5-2">
+      <h3><span class="ex-no">Bài 5.2</span> Bàn phím số <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:320px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.2</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-lbl" style="flex:0 0 48px;font-size:30px;font-weight:700">2026</div><div class="k-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="k-w k-btn">1</div><div class="k-w k-btn">2</div><div class="k-w k-btn">3</div><div class="k-w k-btn">4</div><div class="k-w k-btn">5</div><div class="k-w k-btn">6</div><div class="k-w k-btn">7</div><div class="k-w k-btn">8</div><div class="k-w k-btn">9</div><div class="k-w k-btn" style="background:#7c2d12">Del</div><div class="k-w k-btn">0</div><div class="k-w k-btn" style="background:#14532d">OK</div></div><div class="k-w k-lbl" style="flex:0 0 30px;color:#86efac">You entered: 2026</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Màn hình số ở trên; lưới 4 hàng &times; 3 cột: 1–9, <code>Del</code>, <code>0</code>, <code>OK</code>.</li>
+  <li>Bấm chữ số: thêm vào cuối màn hình (tối đa 8 chữ số). <code>Del</code>: xoá chữ số cuối. <code>OK</code>: nhãn dưới hiện <code>You entered: …</code>.</li>
+  <li>Mười nút chữ số dùng chung <b>một</b> method.</li>
+</ul>
+          <p class="files">File: <code>ex52_keypad.py</code>, <code>ex52_keypad.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:416px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.2</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-lbl" style="flex:0 0 48px"><b>Label</b><small>id: display_label</small></div><div class="k-grid" data-tag="GridLayout cols: 3" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="k-w k-btn"><b>Button</b><small>1</small></div><div class="k-w k-btn"><b>Button</b><small>2</small></div><div class="k-w k-btn"><b>Button</b><small>3</small></div><div class="k-w k-btn"><b>Button</b><small>4</small></div><div class="k-w k-btn"><b>Button</b><small>5</small></div><div class="k-w k-btn"><b>Button</b><small>6</small></div><div class="k-w k-btn"><b>Button</b><small>7</small></div><div class="k-w k-btn"><b>Button</b><small>8</small></div><div class="k-w k-btn"><b>Button</b><small>9</small></div><div class="k-w k-btn"><b>Button</b><small>Del</small></div><div class="k-w k-btn"><b>Button</b><small>0</small></div><div class="k-w k-btn"><b>Button</b><small>OK</small></div></div><div class="k-w k-lbl" style="flex:0 0 30px"><b>Label</b><small>id: message_label</small></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Lưới 12 ô, <code>cols: 3</code>, viết các nút theo thứ tự đọc từ trái sang phải, trên xuống dưới.</li>
+  <li><code>handle_digit(self, digit)</code> gọi bằng <code>app.handle_digit(self.text)</code>.</li>
+  <li>Xoá ký tự cuối của chuỗi: <code>text[:-1]</code>. Giới hạn độ dài: kiểm tra <code>len(...)</code> trước khi thêm.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex52_keypad.py</p><pre><code>MAX_DIGITS = 8
+
+
+    def handle_digit(self, digit):
+        display = self.root.ids.display_label
+        if len(display.text) &lt; ____:
+            display.text += ____
+
+    def handle_delete(self):
+        display = self.root.ids.display_label
+        display.text = display.text[____]
+
+    def handle_ok(self):
+        self.root.ids.message_label.text = f"You entered: {____}"</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Bấm 9 chữ số: chỉ 8 chữ số được giữ.</li><li>Bấm Del khi màn hình trống: không lỗi.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-5-3">
+      <h3><span class="ex-no">Bài 5.3</span> Bảng màu <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:290px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.3</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-lbl" style="flex:0 0 50px;font-size:22px;color:#f97316">You picked: Orange</div><div class="k-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="k-w k-btn" style="background:#dc2626">Red</div><div class="k-w k-btn" style="background:#16a34a">Green</div><div class="k-w k-btn" style="background:#2563eb">Blue</div><div class="k-w k-btn" style="background:#eab308">Yellow</div><div class="k-w k-btn" style="background:#f97316">Orange</div><div class="k-w k-btn" style="background:#9333ea">Purple</div><div class="k-w k-btn" style="background:#ec4899">Pink</div><div class="k-w k-btn" style="background:#6b7280">Grey</div><div class="k-w k-btn" style="color:#111;background:#f1f5f9">White</div></div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Lưới 3 &times; 3 nút, mỗi nút một màu và ghi tên màu.</li>
+  <li>Bấm nút: nhãn trên cùng hiện <code>You picked: &lt;tên&gt;</code> và <b>chữ của nhãn đổi sang đúng màu đó</b>.</li>
+</ul>
+          <p class="files">File: <code>ex53_palette.py</code>, <code>ex53_palette.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:377px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.3</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-lbl" style="flex:0 0 50px"><b>Label</b><small>id: picked_label</small></div><div class="k-grid" data-tag="GridLayout cols: 3" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="k-w k-btn"><b>Button</b><small>Red</small></div><div class="k-w k-btn"><b>Button</b><small>Green</small></div><div class="k-w k-btn"><b>Button</b><small>Blue</small></div><div class="k-w k-btn"><b>Button</b><small>Yellow</small></div><div class="k-w k-btn"><b>Button</b><small>Orange</small></div><div class="k-w k-btn"><b>Button</b><small>Purple</small></div><div class="k-w k-btn"><b>Button</b><small>Pink</small></div><div class="k-w k-btn"><b>Button</b><small>Grey</small></div><div class="k-w k-btn"><b>Button</b><small>White</small></div></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Nút có màu "thật": <code>background_normal: ""</code> rồi <code>background_color: 1, 0, 0, 1</code>. Thiếu dòng đầu thì màu chỉ nhuộm lên nền xám nên trông tối.</li>
+  <li>Truyền cả nút: <code>app.handle_pick(self)</code>; trong method dùng <code>button.text</code> và <code>button.background_color</code>.</li>
+  <li>Màu chữ của nhãn: <code>label.color = button.background_color</code>.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex53_palette.kv (một nút)</p><pre><code>        Button:
+            text: "Red"
+            background_normal: ____
+            background_color: 1, 0, 0, 1
+            on_release: app.handle_pick(____)</code></pre><p class="file">ex53_palette.py</p><pre><code>    def handle_pick(self, button):
+        label = self.root.ids.picked_label
+        label.text = f"You picked: {____}"
+        label.color = ____</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Chọn White: chữ nhãn màu trắng. Chọn Grey: chữ xám.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-5-4">
+      <h3><span class="ex-no">Bài 5.4</span> Máy tính hai số <span class="lv lv2">Vừa</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:260px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.4</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="k-w k-lbl">A</div><div class="k-w k-inp">12</div><div class="k-w k-lbl">B</div><div class="k-w k-inp">4</div></div><div class="k-grid" style="flex:0 0 50px;grid-template-columns:repeat(4,minmax(0,1fr))"><div class="k-w k-btn">+</div><div class="k-w k-btn">-</div><div class="k-w k-btn">x</div><div class="k-w k-btn">/</div></div><div class="k-w k-lbl" style="flex:0 0 60px;font-size:24px">12 / 4 = 3.0</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Hai ô nhập A, B (cho gõ số thực). Hàng 4 nút phép tính <code>+ - x /</code>, cao 60.</li>
+  <li>Bấm phép tính: nhãn hiện ví dụ <code>12 / 4 = 3.0</code>.</li>
+  <li>Chia cho 0: <code>Cannot divide by 0</code>. Ô trống: <code>Enter two numbers</code> (không được crash).</li>
+</ul>
+          <p class="files">File: <code>ex54_calc.py</code>, <code>ex54_calc.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:338px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.4</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-grid" data-tag="GridLayout cols: 2" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="k-w k-lbl"><b>Label</b><small>A</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_a</small></div><div class="k-w k-lbl"><b>Label</b><small>B</small></div><div class="k-w k-inp"><b>TextInput</b><small>id: input_b</small></div></div><div class="k-grid" data-tag="GridLayout cols: 4" style="flex:0 0 68px;grid-template-columns:repeat(4,minmax(0,1fr))"><div class="k-w k-btn"><b>Button</b><small>+</small></div><div class="k-w k-btn"><b>Button</b><small>-</small></div><div class="k-w k-btn"><b>Button</b><small>x</small></div><div class="k-w k-btn"><b>Button</b><small>/</small></div></div><div class="k-w k-lbl" style="flex:0 0 60px"><b>Label</b><small>id: result_label</small></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Hàng phép tính có thể là GridLayout <code>cols: 4</code> (hoặc BoxLayout ngang).</li>
+  <li>Một method <code>handle_calc(self, operator)</code>, gọi bằng <code>app.handle_calc(self.text)</code>; trong method dùng <code>if/elif</code> theo <code>operator</code>.</li>
+  <li><code>float("")</code> gây <code>ValueError</code>: bọc phần đọc số trong <code>try/except ValueError</code> (bài 02). Kiểm tra lỗi kỹ hơn để sang bài 10.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex54_calc.py</p><pre><code>    def handle_calc(self, operator):
+        try:
+            a = float(self.root.ids.input_a.text)
+            b = ____
+        except ____:
+            self.root.ids.result_label.text = "Enter two numbers"
+            return
+        if operator == "+":
+            result = a + b
+        elif operator == "-":
+            result = ____
+        elif operator == "x":
+            result = ____
+        elif b == 0:
+            self.root.ids.result_label.text = "____"
+            return
+        else:
+            result = ____
+        self.root.ids.result_label.text = f"{a:g} {operator} {b:g} = {result}"</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>12 và 4: thử cả 4 phép. 5 và 0 rồi bấm <code>/</code>: không crash.</li><li>Để trống B: hiện lời nhắc.</li></ul></div>
+    </section>
+    <section class="ex" id="bai-5-5">
+      <h3><span class="ex-no">Bài 5.5</span> Thử thách: cờ ca-rô 3 × 3 <span class="lv lv3">Khó</span></h3>
+      <div class="ex-grid">
+        <figure><div class="kwin" style="height:330px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.5</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v"><div class="k-w k-lbl" style="flex:0 0 44px;font-size:22px">O to play</div><div class="k-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="k-w k-btn" style="font-size:28px">X</div><div class="k-w k-btn"></div><div class="k-w k-btn" style="font-size:28px">O</div><div class="k-w k-btn"></div><div class="k-w k-btn" style="font-size:28px">X</div><div class="k-w k-btn"></div><div class="k-w k-btn"></div><div class="k-w k-btn"></div><div class="k-w k-btn"></div></div><div class="k-w k-btn" style="flex:0 0 40px">New game</div></div></div></div><figcaption>UI mẫu. Hình vẽ minh hoạ vị trí và tỷ lệ; font, cỡ chữ trên Kivy thật có thể khác.</figcaption></figure>
+        <div>
+          <h4>Yêu cầu</h4>
+          <ul>
+  <li>Lưới 3 &times; 3 nút trống; người chơi X đi trước, hai bên lần lượt bấm.</li>
+  <li>Bấm ô trống: ô hiện X hoặc O, nhãn trên đổi lượt <code>O to play</code> / <code>X to play</code>. Ô đã có chữ thì bấm không có tác dụng.</li>
+  <li><code>New game</code> xoá hết bàn cờ, X đi trước.</li>
+  <li>Thêm (khó hơn): phát hiện người thắng (3 ô thẳng hàng), hiện <code>X wins!</code>.</li>
+</ul>
+          <p class="files">File: <code>ex55_tictactoe.py</code>, <code>ex55_tictactoe.kv</code></p>
+        </div>
+      </div>
+      <details class="hint"><summary>Gợi ý 1: khung layout và id</summary><div><div class="ex-grid"><figure><div class="kwin lay" style="height:429px;max-width:380px"><div class="kwin-bar"><span>Exercise 5.5</span><i>&minus; &#9633; &times;</i></div><div class="kwin-body"><div class="k-box k-v" data-tag="BoxLayout vertical"><div class="k-w k-lbl" style="flex:0 0 44px"><b>Label</b><small>id: turn_label</small></div><div class="k-grid" data-tag="GridLayout cols: 3 · id: board" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="k-w k-btn"><b>Button</b><small>X</small></div><div class="k-w k-btn"><b>Button</b></div><div class="k-w k-btn"><b>Button</b><small>O</small></div><div class="k-w k-btn"><b>Button</b></div><div class="k-w k-btn"><b>Button</b><small>X</small></div><div class="k-w k-btn"><b>Button</b></div><div class="k-w k-btn"><b>Button</b></div><div class="k-w k-btn"><b>Button</b></div><div class="k-w k-btn"><b>Button</b></div></div><div class="k-w k-btn" style="flex:0 0 40px"><b>Button</b><small>New game</small></div></div></div></div></figure><div><p class="legend">Viền nét đứt xanh: <code>BoxLayout</code>; viền nâu: <code>GridLayout</code>. Ô ghi <code>id</code> là widget mà Python cần đọc hoặc ghi; ô không có <code>id</code> thì không cần đặt.</p></div></div></div></details>
+      <details class="hint"><summary>Gợi ý 2: hướng làm</summary><div><ul>
+  <li>Mỗi nút: <code>on_release: app.handle_move(self)</code>. Lượt hiện tại lưu trong <code>self.player</code>.</li>
+  <li>Lưới có <code>id: board</code>; các nút trong lưới nằm trong <code>self.root.ids.board.children</code>.</li>
+  <li>Lưu ý: <code>children</code> xếp <b>ngược</b> thứ tự viết (nút viết cuối đứng đầu). Muốn đúng thứ tự ô 0–8 thì dùng <code>list(reversed(board.children))</code>.</li>
+  <li>Kiểm tra thắng: liệt kê 8 bộ ba chỉ số thẳng hàng như <code>(0, 1, 2)</code>, <code>(0, 4, 8)</code>…, so chữ của 3 ô.</li>
+</ul></div></details>
+      <details class="hint"><summary>Gợi ý 3: khung code, điền vào chỗ ____</summary><div><p class="file">ex55_tictactoe.py</p><pre><code>    def handle_move(self, button):
+        if button.text != "":
+            return
+        button.text = ____
+        self.player = "O" if self.player == "X" else ____
+        self.root.ids.turn_label.text = f"{____} to play"
+
+    def handle_new_game(self):
+        for button in self.root.ids.board.____:
+            button.text = ____
+        self.player = "X"
+        ...</code></pre></div></details>
+      <div class="check"><b>Tự kiểm tra</b><ul><li>Bấm lại ô đã có chữ: lượt không đổi.</li><li>New game giữa ván: bàn trống, X đi trước.</li></ul></div>
+    </section>
+
+    <details class="part" id="cuoi-buoi" open>
+      <summary><h2>Cuối buổi</h2></summary>
+      <ul>
+  <li>Commit các file <code>ex5*</code>.</li>
+  <li>Câu hỏi: cần form 4 hàng, mỗi hàng một nhãn và một ô nhập. Dùng layout nào, khai báo thuộc tính gì? Viết bằng BoxLayout lồng nhau thì cần bao nhiêu BoxLayout?</li>
+</ul>
+    </details>
+
+    <nav class="sess-nav"><a href="cp1404-lesson-09-4.html">&larr; Buổi 4</a><a href="cp1404-lesson-09-6.html">Buổi 6 &rarr;</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year"></span> ITS ICT</div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    // Mở/đóng các mục thu gọn; mở mục được trỏ tới bằng #hash; mở hết khi in.
+    (function () {
+      const all = (sel) => document.querySelectorAll(sel);
+      document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+        const open = b.dataset.toggle === 'open';
+        all(b.dataset.target || 'main details').forEach(d => { d.open = open; });
+      }));
+      function openHash() {
+        const t = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+        if (!t) return;
+        if (t.tagName === 'DETAILS') t.open = true;
+        t.scrollIntoView();
+      }
+      window.addEventListener('hashchange', openHash);
+      openHash();
+      window.addEventListener('beforeprint', () => all('main details').forEach(d => { d.open = true; }));
+    })();
+  </script>
+</body>
+</html>
