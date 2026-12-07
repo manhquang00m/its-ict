@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Unit 3 test (90 minutes): Algorithm design &amp; problem-solving</title>
+<!-- Generated file: question data is in #quiz-data. Multiple-choice answers are stored only as salted SHA-256 hashes; the teacher mark scheme is kept off the site. -->
+<style>:root { --navy: #12355b; --orange: #e07a1f; --bg: #f4f6fa; --ok: #1b7f3b; --bad: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #111; background: var(--bg); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 16px; }
+.card { background: #fff; border-radius: 10px; padding: 18px 20px; margin: 0 0 14px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+h1 { margin: 0 0 4px; color: var(--navy); font-size: 26px; }
+h2 { margin: 22px 0 6px; font-size: 19px; color: #fff; background: var(--navy); padding: 8px 14px; border-radius: 8px; }
+.secnote { margin: 0 0 10px; color: #444; font-size: 14px; }
+h3 { margin: 4px 0 10px; font-size: 14px; color: var(--navy); text-transform: uppercase; letter-spacing: .03em; }
+.muted { color: #555; }
+.hidden { display: none !important; }
+label.f { display: block; margin: 12px 0 4px; font-weight: 600; }
+input[type=text] { width: 100%; max-width: 420px; padding: 9px 11px; font: inherit; border: 1.5px solid #9aa7b8; border-radius: 6px; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 10px 18px; background: var(--navy); color: #fff; font-weight: 600; }
+button.sec { background: #e3e8ef; color: var(--navy); }
+button.warn { background: var(--orange); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #4a90e2; outline-offset: 2px; }
+.err { color: var(--bad); margin-top: 8px; min-height: 1.4em; }
+ul.rules { margin: 8px 0 14px 20px; padding: 0; }
+ul.rules li { margin: 3px 0; }
+table.plan { border-collapse: collapse; margin: 6px 0 14px; font-size: 14px; }
+table.plan th, table.plan td { border: 1px solid #ccd; padding: 4px 10px; text-align: left; }
+table.plan th { background: #eef2f7; }
+
+/* sticky exam bar */
+#bar { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 860px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+#bar .who { flex: 1 1 160px; font-size: 14px; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#timer { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#timer.low { color: #ffb4a8; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .45; } }
+#prog { font-size: 14px; }
+#pal { max-width: 860px; margin: 0 auto; padding: 0 16px 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+#pal button { padding: 2px 0; min-width: 38px; height: 28px; font-size: 13px; border-radius: 5px; background: rgba(255,255,255,.18); }
+#pal button.done { background: #5cb270; color: #04210f; }
+
+/* questions */
+.q { background: #fff; border-radius: 10px; padding: 14px 18px; margin: 0 0 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); scroll-margin-top: 110px; }
+.q .qh { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin-bottom: 6px; }
+.q .no { color: var(--navy); font-weight: 700; }
+.q .tag { margin-left: auto; font-size: 12px; color: #667; }
+.lv { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
+.lv1 { background: #e3f4e8; color: #1b6b35; } .lv2 { background: #fff1dc; color: #94540f; } .lv3 { background: #fde8e6; color: #9b1f17; }
+.body p { margin: 6px 0; } .body ul { margin: 4px 0 4px 22px; padding: 0; }
+.body pre { font-family: Consolas, "Courier New", monospace; font-size: 15px; background: #f2f3f5; padding: 8px 12px; border-radius: 6px; white-space: pre; overflow-x: auto; line-height: 1.45; }
+.body table { border-collapse: collapse; margin: 6px 0; } .body th, .body td { border: 1px solid #888; padding: 3px 10px; text-align: center; }
+.body th { background: #eef2f7; }
+svg.fc { display: block; width: 100%; height: auto; margin: 8px auto; }
+.part { margin-top: 12px; }
+.part .pp { margin: 6px 0 4px; }
+.part .pm { color: #667; white-space: nowrap; }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; margin: 4px 0; border: 1.5px solid #d6dce5; border-radius: 8px; cursor: pointer; }
+.opt:hover { background: #f1f5fb; }
+.opt input { margin-top: 5px; }
+.opt:has(input:checked) { border-color: var(--navy); background: #e8f0fb; }
+textarea { width: 100%; margin-top: 4px; padding: 9px 11px; font: inherit; border: 1.5px solid #9aa7b8; border-radius: 6px; resize: vertical; }
+textarea.code { font-family: Consolas, "Courier New", monospace; font-size: 15px; tab-size: 3; }
+.body pre .arw { font-family: "Segoe UI Symbol", Arial, sans-serif; font-size: 1.15em; line-height: 1; }
+.tw { overflow-x: auto; }
+table.ans { border-collapse: collapse; width: 100%; margin-top: 4px; }
+table.ans th { background: #eef2f7; border: 1px solid #9aa7b8; padding: 5px 8px; font-size: 14px; }
+table.ans td { border: 1px solid #9aa7b8; padding: 0; }
+table.ans td.fx { padding: 5px 8px; background: #fafbfc; font-size: 14px; }
+table.ans input { width: 100%; max-width: none; border: 0; border-radius: 0; padding: 7px 8px; font-family: Consolas, "Courier New", monospace; font-size: 15px; min-width: 60px; }
+table.ans input:focus-visible { outline-offset: -3px; }
+
+/* result */
+.score { font-size: 42px; font-weight: 800; color: var(--navy); margin: 4px 0; }
+.res { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.res span { min-width: 54px; text-align: center; padding: 4px 6px; border-radius: 6px; font-size: 14px; border: 1.5px solid #ccd; }
+.res .ok { background: #e3f4e8; border-color: var(--ok); color: var(--ok); }
+.res .no { background: #fde8e6; border-color: var(--bad); color: var(--bad); }
+.res .blank { background: #f1f1f1; color: #666; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+#toast { min-height: 1.4em; margin-top: 8px; color: var(--ok); }
+.lang { float: right; font-size: 14px; }
+</style></head><body>
+<div id="bar" class="hidden"><div class="in"><div class="who" id="who"></div><div id="prog"></div><div id="timer" aria-live="off">--:--</div><button class="warn" id="submit" type="button">Submit</button></div><div id="pal" aria-label="Question list"></div></div>
+<div class="wrap">
+  <div id="start" class="card hidden">
+    <a class="lang" href="test-u3-90-minutes-vi.html" hreflang="vi">Bản tiếng Việt</a>
+    <h1>Unit 3 test (90 minutes)</h1>
+    <div class="muted">IGCSE Computer Science (0478) — Algorithm design and problem-solving</div>
+    <ul class="rules">
+      <li><b id="nq"></b> questions, <b id="tm"></b> marks in total. Questions are labelled <span class="lv lv1">Easy</span> <span class="lv lv2">Medium</span> <span class="lv lv3">Hard</span>.</li>
+      <li>You have <b id="mins"></b> minutes — about 1 minute per mark. The timer starts when you press Start and keeps running even if you reload the page. Your test is submitted automatically when time runs out.</li>
+      <li>Section A (multiple choice) is marked automatically. All other sections are marked by your teacher.</li>
+      <li>Trace tables: type one value in each box. In pseudocode answers you may type <code>&lt;-</code> instead of ←; the Tab key indents.</li>
+      <li>No notes, no textbook, no other websites. Your answers are saved automatically in this browser. When you finish, download your answer file and send it to your teacher.</li>
+    </ul>
+    <table class="plan" id="plan"><thead><tr><th>Section</th><th>Questions</th><th>Marks</th></tr></thead><tbody></tbody></table>
+    <label class="f" for="name">Full name</label><input id="name" type="text" maxlength="60" autocomplete="off">
+    <label class="f" for="cls">Class</label><input id="cls" type="text" maxlength="30" autocomplete="off">
+    <div class="err" id="serr" role="alert"></div>
+    <button id="go" type="button">Start test</button>
+  </div>
+  <div id="exam" class="hidden"><div id="questions"></div><div class="card"><button class="warn" id="submit2" type="button">Submit</button></div></div>
+  <div id="result" class="card hidden">
+    <h1>Test submitted</h1><div class="muted" id="rname"></div>
+    <h3>Section A (multiple choice)</h3><div class="score" id="rscore"></div>
+    <div class="muted" id="rtime"></div><div class="err" id="rnote"></div>
+    <div class="res" id="res"></div>
+    <div class="muted" id="rwr"></div>
+    <div class="btns"><button id="dl" type="button">Download answer file (.txt)</button><button class="sec" id="cp" type="button">Copy answers</button><button class="sec" id="again" type="button">Start over</button></div>
+    <div id="toast" role="status"></div>
+  </div>
+</div>
+<script type="application/json" id="quiz-data">{"build":"3547dee186","salt":"0a3b699840ecf19859bbed79","minutes":90,"lang":"en","sections":[{"id":"A","title":"Section A: Multiple choice","note":"Choose one answer for each question. 1 mark each, marked automatically."},{"id":"B","title":"Section B: Program development"},{"id":"C","title":"Section C: Flowcharts"},{"id":"D","title":"Section D: Trace tables and standard methods","note":"In trace tables, write a value only when it changes. You may not need every row."},{"id":"E","title":"Section E: Validation, check digits and test data"},{"id":"F","title":"Section F: Find and fix errors","note":"You may type \u003c- instead of ←."},{"id":"G","title":"Section G: Write pseudocode","note":"Use IGCSE pseudocode: ←, INPUT, OUTPUT, IF … THEN … ELSE … ENDIF, CASE OF … OTHERWISE … ENDCASE, FOR … NEXT, WHILE … DO … ENDWHILE, REPEAT … UNTIL. You may type \u003c- instead of ←."}],"questions":[{"id":"A1","sec":"A","topic":"3.1","level":1,"title":"Stage where requirements are identified","marks":1,"stem":[{"p":"In which stage of the program development life cycle are the requirements of the problem identified?"}],"parts":[{"id":"A1","type":"mcq","marks":1,"opts":["Testing","Coding","Design","Analysis"],"h":"9aeaad723bbe919c4f89ab0d884be1928138ca21f40d0c37fbfbe9110af9f04d"}]},{"id":"A2","sec":"A","topic":"3.1","level":1,"title":"Meaning of abstraction","marks":1,"stem":[{"p":"What is meant by abstraction?"}],"parts":[{"id":"A2","type":"mcq","marks":1,"opts":["Checking that the data entered is sensible","Translating a program into machine code","Breaking a problem down into smaller sub-problems","Removing unnecessary details and keeping only what is needed to solve the problem"],"h":"82dbf1dbbb96a77fda917bf7ffc42e49d5d5c10b9994cc0670f058a66eedbd14"}]},{"id":"A3","sec":"A","topic":"3.2","level":1,"title":"Flowchart symbol with Yes/No exits","marks":1,"stem":[{"p":"A flowchart symbol has one line going in and two lines coming out, labelled Yes and No. Which symbol is it?"}],"parts":[{"id":"A3","type":"mcq","marks":1,"opts":["Input/output (parallelogram)","Terminator (rounded rectangle)","Decision (diamond)","Process (rectangle)"],"h":"c3fcc1cc082e584a957d61caac937606e590c758c165b5fb7c59b16ff854bb5e"}]},{"id":"A4","sec":"A","topic":"3.3","level":2,"title":"Last digit of a number","marks":1,"stem":[{"p":"Num holds a positive whole number. Which expression gives the last digit of Num? (For example, 3758 gives 8.)"}],"parts":[{"id":"A4","type":"mcq","marks":1,"opts":["ROUND(Num, 0)","Num MOD 10","Num / 10","Num DIV 10"],"h":"469298f1421f1a9a5dfc40fa939dd4e7b0df054c13ef21404247cba1151c6f5d"}]},{"id":"A5","sec":"A","topic":"3.3","level":1,"title":"Statement for a menu choice","marks":1,"stem":[{"p":"A program must do something different for each menu choice 1, 2, 3 or 4, and output an error message for any other value. Which statement is the most suitable?"}],"parts":[{"id":"A5","type":"mcq","marks":1,"opts":["CASE OF … OTHERWISE … ENDCASE","REPEAT … UNTIL","FOR … NEXT","WHILE … DO … ENDWHILE"],"h":"29b10a2ffdef00b311f0bbe88ec1348f114608c38fd22062d6ed4e1e58cafac5"}]},{"id":"A6","sec":"A","topic":"3.3","level":2,"title":"FOR loop with STEP","marks":1,"stem":[{"p":"How many values are output by this algorithm?"},{"pre":"FOR Count ← 2 TO 10 STEP 2\n   OUTPUT Count\nNEXT Count"}],"parts":[{"id":"A6","type":"mcq","marks":1,"opts":["9","4","5","10"],"h":"969c8d5d2d8f2eb435fd4fad28c1ea8cd200c1a38854036af6eef6507dd921df"}]},{"id":"A7","sec":"A","topic":"3.4","level":2,"title":"Swaps in the first pass of a bubble sort","marks":1,"stem":[{"p":"The list [3, 8, 1, 6, 2] is sorted into ascending order using a bubble sort. How many swaps are made in the first pass?"}],"parts":[{"id":"A7","type":"mcq","marks":1,"opts":["4","5","2","3"],"h":"406463b99d4d47e5bb30f64817ad00b4405620cd074f9e621a7295b74972dc90"}]},{"id":"A8","sec":"A","topic":"3.4","level":1,"title":"Name of the search method","marks":1,"stem":[{"p":"Which standard method checks each item of a list in turn, starting from the first item, until the search value is found or the end of the list is reached?"}],"parts":[{"id":"A8","type":"mcq","marks":1,"opts":["Totalling","Linear search","Bubble sort","Counting"],"h":"d1eb970c4e211c85dc1de4fc43ab07b618d997dc3a3bff25d025a4631830d2e2"}]},{"id":"A9","sec":"A","topic":"3.5","level":1,"title":"Validation check for DD/MM/YYYY","marks":1,"stem":[{"p":"A date must be entered in the form DD/MM/YYYY, for example 05/09/2011. Which validation check makes sure that the date is typed in this form?"}],"parts":[{"id":"A9","type":"mcq","marks":1,"opts":["Check digit","Range check","Format check","Presence check"],"h":"14c439f7da124222be5780859923e18507e3910b67b9657bb8f56e6de9ae8e33"}]},{"id":"A10","sec":"A","topic":"3.5","level":2,"title":"Meaning of verification","marks":1,"stem":[{"p":"Which statement describes verification?"}],"parts":[{"id":"A10","type":"mcq","marks":1,"opts":["Checking that data has been copied or typed in accurately from the original source","Checking that data is sensible and follows set rules","Proving that the data entered is true","Removing any data that is outside the allowed range"],"h":"7c3645d032492fe4eb9e484b99c050386f2514a8dd0eab2eca1c34700d467712"}]},{"id":"A11","sec":"A","topic":"3.6","level":2,"title":"Rejected boundary value","marks":1,"stem":[{"p":"A program accepts a whole number of hours from 0 to 24. Which value is boundary data that should be REJECTED?"}],"parts":[{"id":"A11","type":"mcq","marks":1,"opts":["0","twelve","24","25"],"h":"3bcb1cf37867cfb4f378f670e8c771f22e1966a2abc6425880143c1681d992dc"}]},{"id":"A12","sec":"A","topic":"3.7","level":2,"title":"Which is a logic error?","marks":1,"stem":[{"p":"Which of these is a logic error?"}],"parts":[{"id":"A12","type":"mcq","marks":1,"opts":["Using > instead of >= so that a mark of exactly 50 is not counted as a pass","Spelling OUTPUT as OUPTUT","Leaving out a closing bracket in an expression","Typing ENDIF as ENDFI"],"h":"fabadef158aab063a68f3f146fbf0b7264e219f9429256e04e2b8dd141681f73"}]},{"id":"B1","sec":"B","topic":"3.1","level":1,"marks":4,"title":"Stages of the program development life cycle","stem":[{"p":"A programmer is writing a program for a school library. Each activity below takes place in one stage of the program development life cycle."}],"parts":[{"id":"B1a","label":"","marks":4,"type":"grid","prompt":"Write the name of the stage for each activity.","cols":["Activity","Stage"],"colw":["70%","30%"],"rows":[["Drawing a structure diagram and a flowchart for the solution",null],["Writing the program in a programming language",null],["Finding out what the librarians need and listing the inputs and outputs",null],["Running the program with normal, abnormal and extreme data",null]]}]},{"id":"B2","sec":"B","topic":"3.1","level":1,"marks":4,"title":"Inputs, processes, outputs and storage","stem":[{"p":"A school canteen uses a card payment system. A student taps their card and chooses a meal. The price of the meal is taken from the balance stored for that card. The system then shows the new balance and prints a receipt."}],"parts":[{"id":"B2a","label":"","marks":4,"type":"grid","prompt":"Identify one input, one process, one output and one item of data that is stored for this system.","cols":["Part of the system","Example from this system"],"colw":["30%","70%"],"rows":[["Input",null],["Process",null],["Output",null],["Storage",null]]}]},{"id":"B3","sec":"B","topic":"3.1","level":2,"marks":3,"title":"Complete a structure diagram","stem":[{"p":"An online cinema booking system has been decomposed into sub-systems. Study the structure diagram."},{"fig":{"id":"fb3","w":640,"h":255,"alt":"Structure diagram for question B3 with three empty boxes A, B and C","nodes":[{"k":"box","x":320,"y":35,"w":250,"h":44,"t":"Cinema booking system"},{"k":"box","x":110,"y":130,"w":160,"h":44,"t":"Choose film"},{"k":"box","x":320,"y":130,"w":160,"h":44,"t":"Make payment"},{"k":"box","x":530,"y":130,"w":160,"h":44,"t":"A","blank":true},{"k":"box","x":245,"y":225,"w":140,"h":44,"t":"B","blank":true},{"k":"box","x":395,"y":225,"w":140,"h":44,"t":"C","blank":true}],"edges":[{"p":[[320,57],[320,85]]},{"p":[[110,85],[530,85]]},{"p":[[110,85],[110,108]]},{"p":[[320,85],[320,108]]},{"p":[[530,85],[530,108]]},{"p":[[320,152],[320,180]]},{"p":[[245,180],[395,180]]},{"p":[[245,180],[245,203]]},{"p":[[395,180],[395,203]]}]}}],"parts":[{"id":"B3a","label":"","marks":3,"type":"grid","prompt":"Write a suitable sub-system in each empty box A, B and C.","cols":["Box","Sub-system"],"colw":["12%","88%"],"rows":[["A",null],["B",null],["C",null]]}]},{"id":"C1","sec":"C","topic":"3.2","level":2,"marks":6,"title":"Trace a flowchart (digits of a number)","stem":[{"p":"Study the flowchart."},{"fig":{"id":"fc1","w":500,"h":560,"alt":"Flowchart for question C1","nodes":[{"k":"term","x":200,"y":30,"w":120,"h":40,"t":"START"},{"k":"proc","x":200,"y":100,"w":150,"h":44,"t":"Total ← 0"},{"k":"io","x":200,"y":175,"w":160,"h":44,"t":"INPUT Num"},{"k":"dec","x":200,"y":265,"w":160,"h":80,"t":"Num > 0 ?"},{"k":"io","x":405,"y":265,"w":160,"h":44,"t":"OUTPUT Total"},{"k":"term","x":405,"y":345,"w":120,"h":40,"t":"STOP"},{"k":"proc","x":200,"y":355,"w":210,"h":44,"t":"Digit ← Num MOD 10"},{"k":"proc","x":200,"y":440,"w":230,"h":54,"t":"Total ← Total + Digit\nNum ← Num DIV 10"}],"edges":[{"p":[[200,50],[200,78]],"arrow":true},{"p":[[200,122],[200,153]],"arrow":true},{"p":[[200,197],[200,225]],"arrow":true},{"p":[[280,265],[333,265]],"arrow":true,"lab":{"x":305,"y":256,"t":"No"}},{"p":[[405,287],[405,325]],"arrow":true},{"p":[[200,305],[200,333]],"arrow":true,"lab":{"x":222,"y":322,"t":"Yes"}},{"p":[[200,377],[200,413]],"arrow":true},{"p":[[200,467],[200,510],[50,510],[50,211],[200,211]],"arrow":true}]}}],"parts":[{"id":"C1a","label":"(a)","marks":4,"type":"grid","prompt":"Complete the trace table when the input is 4072.","cols":["Num","Digit","Total","OUTPUT"],"rows":[[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null]]},{"id":"C1b","label":"(b)","marks":2,"type":"text","rows":3,"prompt":"Describe the purpose of this flowchart."}]},{"id":"C2","sec":"C","topic":"3.2","level":3,"marks":4,"title":"Complete a flowchart (door code, 3 attempts)","stem":[{"p":"This flowchart should let a user enter a door code. The correct code is 4096. The user is allowed at most 3 attempts. If the code is correct, it outputs \"Door open\". After 3 wrong attempts, it outputs \"Locked\". Boxes A, B, C and D are empty."},{"fig":{"id":"fc2","w":560,"h":690,"alt":"Flowchart for question C2 with four empty boxes A, B, C and D","nodes":[{"k":"term","x":200,"y":30,"w":120,"h":40,"t":"START"},{"k":"proc","x":200,"y":100,"w":170,"h":44,"t":"Attempts ← 0"},{"k":"io","x":200,"y":180,"w":170,"h":44,"t":"INPUT Code"},{"k":"proc","x":200,"y":260,"w":180,"h":48,"t":"A","blank":true},{"k":"dec","x":200,"y":360,"w":180,"h":84,"t":"B","blank":true},{"k":"io","x":435,"y":360,"w":190,"h":48,"t":"OUTPUT \"Door open\""},{"k":"term","x":435,"y":445,"w":120,"h":40,"t":"STOP"},{"k":"dec","x":200,"y":490,"w":180,"h":84,"t":"C","blank":true},{"k":"io","x":200,"y":590,"w":190,"h":48,"t":"D","blank":true},{"k":"term","x":200,"y":660,"w":120,"h":40,"t":"STOP"}],"edges":[{"p":[[200,50],[200,78]],"arrow":true},{"p":[[200,122],[200,158]],"arrow":true},{"p":[[200,202],[200,236]],"arrow":true},{"p":[[200,284],[200,318]],"arrow":true},{"p":[[290,360],[348,360]],"arrow":true,"lab":{"x":318,"y":351,"t":"Yes"}},{"p":[[435,384],[435,425]],"arrow":true},{"p":[[200,402],[200,448]],"arrow":true,"lab":{"x":222,"y":428,"t":"No"}},{"p":[[200,532],[200,566]],"arrow":true,"lab":{"x":222,"y":552,"t":"Yes"}},{"p":[[200,614],[200,640]],"arrow":true},{"p":[[110,490],[50,490],[50,140],[200,140]],"arrow":true,"lab":{"x":82,"y":481,"t":"No"}}]}}],"parts":[{"id":"C2a","label":"","marks":4,"type":"grid","prompt":"Write what should go in each empty box.","cols":["Box","What goes in the box"],"colw":["12%","88%"],"rows":[["A",null],["B",null],["C",null],["D",null]]}]},{"id":"C3","sec":"C","topic":"3.3","level":2,"marks":4,"title":"Flowchart to pseudocode","stem":[{"p":"Write pseudocode for the algorithm shown in the flowchart in Question 16. You must use a WHILE loop."}],"parts":[{"id":"C3a","label":"","marks":4,"type":"text","code":true,"rows":10,"prompt":""}]},{"id":"D1","sec":"D","topic":"3.3","level":2,"marks":5,"title":"Trace REPEAT and CASE","stem":[{"pre":"Total ← 0\nCount ← 0\nREPEAT\n   INPUT Code\n   CASE OF Code\n      1 : Total ← Total + 5\n      2 : Total ← Total + 8\n      3 : Total ← Total + 12\n      OTHERWISE OUTPUT \"Invalid\"\n   ENDCASE\n   Count ← Count + 1\nUNTIL Count = 5\nOUTPUT Total"}],"parts":[{"id":"D1a","label":"","marks":5,"type":"grid","prompt":"Complete the trace table using the input data: 2, 1, 4, 3, 2","cols":["Total","Count","Code","OUTPUT"],"rows":[[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null]]}]},{"id":"D2","sec":"D","topic":"3.4","level":3,"marks":6,"title":"Bubble sort, pass by pass","stem":[{"p":"The array Data[1:5] holds these values:"},{"table":{"head":["Index","1","2","3","4","5"],"rows":[["Data","7","3","9","2","5"]]}},{"pre":"Top ← 5\nREPEAT\n   Swap ← FALSE\n   FOR Index ← 1 TO Top - 1\n      IF Data[Index] > Data[Index + 1]\n        THEN\n          Temp ← Data[Index]\n          Data[Index] ← Data[Index + 1]\n          Data[Index + 1] ← Temp\n          Swap ← TRUE\n      ENDIF\n   NEXT Index\n   Top ← Top - 1\nUNTIL Swap = FALSE"}],"parts":[{"id":"D2a","label":"(a)","marks":4,"type":"grid","prompt":"Complete the table to show the contents of the array and the value of Swap at the end of each pass of the REPEAT loop. You may not need every row.","cols":["Pass","Data[1]","Data[2]","Data[3]","Data[4]","Data[5]","Swap"],"colw":["14%","12%","12%","12%","12%","12%","26%"],"rows":[["Start","7","3","9","2","5","—"],["1",null,null,null,null,null,null],["2",null,null,null,null,null,null],["3",null,null,null,null,null,null],["4",null,null,null,null,null,null],["5",null,null,null,null,null,null]]},{"id":"D2b","label":"(b)","marks":2,"type":"text","rows":3,"prompt":"Explain the purpose of the variable Swap and of the statement Top ← Top - 1."}]},{"id":"D3","sec":"D","topic":"3.4","level":2,"marks":5,"title":"Linear search with a flag","stem":[{"p":"The array Names[1:6] holds these values:"},{"table":{"head":["Index","1","2","3","4","5","6"],"rows":[["Names","An","Binh","Hoa","Khoa","Hoa","Linh"]]}},{"pre":"Found ← FALSE\nIndex ← 1\nINPUT Target\nWHILE Index \u003c= 6 AND Found = FALSE DO\n   IF Names[Index] = Target\n     THEN\n       Found ← TRUE\n     ELSE\n       Index ← Index + 1\n   ENDIF\nENDWHILE\nIF Found = TRUE\n  THEN\n    OUTPUT \"Found at \", Index\n  ELSE\n    OUTPUT \"Not found\"\nENDIF"}],"parts":[{"id":"D3a","label":"(a)","marks":3,"type":"grid","prompt":"Complete the trace table when the input is Hoa.","cols":["Found","Index","Target","OUTPUT"],"rows":[[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null]]},{"id":"D3b","label":"(b)","marks":1,"type":"text","rows":2,"prompt":"State the output when the input is Lan."},{"id":"D3c","label":"(c)","marks":1,"type":"text","rows":2,"prompt":"Explain why the WHILE condition includes Found = FALSE."}]},{"id":"E1","sec":"E","topic":"3.5","level":1,"marks":4,"title":"Validation checks for a sign-up form","stem":[{"p":"A youth sports club uses an online form for new members. The form has these fields:"},{"ul":["Full name – must not be left empty","Membership number – two letters followed by four digits, for example SC2041","Phone number – exactly 10 digits","Age – from 8 to 18"]}],"parts":[{"id":"E1a","label":"","marks":4,"type":"grid","prompt":"For each validation check, name the field it should be used on and give one example of data that the check would reject.","cols":["Validation check","Field","Data that would be rejected"],"colw":["28%","30%","42%"],"rows":[["Range check",null,null],["Length check",null,null],["Format check",null,null],["Presence check",null,null]]}]},{"id":"E2","sec":"E","topic":"3.6","level":2,"marks":5,"title":"Test data for -10 to 40","stem":[{"p":"A weather program accepts a temperature. It must be a whole number from -10 to 40."}],"parts":[{"id":"E2a","label":"","marks":5,"type":"grid","prompt":"Give one example of each type of test data and state whether it should be accepted or rejected.","cols":["Type of test data","Example value","Accepted or rejected?"],"rows":[["Normal",null,null],["Abnormal",null,null],["Extreme",null,null],["Boundary – value just below the range",null,null],["Boundary – value just above the range",null,null]]}]},{"id":"E3","sec":"E","topic":"3.5","level":3,"marks":4,"title":"Calculate and use a check digit","stem":[{"p":"A shop uses 5-digit product codes. The last digit is a check digit. It is calculated from the first four digits like this:"},{"ul":["multiply the 1st digit by 1, the 2nd digit by 2, the 3rd digit by 3 and the 4th digit by 4","add the four results together","the check digit is the total MOD 10."]}],"parts":[{"id":"E3a","label":"(a)","marks":2,"type":"text","rows":3,"prompt":"Calculate the check digit for a product code that starts 5273. Show your working."},{"id":"E3b","label":"(b)","marks":2,"type":"text","rows":3,"prompt":"A code is typed in as 41639. Show whether this code is valid."}]},{"id":"F1","sec":"F","topic":"3.7","level":3,"marks":6,"title":"Three errors: lowest and average temperature","stem":[{"p":"This algorithm should input 12 temperatures into the array Temp[1:12], then output the lowest temperature and the average temperature. Temperatures can be negative or positive. There are three errors."},{"pre":"01  Total ← 0\n02  FOR Index ← 1 TO 12\n03     INPUT Temp\n04  NEXT Index\n05  Lowest ← 0\n06  FOR Index ← 1 TO 12\n07     Total ← Total + Temp[Index]\n08     IF Temp[Index] > Lowest\n09       THEN\n10         Lowest ← Temp[Index]\n11     ENDIF\n12  NEXT Index\n13  Average ← Total / 12\n14  OUTPUT Lowest, Average"}],"parts":[{"id":"F1a","label":"","marks":6,"type":"grid","prompt":"Give the line number of each error and write the correct line.","cols":["Line number","Correct line"],"colw":["20%","80%"],"rows":[[null,null],[null,null],[null,null]]}]},{"id":"F2","sec":"F","topic":"3.7","level":2,"marks":4,"title":"Two errors in a validation loop","stem":[{"p":"This algorithm should keep asking for a mark until a number from 0 to 100 is entered, then output \"Accepted\". An error message must be output for every invalid mark. There are two errors."},{"pre":"01  REPEAT\n02     INPUT Mark\n03     IF Mark \u003c 0 AND Mark > 100\n04       THEN\n05         OUTPUT \"Error, re-enter the mark\"\n06     ENDIF\n07  UNTIL Mark >= 0 OR Mark \u003c= 100\n08  OUTPUT \"Accepted\""}],"parts":[{"id":"F2a","label":"","marks":4,"type":"grid","prompt":"Give the line number of each error and write the correct line.","cols":["Line number","Correct line"],"colw":["20%","80%"],"rows":[[null,null],[null,null]]}]},{"id":"G1","sec":"G","topic":"3.4","level":2,"marks":6,"title":"Rainfall for one week","stem":[{"p":"The array Rain[1:7] already holds the rainfall, in mm, for each day of one week. The values are whole numbers. Write pseudocode that:"},{"ul":["outputs the total rainfall for the week","counts and outputs the number of days with no rain (rainfall of 0)","outputs the day number (1 to 7) that had the most rain."]},{"p":"You must use a FOR loop. You do not need to input the rainfall values."}],"parts":[{"id":"G1a","label":"","marks":6,"type":"text","code":true,"rows":14,"prompt":""}]},{"id":"G2","sec":"G","topic":"3.7","level":3,"marks":8,"title":"Theme park tickets","stem":[{"p":"A theme park sells three types of ticket: Child (C) $12, Adult (A) $20 and Senior (S) $15. Write pseudocode that:"},{"ul":["repeatedly inputs a ticket type until X is entered","outputs an error message and asks again if the ticket type is not C, A, S or X","for each valid ticket type, inputs the number of tickets, which must be from 1 to 10; outputs an error message and asks again if it is not","uses a CASE statement to find the price and adds the cost to a running total","when X is entered, outputs the total number of tickets and the total cost; if more than 20 tickets were bought, $25 is taken off the total cost."]}],"parts":[{"id":"G2a","label":"","marks":8,"type":"text","code":true,"rows":22,"prompt":""}]}],"ui":{"errName":"Enter your full name (2–60 characters).","errCls":"Class must be 30 characters or fewer.","phCode":"Write your pseudocode here…","phText":"Write your answer here…","ariaAnswer":"Answer for question","ariaCell":"Question {no}, {col}, row {row}","question":"Question","levels":{"1":"Easy","2":"Medium","3":"Hard"},"mark":"mark","marks":"marks","goTo":"Go to question","answered":"Answered {n}/{total}","confirmLeft":"{n} question(s) not fully answered yet. Submit anyway?","confirmSubmit":"Submit now?","exportTitle":"IGCSE CS 9 — UNIT 3 TEST (90 MIN, ENGLISH) — Algorithm design & problem-solving","name":"Name","cls":"Class","notGiven":"(not given)","timeTaken":"Time taken","secA":"Section A (multiple choice)","notAuto":"not auto-marked (browser not supported)","secRest":"Sections B–G: marked by teacher ({m} marks)","answer":"Answer","blank":"(left blank)","res":{"ok":"correct","no":"wrong","blank":"blank"},"noCrypto":"This browser cannot mark Section A automatically. Send your answer file to your teacher.","written":"Sections B–G: {d}/{n} questions fully answered — your teacher will mark them ({m} marks). Download your answer file and send it to your teacher.","copied":"Answers copied.","copyFail":"Could not copy — please use the Download button.","confirmRestart":"Delete your current answers and start over?"}}</script>
+<script>(() => {
+  'use strict';
+  const D = JSON.parse(document.getElementById('quiz-data').textContent);
+  const T = D.ui;
+  const KEY = 'igcse9_u3test90_' + D.lang + '_' + D.build;
+  const MAX_TEXT = 4000;
+  const MAX_CELL = 120;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const SK = 16; // parallelogram skew, must match the generator
+  const $ = (s) => document.querySelector(s);
+  const hasCrypto = !!(window.crypto && crypto.subtle && crypto.getRandomValues);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => String(o[k]));
+
+  function el(tag, props, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else e.setAttribute(k, v);
+    }
+    for (const c of kids) if (c != null) e.append(c);
+    return e;
+  }
+  function sv(tag, attrs, ...kids) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, String(v));
+    for (const c of kids) if (c != null) e.append(c);
+    return e;
+  }
+  function load() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage may be blocked */ } }
+  function rng(seedStr) {
+    let h = 1779033703 ^ seedStr.length;
+    for (let i = 0; i < seedStr.length; i++) { h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    let a = h >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  async function sha256(s) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  const pad = (n) => String(n).padStart(2, '0');
+  const fmt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); };
+  const Q = D.questions;
+  const parts = Q.flatMap((q) => q.parts);
+  const mcqs = parts.filter((p) => p.type === 'mcq');
+  const totalMarks = Q.reduce((n, q) => n + q.marks, 0);
+  const mcqMarks = mcqs.length;
+  const qNo = new Map(Q.map((q, i) => [q.id, i + 1]));
+  const marksTxt = (m) => m + ' ' + (m === 1 ? T.mark : T.marks);
+
+  let S = load();
+  let tick = null;
+  let submitting = false;
+
+  function show(id) { for (const s of ['start', 'exam', 'result']) $('#' + s).classList.toggle('hidden', s !== id); $('#bar').classList.toggle('hidden', id !== 'exam'); window.scrollTo(0, 0); }
+
+  // ---------- flowchart / structure diagram (terminator, process, input/output, decision, plain text) ----------
+  function flow(f) {
+    const svg = sv('svg', { class: 'fc', viewBox: '0 0 ' + f.w + ' ' + f.h, role: 'img', 'aria-label': f.alt });
+    svg.style.maxWidth = f.w + 'px';
+    const mid = 'ah-' + f.id;
+    svg.append(sv('defs', {}, sv('marker', { id: mid, viewBox: '0 0 10 10', refX: 9.5, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' },
+      sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#222' }))));
+    for (const e of f.edges) {
+      const line = sv('polyline', { points: e.p.map((p) => p.join(',')).join(' '), fill: 'none', stroke: '#222', 'stroke-width': 1.6, 'stroke-linejoin': 'round' });
+      if (e.arrow) line.setAttribute('marker-end', 'url(#' + mid + ')');
+      svg.append(line);
+      if (e.lab) svg.append(sv('text', { x: e.lab.x, y: e.lab.y, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#12355b', 'font-family': 'Segoe UI, Arial, sans-serif' }, e.lab.t));
+    }
+    for (const n of f.nodes) {
+      const x0 = n.x - n.w / 2, y0 = n.y - n.h / 2, x1 = n.x + n.w / 2, y1 = n.y + n.h / 2;
+      const st = { fill: n.blank ? '#fff7e6' : '#fff', stroke: '#222', 'stroke-width': 1.6 };
+      if (n.k === 'term') svg.append(sv('rect', Object.assign({ x: x0, y: y0, width: n.w, height: n.h, rx: n.h / 2, ry: n.h / 2 }, st)));
+      else if (n.k === 'proc' || n.k === 'box') svg.append(sv('rect', Object.assign({ x: x0, y: y0, width: n.w, height: n.h }, st)));
+      else if (n.k === 'io') svg.append(sv('polygon', Object.assign({ points: [[x0 + SK, y0], [x1, y0], [x1 - SK, y1], [x0, y1]].map((p) => p.join(',')).join(' ') }, st)));
+      else if (n.k === 'dec') svg.append(sv('polygon', Object.assign({ points: [[n.x, y0], [x1, n.y], [n.x, y1], [x0, n.y]].map((p) => p.join(',')).join(' ') }, st)));
+      if (!n.t) continue;
+      const lines = n.t.split('\n');
+      const lh = 17;
+      const sans = n.k === 'txt' || n.k === 'box' || n.blank;
+      const txt = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': n.blank ? 22 : (n.k === 'txt' ? 16 : 14), 'font-weight': (n.blank || n.k === 'txt') ? 700 : 400, fill: '#111', 'font-family': sans ? 'Segoe UI, Arial, sans-serif' : 'Consolas, Courier New, monospace' });
+      lines.forEach((l, i) => {
+        const ts = sv('tspan', { x: n.x, y: n.y - (lines.length - 1) * lh / 2 + i * lh });
+        l.split('←').forEach((seg, j) => { if (j) ts.append(sv('tspan', { 'font-family': 'Segoe UI Symbol, Arial, sans-serif', 'font-size': 17 }, '←')); ts.append(seg); });
+        txt.append(ts);
+      });
+      svg.append(txt);
+    }
+    return svg;
+  }
+  function block(b) {
+    if (b.p != null) return el('p', { text: b.p });
+    if (b.pre != null) { // the ← glyph is tiny in Consolas, so draw it in a symbol font
+      const pre = el('pre');
+      b.pre.split('←').forEach((seg, j) => { if (j) pre.append(el('span', { class: 'arw', text: '←' })); pre.append(seg); });
+      return pre;
+    }
+    if (b.ul) return el('ul', {}, ...b.ul.map((t) => el('li', { text: t })));
+    if (b.fig) return flow(b.fig);
+    if (b.table) {
+      return el('table', {}, el('thead', {}, el('tr', {}, ...b.table.head.map((h) => el('th', { text: h })))),
+        el('tbody', {}, ...b.table.rows.map((r) => el('tr', {}, ...r.map((c, i) => el(i ? 'td' : 'th', { text: c }))))));
+    }
+    return null;
+  }
+
+  // ---------- start ----------
+  function initStart() {
+    $('#nq').textContent = String(Q.length);
+    $('#tm').textContent = String(totalMarks);
+    $('#mins').textContent = String(D.minutes);
+    const tb = $('#plan tbody');
+    for (const s of D.sections) {
+      const qs = Q.filter((q) => q.sec === s.id);
+      const m = qs.reduce((n, q) => n + q.marks, 0);
+      tb.append(el('tr', {}, el('td', { text: s.title }), el('td', { text: String(qs.length) }), el('td', { text: String(m) })));
+    }
+    $('#go').addEventListener('click', () => {
+      const name = $('#name').value.trim().replace(/\s+/g, ' ');
+      const cls = $('#cls').value.trim().replace(/\s+/g, ' ');
+      if (name.length < 2 || name.length > 60) { $('#serr').textContent = T.errName; return; }
+      if (cls.length > 30) { $('#serr').textContent = T.errCls; return; }
+      const now = Date.now();
+      const seed = hasCrypto ? Array.from(crypto.getRandomValues(new Uint32Array(2)), (x) => x.toString(16)).join('') : String(now);
+      S = { name, cls, seed, start: now, end: now + D.minutes * 60000, answers: {}, submitted: false };
+      save();
+      startExam();
+    });
+  }
+
+  // ---------- exam ----------
+  function partInput(q, p, no) {
+    const box = el('div', { class: 'part' });
+    if (p.type !== 'mcq' && (p.label || p.prompt)) {
+      box.append(el('p', { class: 'pp' }, p.label ? el('b', { text: p.label + ' ' }) : null, document.createTextNode(p.prompt || ''),
+        q.parts.length > 1 ? el('span', { class: 'pm', text: ' [' + p.marks + ']' }) : null));
+    }
+    if (p.type === 'mcq') {
+      const order = p.opts.map((_, i) => i);
+      const r = rng(S.seed + '|' + p.id);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      order.forEach((oi, k) => {
+        const inp = el('input', { type: 'radio', name: 'r-' + p.id, value: String(oi) });
+        if (S.answers[p.id] === oi) inp.checked = true;
+        inp.addEventListener('change', () => { S.answers[p.id] = oi; save(); refresh(); });
+        box.append(el('label', { class: 'opt' }, inp, el('span', { text: 'ABCD'[k] + '. ' + p.opts[oi] })));
+      });
+    } else if (p.type === 'text') {
+      const ta = el('textarea', { 'aria-label': T.ariaAnswer + ' ' + no + (p.label ? ' ' + p.label : ''), maxlength: String(MAX_TEXT), rows: String(p.rows || 4), spellcheck: 'false', placeholder: p.code ? T.phCode : T.phText });
+      if (p.code) ta.className = 'code';
+      ta.value = typeof S.answers[p.id] === 'string' ? S.answers[p.id] : '';
+      ta.addEventListener('input', () => { S.answers[p.id] = ta.value.slice(0, MAX_TEXT); save(); refresh(); });
+      if (p.code) ta.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Tab' || ev.shiftKey) return;
+        ev.preventDefault();
+        const a = ta.selectionStart, b = ta.selectionEnd;
+        ta.value = ta.value.slice(0, a) + '   ' + ta.value.slice(b);
+        ta.selectionStart = ta.selectionEnd = a + 3;
+        ta.dispatchEvent(new Event('input'));
+      });
+      box.append(ta);
+    } else if (p.type === 'grid') {
+      const prev = Array.isArray(S.answers[p.id]) ? S.answers[p.id] : [];
+      const vals = [];
+      let k = 0;
+      const tbody = el('tbody');
+      p.rows.forEach((row, ri) => {
+        const tr = el('tr');
+        row.forEach((cell, ci) => {
+          if (cell != null) { tr.append(el('td', { class: 'fx', text: cell })); return; }
+          const idx = k++;
+          vals[idx] = typeof prev[idx] === 'string' ? prev[idx] : '';
+          const inp = el('input', { type: 'text', maxlength: String(MAX_CELL), autocomplete: 'off', spellcheck: 'false', 'aria-label': fill(T.ariaCell, { no, col: p.cols[ci], row: ri + 1 }) });
+          inp.value = vals[idx];
+          inp.addEventListener('input', () => { vals[idx] = inp.value.slice(0, MAX_CELL); S.answers[p.id] = vals.slice(); save(); refresh(); });
+          tr.append(el('td', {}, inp));
+        });
+        tbody.append(tr);
+      });
+      const ths = p.cols.map((c, i) => { const th = el('th', { text: c }); if (p.colw && p.colw[i]) th.style.width = p.colw[i]; return th; });
+      box.append(el('div', { class: 'tw' }, el('table', { class: 'ans' }, el('thead', {}, el('tr', {}, ...ths)), tbody)));
+    }
+    return box;
+  }
+  function buildExam() {
+    const root = $('#questions');
+    root.textContent = '';
+    const pal = $('#pal');
+    pal.textContent = '';
+    let sec = null;
+    for (const q of Q) {
+      const no = qNo.get(q.id);
+      if (q.sec !== sec) {
+        sec = q.sec;
+        const s = D.sections.find((x) => x.id === sec);
+        root.append(el('h2', { text: s.title }));
+        if (s.note) root.append(el('p', { class: 'secnote', text: s.note }));
+      }
+      const card = el('div', { class: 'q', id: 'q-' + q.id });
+      card.append(el('div', { class: 'qh' }, el('span', { class: 'no', text: T.question + ' ' + no }),
+        el('span', { class: 'lv lv' + q.level, text: T.levels[q.level] }),
+        el('span', { class: 'tag', text: q.topic + ' · ' + marksTxt(q.marks) })));
+      const body = el('div', { class: 'body' });
+      for (const b of q.stem) { const n = block(b); if (n) body.append(n); }
+      card.append(body);
+      for (const p of q.parts) card.append(partInput(q, p, no));
+      root.append(card);
+      const b = el('button', { type: 'button', 'data-q': q.id, 'aria-label': T.goTo + ' ' + no, text: q.id });
+      b.addEventListener('click', () => document.getElementById('q-' + q.id).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      pal.append(b);
+    }
+  }
+  function isDone(p) {
+    const a = S.answers[p.id];
+    if (p.type === 'mcq') return typeof a === 'number';
+    if (p.type === 'grid') return Array.isArray(a) && a.some((v) => typeof v === 'string' && v.trim() !== '');
+    return typeof a === 'string' && a.trim().length > 0;
+  }
+  const qDone = (q) => q.parts.every(isDone);
+  function refresh() {
+    let n = 0;
+    for (const b of document.querySelectorAll('#pal button')) {
+      const q = Q.find((x) => x.id === b.getAttribute('data-q'));
+      const d = qDone(q); b.classList.toggle('done', d); if (d) n++;
+    }
+    $('#prog').textContent = fill(T.answered, { n, total: Q.length });
+  }
+  function startExam() {
+    $('#who').textContent = S.name + (S.cls ? ' · ' + S.cls : '');
+    buildExam(); refresh(); show('exam');
+    const t = $('#timer');
+    const upd = () => {
+      const left = S.end - Date.now();
+      t.textContent = fmt(left);
+      t.classList.toggle('low', left <= 5 * 60000);
+      if (left <= 0) { clearInterval(tick); submit(true); }
+    };
+    upd(); tick = setInterval(upd, 1000);
+  }
+
+  // ---------- submit / result ----------
+  async function submit(auto) {
+    if (submitting || S.submitted) return;
+    if (!auto) {
+      const left = Q.filter((q) => !qDone(q)).length;
+      if (!confirm(left ? fill(T.confirmLeft, { n: left }) : T.confirmSubmit)) return;
+    }
+    submitting = true;
+    clearInterval(tick);
+    S.submitted = true;
+    S.submittedAt = Math.min(Date.now(), S.end);
+    let score = 0; const graded = hasCrypto; const marks = {};
+    if (hasCrypto) {
+      for (const p of mcqs) {
+        const a = S.answers[p.id];
+        if (typeof a !== 'number') { marks[p.id] = 'blank'; continue; }
+        const ok = Number.isInteger(a) && p.opts[a] !== undefined && (await sha256(D.salt + '|' + p.id + '|' + p.opts[a])) === p.h;
+        marks[p.id] = ok ? 'ok' : 'no'; if (ok) score++;
+      }
+    }
+    S.result = { score, total: mcqMarks, graded, marks };
+    save();
+    submitting = false;
+    showResult();
+  }
+  function gridText(p, a) {
+    const vals = Array.isArray(a) ? a : [];
+    const out = ['   | ' + p.cols.join(' | ')];
+    let k = 0;
+    for (const row of p.rows) {
+      const cells = row.map((c) => (c != null ? c : String(vals[k++] || '').trim()));
+      if (row.every((c) => c == null) && cells.every((c) => c === '')) continue; // skip empty trace-table rows
+      out.push('   | ' + cells.join(' | '));
+    }
+    return out.join('\n');
+  }
+  function exportText() {
+    const r = S.result; const L = [];
+    const tt = fmt(S.submittedAt - S.start) + ' / ' + D.minutes + ':00';
+    L.push(T.exportTitle + ' [build ' + D.build + ']');
+    L.push(T.name + ': ' + S.name); L.push(T.cls + ': ' + (S.cls || T.notGiven));
+    L.push(T.timeTaken + ': ' + tt);
+    L.push(T.secA + ': ' + (r.graded ? r.score + '/' + r.total : T.notAuto));
+    L.push(fill(T.secRest, { m: totalMarks - mcqMarks }));
+    L.push('');
+    for (const q of Q) {
+      const no = qNo.get(q.id);
+      L.push('Q' + no + ' [' + q.id + ' · ' + q.topic + ' · ' + T.levels[q.level] + ' · ' + marksTxt(q.marks) + '] ' + q.title);
+      for (const p of q.parts) {
+        const a = S.answers[p.id];
+        if (p.type === 'mcq') {
+          L.push('   ' + T.answer + ': ' + (typeof a === 'number' ? p.opts[a] : T.blank) + (r.graded ? '  -> ' + T.res[r.marks[p.id]] : ''));
+          continue;
+        }
+        if (p.label || q.parts.length > 1) L.push(' ' + (p.label || '') + ' [' + p.marks + ']');
+        if (p.type === 'grid') L.push(isDone(p) ? gridText(p, a) : '   ' + T.blank);
+        else L.push(isDone(p) ? a.replace(/\r\n?/g, '\n').split('\n').map((x) => '   ' + x).join('\n') : '   ' + T.blank);
+      }
+      L.push('');
+    }
+    return L.join('\n');
+  }
+  function showResult() {
+    const r = S.result; const box = $('#res'); box.textContent = '';
+    $('#rname').textContent = S.name + (S.cls ? ' · ' + S.cls : '');
+    $('#rscore').textContent = r.graded ? r.score + '/' + r.total : '—';
+    $('#rtime').textContent = T.timeTaken + ': ' + fmt(S.submittedAt - S.start) + ' / ' + D.minutes + ':00';
+    $('#rnote').textContent = r.graded ? '' : T.noCrypto;
+    if (r.graded) {
+      for (const p of mcqs) {
+        const m = r.marks[p.id];
+        box.append(el('span', { class: m, text: p.id + (m === 'ok' ? ' ✓' : m === 'no' ? ' ✗' : ' –') }));
+      }
+    }
+    const wr = Q.filter((q) => q.sec !== 'A');
+    $('#rwr').textContent = fill(T.written, { d: wr.filter(qDone).length, n: wr.length, m: totalMarks - mcqMarks });
+    show('result');
+  }
+  function download() {
+    const safe = S.name.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').replace(/[^\p{L}\p{N}]+/gu, '_').slice(0, 40) || 'student';
+    const blob = new Blob([exportText()], { type: 'text/plain;charset=utf-8' });
+    const a = el('a', { href: URL.createObjectURL(blob), download: 'u3-test90-' + D.lang + '_' + safe + '.txt' });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(exportText()); $('#toast').textContent = T.copied; }
+    catch { $('#toast').textContent = T.copyFail; }
+  }
+
+  // ---------- wiring ----------
+  initStart();
+  for (const id of ['#submit', '#submit2']) $(id).addEventListener('click', () => submit(false));
+  $('#dl').addEventListener('click', download);
+  $('#cp').addEventListener('click', copy);
+  $('#again').addEventListener('click', () => {
+    if (!confirm(T.confirmRestart)) return;
+    try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+    S = null; location.reload();
+  });
+  window.addEventListener('beforeunload', (e) => { if (S && !S.submitted && !$('#exam').classList.contains('hidden')) { e.preventDefault(); e.returnValue = ''; } });
+
+  if (S && S.submitted && S.result) showResult();
+  else if (S && !S.submitted) startExam(); // if time already ran out, the first tick auto-submits
+  else show('start');
+})();
+</script>
+</body></html>
