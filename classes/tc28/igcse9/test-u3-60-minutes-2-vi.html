@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Kiểm tra Unit 3 – Đề 2 (60 phút): Thiết kế thuật toán &amp; giải quyết vấn đề</title>
+<!-- Generated file: question data is in #quiz-data. Multiple-choice answers are stored only as salted SHA-256 hashes; the teacher mark scheme is kept off the site. -->
+<style>:root { --navy: #12355b; --orange: #e07a1f; --bg: #f4f6fa; --ok: #1b7f3b; --bad: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #111; background: var(--bg); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 16px; }
+.card { background: #fff; border-radius: 10px; padding: 18px 20px; margin: 0 0 14px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+h1 { margin: 0 0 4px; color: var(--navy); font-size: 26px; }
+h2 { margin: 22px 0 6px; font-size: 19px; color: #fff; background: var(--navy); padding: 8px 14px; border-radius: 8px; }
+.secnote { margin: 0 0 10px; color: #444; font-size: 14px; }
+h3 { margin: 4px 0 10px; font-size: 14px; color: var(--navy); text-transform: uppercase; letter-spacing: .03em; }
+.muted { color: #555; }
+.hidden { display: none !important; }
+label.f { display: block; margin: 12px 0 4px; font-weight: 600; }
+input[type=text] { width: 100%; max-width: 420px; padding: 9px 11px; font: inherit; border: 1.5px solid #9aa7b8; border-radius: 6px; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 10px 18px; background: var(--navy); color: #fff; font-weight: 600; }
+button.sec { background: #e3e8ef; color: var(--navy); }
+button.warn { background: var(--orange); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #4a90e2; outline-offset: 2px; }
+.err { color: var(--bad); margin-top: 8px; min-height: 1.4em; }
+ul.rules { margin: 8px 0 14px 20px; padding: 0; }
+ul.rules li { margin: 3px 0; }
+table.plan { border-collapse: collapse; margin: 6px 0 14px; font-size: 14px; }
+table.plan th, table.plan td { border: 1px solid #ccd; padding: 4px 10px; text-align: left; }
+table.plan th { background: #eef2f7; }
+
+/* sticky exam bar */
+#bar { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 860px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+#bar .who { flex: 1 1 160px; font-size: 14px; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#timer { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#timer.low { color: #ffb4a8; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .45; } }
+#prog { font-size: 14px; }
+#pal { max-width: 860px; margin: 0 auto; padding: 0 16px 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+#pal button { padding: 2px 0; min-width: 38px; height: 28px; font-size: 13px; border-radius: 5px; background: rgba(255,255,255,.18); }
+#pal button.done { background: #5cb270; color: #04210f; }
+
+/* questions */
+.q { background: #fff; border-radius: 10px; padding: 14px 18px; margin: 0 0 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); scroll-margin-top: 110px; }
+.q .qh { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin-bottom: 6px; }
+.q .no { color: var(--navy); font-weight: 700; }
+.q .tag { margin-left: auto; font-size: 12px; color: #667; }
+.lv { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
+.lv1 { background: #e3f4e8; color: #1b6b35; } .lv2 { background: #fff1dc; color: #94540f; } .lv3 { background: #fde8e6; color: #9b1f17; }
+.body p { margin: 6px 0; } .body ul { margin: 4px 0 4px 22px; padding: 0; }
+.body pre { font-family: Consolas, "Courier New", monospace; font-size: 15px; background: #f2f3f5; padding: 8px 12px; border-radius: 6px; white-space: pre; overflow-x: auto; line-height: 1.45; }
+.body table { border-collapse: collapse; margin: 6px 0; } .body th, .body td { border: 1px solid #888; padding: 3px 10px; text-align: center; }
+.body th { background: #eef2f7; }
+svg.fc { display: block; width: 100%; height: auto; margin: 8px auto; }
+.part { margin-top: 12px; }
+.part .pp { margin: 6px 0 4px; }
+.part .pm { color: #667; white-space: nowrap; }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; margin: 4px 0; border: 1.5px solid #d6dce5; border-radius: 8px; cursor: pointer; }
+.opt:hover { background: #f1f5fb; }
+.opt input { margin-top: 5px; }
+.opt:has(input:checked) { border-color: var(--navy); background: #e8f0fb; }
+textarea { width: 100%; margin-top: 4px; padding: 9px 11px; font: inherit; border: 1.5px solid #9aa7b8; border-radius: 6px; resize: vertical; }
+textarea.code { font-family: Consolas, "Courier New", monospace; font-size: 15px; tab-size: 3; }
+.body pre .arw { font-family: "Segoe UI Symbol", Arial, sans-serif; font-size: 1.15em; line-height: 1; }
+.tw { overflow-x: auto; }
+table.ans { border-collapse: collapse; width: 100%; margin-top: 4px; }
+table.ans th { background: #eef2f7; border: 1px solid #9aa7b8; padding: 5px 8px; font-size: 14px; }
+table.ans td { border: 1px solid #9aa7b8; padding: 0; }
+table.ans td.fx { padding: 5px 8px; background: #fafbfc; font-size: 14px; }
+table.ans input { width: 100%; max-width: none; border: 0; border-radius: 0; padding: 7px 8px; font-family: Consolas, "Courier New", monospace; font-size: 15px; min-width: 60px; }
+table.ans input:focus-visible { outline-offset: -3px; }
+
+/* result */
+.score { font-size: 42px; font-weight: 800; color: var(--navy); margin: 4px 0; }
+.res { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.res span { min-width: 54px; text-align: center; padding: 4px 6px; border-radius: 6px; font-size: 14px; border: 1.5px solid #ccd; }
+.res .ok { background: #e3f4e8; border-color: var(--ok); color: var(--ok); }
+.res .no { background: #fde8e6; border-color: var(--bad); color: var(--bad); }
+.res .blank { background: #f1f1f1; color: #666; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+#toast { min-height: 1.4em; margin-top: 8px; color: var(--ok); }
+.lang { float: right; font-size: 14px; }
+</style></head><body>
+<div id="bar" class="hidden"><div class="in"><div class="who" id="who"></div><div id="prog"></div><div id="timer" aria-live="off">--:--</div><button class="warn" id="submit" type="button">Nộp bài</button></div><div id="pal" aria-label="Danh sách câu hỏi"></div></div>
+<div class="wrap">
+  <div id="start" class="card hidden">
+    <a class="lang" href="test-u3-60-minutes-2-en.html" hreflang="en">English version</a>
+    <h1>Kiểm tra Unit 3 – Đề 2 (60 phút)</h1>
+    <div class="muted">IGCSE Computer Science (0478) — Thiết kế thuật toán và giải quyết vấn đề</div>
+    <ul class="rules">
+      <li><b id="nq"></b> câu, tổng <b id="tm"></b> điểm. Mỗi câu có ghi độ khó <span class="lv lv1">Dễ</span> <span class="lv lv2">Trung bình</span> <span class="lv lv3">Khó</span>.</li>
+      <li>Thời gian làm bài <b id="mins"></b> phút — khoảng 1 phút cho 1 điểm. Đồng hồ bắt đầu chạy khi bấm Bắt đầu và vẫn chạy kể cả khi tải lại trang. Hết giờ bài sẽ tự động được nộp.</li>
+      <li>Phần A (trắc nghiệm) được chấm tự động. Các phần còn lại do giáo viên chấm.</li>
+      <li>Mã giả (pseudocode), lưu đồ và tên biến giữ nguyên tiếng Anh theo chuẩn IGCSE. Bảng theo dõi: mỗi ô ghi một giá trị. Khi viết mã giả có thể gõ <code>&lt;-</code> thay cho ←; phím Tab để thụt lề.</li>
+      <li>Không dùng tài liệu, sách hay trang web khác. Bài làm được lưu tự động trên trình duyệt này. Làm xong, tải file bài làm và gửi cho giáo viên.</li>
+    </ul>
+    <table class="plan" id="plan"><thead><tr><th>Phần</th><th>Số câu</th><th>Điểm</th></tr></thead><tbody></tbody></table>
+    <label class="f" for="name">Họ và tên</label><input id="name" type="text" maxlength="60" autocomplete="off">
+    <label class="f" for="cls">Lớp</label><input id="cls" type="text" maxlength="30" autocomplete="off">
+    <div class="err" id="serr" role="alert"></div>
+    <button id="go" type="button">Bắt đầu làm bài</button>
+  </div>
+  <div id="exam" class="hidden"><div id="questions"></div><div class="card"><button class="warn" id="submit2" type="button">Nộp bài</button></div></div>
+  <div id="result" class="card hidden">
+    <h1>Đã nộp bài</h1><div class="muted" id="rname"></div>
+    <h3>Phần A (trắc nghiệm)</h3><div class="score" id="rscore"></div>
+    <div class="muted" id="rtime"></div><div class="err" id="rnote"></div>
+    <div class="res" id="res"></div>
+    <div class="muted" id="rwr"></div>
+    <div class="btns"><button id="dl" type="button">Tải file bài làm (.txt)</button><button class="sec" id="cp" type="button">Sao chép bài làm</button><button class="sec" id="again" type="button">Làm lại từ đầu</button></div>
+    <div id="toast" role="status"></div>
+  </div>
+</div>
+<script type="application/json" id="quiz-data">{"build":"6d93a550c2","salt":"bc08c5f72bc780ee0663c1ba","store":"igcse9_u3test60b_","fileTag":"u3-test60-2","minutes":60,"lang":"vi","sections":[{"id":"A","title":"Phần A: Trắc nghiệm","note":"Chọn một đáp án cho mỗi câu. Mỗi câu 1 điểm, chấm tự động."},{"id":"B","title":"Phần B: Trừu tượng hóa (abstraction)"},{"id":"C","title":"Phần C: Lưu đồ (flowchart)"},{"id":"D","title":"Phần D: Bảng theo dõi (trace table) và các thuật toán chuẩn","note":"Trong bảng theo dõi, chỉ ghi giá trị khi nó thay đổi. Có thể không cần dùng hết các dòng."},{"id":"E","title":"Phần E: Kiểm tra hợp lệ (validation), xác minh (verification) và dữ liệu kiểm thử"},{"id":"F","title":"Phần F: Tìm và sửa lỗi","note":"Có thể gõ \u003c- thay cho ←."},{"id":"G","title":"Phần G: Viết mã giả (pseudocode)","note":"Dùng mã giả IGCSE: ←, INPUT, OUTPUT, IF … THEN … ELSE … ENDIF, FOR … NEXT, WHILE … DO … ENDWHILE, REPEAT … UNTIL. Có thể gõ \u003c- thay cho ←."}],"questions":[{"id":"A1","sec":"A","topic":"3.1","level":1,"title":"Mục đích của giai đoạn kiểm thử","marks":1,"stem":[{"p":"Mục đích chính của giai đoạn kiểm thử (testing) trong vòng đời phát triển chương trình là gì?"}],"parts":[{"id":"A1","type":"mcq","marks":1,"opts":["Dịch chương trình sang mã máy","Vẽ sơ đồ cấu trúc và lưu đồ","Quyết định chương trình phải làm gì","Kiểm tra chương trình chạy đúng như mong đợi và tìm lỗi"],"h":"60ca20207b9beaf633cb6172dce1a322dc2147829199593f57e958de3ba4451d"}]},{"id":"A2","sec":"A","topic":"3.2","level":1,"title":"Ký hiệu lưu đồ cho phép tính","marks":1,"stem":[{"p":"Ký hiệu lưu đồ nào dùng cho một phép tính như Total ← Total + Price?"}],"parts":[{"id":"A2","type":"mcq","marks":1,"opts":["Nhập/xuất (hình bình hành)","Bắt đầu/kết thúc (hình chữ nhật bo tròn)","Quyết định (hình thoi)","Xử lý (hình chữ nhật)"],"h":"35c2a4c75f167bb6e6839b7ec018e45d7c2d9d1d35d48f523ec5baa59e343aad"}]},{"id":"A3","sec":"A","topic":"3.3","level":1,"title":"Vòng lặp kiểm tra điều kiện trước","marks":1,"stem":[{"p":"Vòng lặp nào kiểm tra điều kiện TRƯỚC khi các lệnh bên trong chạy lần đầu tiên?"}],"parts":[{"id":"A3","type":"mcq","marks":1,"opts":["CASE OF … ENDCASE","IF … THEN … ENDIF","WHILE … DO … ENDWHILE","REPEAT … UNTIL"],"h":"2dd3009bdf0329716ad84ec73667aafd0c4badb604c00c1be935c321938d2d95"}]},{"id":"A4","sec":"A","topic":"3.3","level":2,"title":"Kết quả sau ba lệnh gán","marks":1,"stem":[{"p":"Thuật toán này xuất ra gì?"},{"pre":"A ← 5\nB ← 3\nA ← A + B\nB ← A - B\nA ← A - B\nOUTPUT A, \" \", B"}],"parts":[{"id":"A4","type":"mcq","marks":1,"opts":["3 8","3 5","8 5","5 3"],"h":"880467b621edbcd91d8f0120064fa35c3dfa024b629cbd23c6de9215758fe005"}]},{"id":"A5","sec":"A","topic":"3.4","level":2,"title":"Số phép so sánh trong một lượt bubble sort","marks":1,"stem":[{"p":"Dùng bubble sort cho một mảng 50 giá trị. Lượt duyệt (pass) đầu tiên có bao nhiêu phép so sánh?"}],"parts":[{"id":"A5","type":"mcq","marks":1,"opts":["49","25","50","2450"],"h":"562044472618c4d1cfc662fad4f7cb9f7f215d27acd898f791dc5d1f8da5453c"}]},{"id":"A6","sec":"A","topic":"3.4","level":1,"title":"Câu lệnh dùng để đếm","marks":1,"stem":[{"p":"Câu lệnh nào được dùng trong thuật toán đếm (counting)?"}],"parts":[{"id":"A6","type":"mcq","marks":1,"opts":["Count ← Value","Total ← Total + Value","Count ← Count + 1","Value ← Count + 1"],"h":"8a69ca1bd119a5cea60c63c5ee5e038e65f97b00e881ee8469c42c8c8697e60e"}]},{"id":"A7","sec":"A","topic":"3.5","level":1,"title":"Kiểm tra từ chối chữ cái khi nhập tuổi","marks":1,"stem":[{"p":"Người dùng gõ abc khi được hỏi tuổi. Kiểm tra hợp lệ (validation) nào sẽ từ chối dữ liệu này?"}],"parts":[{"id":"A7","type":"mcq","marks":1,"opts":["Kiểm tra độ dài (length check)","Chữ số kiểm tra (check digit)","Kiểm tra có dữ liệu (presence check)","Kiểm tra kiểu dữ liệu (type check)"],"h":"16b4cd67a7a692e42b0942d1e13d714f59883f1150a82cbcceda9a27f93a842b"}]},{"id":"A8","sec":"A","topic":"3.5","level":2,"title":"Gõ mật khẩu mới hai lần","marks":1,"stem":[{"p":"Người dùng gõ mật khẩu mới hai lần và máy tính kiểm tra hai lần gõ có giống nhau không. Đây là gì?"}],"parts":[{"id":"A8","type":"mcq","marks":1,"opts":["Kiểm tra có dữ liệu – presence check (hợp lệ)","Kiểm tra nhập hai lần – double entry check (xác minh)","Kiểm tra bằng mắt – visual check (xác minh)","Kiểm tra định dạng – format check (hợp lệ)"],"h":"aa60493402f24c56d138658427e976db5a2d3f305868557c30ca4263f333db5a"}]},{"id":"A9","sec":"A","topic":"3.6","level":2,"title":"Cặp giá trị cực trị","marks":1,"stem":[{"p":"Chương trình nhận số nguyên từ 10 đến 20. Cặp giá trị nào CẢ HAI đều là dữ liệu cực trị (extreme)?"}],"parts":[{"id":"A9","type":"mcq","marks":1,"opts":["10 và 21","9 và 21","10 và 20","15 và 16"],"h":"8b821306d38915fbace6e0fb431a910f1a5ed41422441127dc3e625df6eeb34a"}]},{"id":"A10","sec":"A","topic":"3.7","level":2,"title":"Quên thay đổi biến của vòng lặp","marks":1,"stem":[{"p":"Lập trình viên quên cộng 1 vào Count bên trong vòng lặp này. Điều gì xảy ra khi chạy?"},{"pre":"Count ← 0\nWHILE Count \u003c 10 DO\n   OUTPUT \"Hello\"\nENDWHILE"}],"parts":[{"id":"A10","type":"mcq","marks":1,"opts":["Vòng lặp không bao giờ dừng","Hiện thông báo lỗi cú pháp","\"Hello\" được xuất một lần","\"Hello\" được xuất 10 lần"],"h":"767983c36aa9e61d6c8b848de266c9370c0385f4e223107fe420ca58c04c28c8"}]},{"id":"B1","sec":"B","topic":"3.1","level":1,"marks":4,"title":"Trừu tượng hóa cho ứng dụng giờ xe buýt","stem":[{"p":"Một công ty xe buýt muốn có ứng dụng cho biết, tại trạm được chọn, còn bao nhiêu phút nữa thì chuyến xe tiếp theo tới. Lập trình viên dùng trừu tượng hóa (abstraction)."}],"parts":[{"id":"B1a","label":"(a)","marks":1,"type":"text","rows":2,"prompt":"Nêu khái niệm trừu tượng hóa."},{"id":"B1b","label":"(b)","marks":3,"type":"grid","prompt":"Nêu hai chi tiết ứng dụng phải giữ lại và một chi tiết có thể bỏ qua.","cols":["Chi tiết","Câu trả lời"],"colw":["30%","70%"],"rows":[["Giữ lại 1",null],["Giữ lại 2",null],["Bỏ qua",null]]}]},{"id":"C1","sec":"C","topic":"3.2","level":2,"marks":6,"title":"Theo dõi lưu đồ (chia đôi)","stem":[{"p":"Quan sát lưu đồ."},{"fig":{"id":"fc1","w":460,"h":640,"alt":"Lưu đồ của câu C1","nodes":[{"k":"term","x":200,"y":30,"w":120,"h":40,"t":"START"},{"k":"proc","x":200,"y":100,"w":150,"h":44,"t":"Count ← 0"},{"k":"io","x":200,"y":175,"w":160,"h":44,"t":"INPUT Num"},{"k":"proc","x":200,"y":255,"w":200,"h":44,"t":"Num ← Num DIV 2"},{"k":"proc","x":200,"y":330,"w":200,"h":44,"t":"Count ← Count + 1"},{"k":"dec","x":200,"y":425,"w":160,"h":80,"t":"Num = 0 ?"},{"k":"io","x":200,"y":530,"w":170,"h":44,"t":"OUTPUT Count"},{"k":"term","x":200,"y":605,"w":120,"h":40,"t":"STOP"}],"edges":[{"p":[[200,50],[200,78]],"arrow":true},{"p":[[200,122],[200,153]],"arrow":true},{"p":[[200,197],[200,233]],"arrow":true},{"p":[[200,277],[200,308]],"arrow":true},{"p":[[200,352],[200,385]],"arrow":true},{"p":[[200,465],[200,508]],"arrow":true,"lab":{"x":236,"y":490,"t":"Có"}},{"p":[[200,552],[200,585]],"arrow":true},{"p":[[120,425],[50,425],[50,215],[200,215]],"arrow":true,"lab":{"x":85,"y":416,"t":"Không"}}]}}],"parts":[{"id":"C1a","label":"(a)","marks":4,"type":"grid","prompt":"Hoàn thành bảng theo dõi khi dữ liệu vào là 13.","cols":["Num","Count","OUTPUT"],"rows":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]]},{"id":"C1b","label":"(b)","marks":1,"type":"text","rows":2,"prompt":"Nêu dữ liệu ra khi dữ liệu vào là 40."},{"id":"C1c","label":"(c)","marks":1,"type":"text","rows":2,"prompt":"Mô tả mục đích của lưu đồ này."}]},{"id":"C2","sec":"C","topic":"3.2","level":3,"marks":4,"title":"Hoàn thành lưu đồ (xếp loại có kiểm tra hợp lệ)","stem":[{"p":"Lưu đồ này nhập điểm bài kiểm tra. Nếu điểm không nằm trong khoảng 0 đến 100, lưu đồ xuất \"Invalid\" và yêu cầu nhập lại. Điểm từ 70 trở lên được \"Distinction\", từ 50 đến 69 được \"Pass\", dưới 50 là \"Fail\". Các ô A, B, C và D đang để trống."},{"fig":{"id":"fc2","w":640,"h":680,"alt":"Lưu đồ của câu C2 có bốn ô trống A, B, C và D","nodes":[{"k":"term","x":200,"y":30,"w":120,"h":40,"t":"START"},{"k":"io","x":200,"y":100,"w":160,"h":44,"t":"INPUT Mark"},{"k":"dec","x":200,"y":200,"w":190,"h":84,"t":"A","blank":true},{"k":"io","x":440,"y":200,"w":170,"h":44,"t":"OUTPUT \"Invalid\""},{"k":"dec","x":200,"y":320,"w":170,"h":84,"t":"Mark >= 70 ?"},{"k":"io","x":440,"y":320,"w":190,"h":44,"t":"OUTPUT \"Distinction\""},{"k":"dec","x":200,"y":440,"w":170,"h":84,"t":"B","blank":true},{"k":"io","x":440,"y":440,"w":190,"h":44,"t":"C","blank":true},{"k":"io","x":200,"y":550,"w":190,"h":44,"t":"D","blank":true},{"k":"term","x":200,"y":640,"w":120,"h":40,"t":"STOP"}],"edges":[{"p":[[200,50],[200,78]],"arrow":true},{"p":[[200,122],[200,158]],"arrow":true},{"p":[[295,200],[363,200]],"arrow":true,"lab":{"x":325,"y":191,"t":"Có"}},{"p":[[440,178],[440,64],[200,64]],"arrow":true},{"p":[[200,242],[200,278]],"arrow":true,"lab":{"x":236,"y":262,"t":"Không"}},{"p":[[285,320],[353,320]],"arrow":true,"lab":{"x":318,"y":311,"t":"Có"}},{"p":[[200,362],[200,398]],"arrow":true,"lab":{"x":236,"y":382,"t":"Không"}},{"p":[[285,440],[353,440]],"arrow":true,"lab":{"x":318,"y":431,"t":"Có"}},{"p":[[200,482],[200,528]],"arrow":true,"lab":{"x":236,"y":507,"t":"Không"}},{"p":[[200,572],[200,620]],"arrow":true},{"p":[[527,320],[600,320],[600,640],[260,640]],"arrow":true},{"p":[[527,440],[600,440]]}]}}],"parts":[{"id":"C2a","label":"","marks":4,"type":"grid","prompt":"Ghi nội dung cần điền vào mỗi ô trống.","cols":["Ô","Nội dung trong ô"],"colw":["12%","88%"],"rows":[["A",null],["B",null],["C",null],["D",null]]}]},{"id":"D1","sec":"D","topic":"3.3","level":2,"marks":4,"title":"Theo dõi vòng lặp FOR lồng nhau","stem":[{"pre":"Total ← 0\nFOR Outer ← 1 TO 3\n   FOR Inner ← Outer TO 3\n      Total ← Total + Inner\n   NEXT Inner\nNEXT Outer\nOUTPUT Total"}],"parts":[{"id":"D1a","label":"","marks":4,"type":"grid","prompt":"Hoàn thành bảng theo dõi.","cols":["Outer","Inner","Total","OUTPUT"],"rows":[[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null]]}]},{"id":"D2","sec":"D","topic":"3.4","level":2,"marks":5,"title":"Trung bình với giá trị kết thúc","stem":[{"pre":"Count ← 0\nTotal ← 0\nINPUT Score\nWHILE Score \u003c> -1 DO\n   Total ← Total + Score\n   Count ← Count + 1\n   INPUT Score\nENDWHILE\nAverage ← Total / Count\nOUTPUT Average"}],"parts":[{"id":"D2a","label":"(a)","marks":3,"type":"grid","prompt":"Hoàn thành bảng theo dõi với dữ liệu vào: 8, 5, 11, -1","cols":["Score","Count","Total","Average","OUTPUT"],"rows":[[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null]]},{"id":"D2b","label":"(b)","marks":1,"type":"text","rows":2,"prompt":"Nêu điều gì xảy ra nếu giá trị đầu tiên nhập vào là -1."},{"id":"D2c","label":"(c)","marks":1,"type":"text","rows":4,"code":true,"prompt":"Mô tả hoặc viết thay đổi trong thuật toán để tránh lỗi này."}]},{"id":"D3","sec":"D","topic":"3.4","level":3,"marks":4,"title":"Đếm số lần xuất hiện trong mảng","stem":[{"p":"Mảng Numbers[1:8] chứa các giá trị sau:"},{"table":{"head":["Chỉ số","1","2","3","4","5","6","7","8"],"rows":[["Numbers","4","7","4","9","2","4","7","1"]]}},{"pre":"INPUT Target\nCount ← 0\nFOR Index ← 1 TO 8\n   IF Numbers[Index] = Target\n     THEN\n       Count ← Count + 1\n       Last ← Index\n   ENDIF\nNEXT Index\nOUTPUT Count, \" \", Last"}],"parts":[{"id":"D3a","label":"(a)","marks":2,"type":"text","rows":2,"prompt":"Nêu dữ liệu ra khi dữ liệu vào là 4."},{"id":"D3b","label":"(b)","marks":2,"type":"text","rows":3,"prompt":"Giải thích vấn đề xảy ra khi dữ liệu vào là 5, và nêu cách sửa thuật toán."}]},{"id":"E1","sec":"E","topic":"3.5","level":2,"marks":2,"title":"Dữ liệu hợp lệ nhưng vẫn sai","stem":[{"p":"Ngày sinh của một học sinh là 21/03/2010 nhưng bị gõ thành 12/03/2010. Chương trình dùng kiểm tra định dạng (format check) và kiểm tra phạm vi (range check) cho ngày tháng."}],"parts":[{"id":"E1a","label":"","marks":2,"type":"text","rows":3,"prompt":"Giải thích vì sao các kiểm tra hợp lệ không phát hiện được lỗi này, và nêu tên một phương pháp có thể phát hiện nó."}]},{"id":"E2","sec":"E","topic":"3.6","level":2,"marks":4,"title":"Dữ liệu kiểm thử cho độ dài mật khẩu","stem":[{"p":"Một trang web chỉ chấp nhận mật khẩu có từ 8 đến 16 ký tự. Mô tả mỗi ví dụ bằng độ dài của nó, ví dụ \"mật khẩu 5 ký tự\"."}],"parts":[{"id":"E2a","label":"","marks":4,"type":"grid","prompt":"Cho một ví dụ cho mỗi loại dữ liệu kiểm thử và nêu nó được chấp nhận hay bị từ chối.","cols":["Loại dữ liệu kiểm thử","Ví dụ","Chấp nhận hay từ chối?"],"rows":[["Bình thường (normal)",null,null],["Cực trị (extreme)",null,null],["Biên (boundary) – giá trị bị từ chối",null,null],["Bất thường (abnormal)",null,null]]}]},{"id":"F1","sec":"F","topic":"3.7","level":3,"marks":6,"title":"Ba lỗi trong bubble sort","stem":[{"p":"Thuật toán này cần sắp xếp mảng Data[1:6] theo thứ tự tăng dần bằng bubble sort. Thuật toán có ba lỗi."},{"pre":"01  REPEAT\n02     Swapped ← FALSE\n03     FOR Index ← 1 TO 6\n04        IF Data[Index] > Data[Index + 1]\n05          THEN\n06            Temp ← Data[Index]\n07            Data[Index] ← Data[Index + 1]\n08            Data[Index + 1] ← Data[Index]\n09            Swapped ← TRUE\n10        ENDIF\n11     NEXT Index\n12  UNTIL Swapped = TRUE"}],"parts":[{"id":"F1a","label":"","marks":6,"type":"grid","prompt":"Ghi số dòng của mỗi lỗi và viết lại dòng đúng.","cols":["Số dòng","Dòng đúng"],"colw":["20%","80%"],"rows":[[null,null],[null,null],[null,null]]}]},{"id":"G1","sec":"G","topic":"3.5","level":2,"marks":5,"title":"Nhập điểm có kiểm tra, đếm điểm cao","stem":[{"p":"Viết mã giả để:"},{"ul":["nhập 10 điểm bài thi","dùng vòng lặp REPEAT … UNTIL để đảm bảo mỗi điểm nằm trong khoảng 0 đến 100, nếu không thì yêu cầu nhập lại","đếm có bao nhiêu điểm từ 80 trở lên","xuất số đếm đó và điểm trung bình."]}],"parts":[{"id":"G1a","label":"","marks":5,"type":"text","code":true,"rows":14,"prompt":""}]},{"id":"G2","sec":"G","topic":"3.4","level":3,"marks":6,"title":"Tìm kiếm trên hai mảng song song","stem":[{"p":"Hai mảng Name[1:30] và Score[1:30] đã chứa tên và điểm của 30 học sinh. Score[1] là điểm của Name[1], tương tự với các phần tử khác. Viết mã giả để:"},{"ul":["nhập tên cần tìm","dùng tìm kiếm tuần tự (linear search), dừng ngay khi tìm thấy tên","xuất tên và điểm nếu tìm thấy, hoặc \"Not found\" nếu không thấy","sau đó hỏi có tìm tiếp không, và lặp lại khi câu trả lời là \"Y\"."]}],"parts":[{"id":"G2a","label":"","marks":6,"type":"text","code":true,"rows":18,"prompt":""}]}],"ui":{"errName":"Nhập họ và tên (2–60 ký tự).","errCls":"Tên lớp tối đa 30 ký tự.","phCode":"Viết mã giả ở đây…","phText":"Viết câu trả lời ở đây…","ariaAnswer":"Câu trả lời cho câu","ariaCell":"Câu {no}, {col}, dòng {row}","question":"Câu","levels":{"1":"Dễ","2":"Trung bình","3":"Khó"},"mark":"điểm","marks":"điểm","goTo":"Đến câu","answered":"Đã làm {n}/{total}","confirmLeft":"Còn {n} câu chưa làm xong. Vẫn nộp bài?","confirmSubmit":"Nộp bài ngay?","exportTitle":"IGCSE CS 9 — KIỂM TRA UNIT 3 ĐỀ 2 (60 PHÚT, TIẾNG VIỆT) — Thiết kế thuật toán & giải quyết vấn đề","name":"Họ tên","cls":"Lớp","notGiven":"(không ghi)","timeTaken":"Thời gian làm bài","secA":"Phần A (trắc nghiệm)","notAuto":"chưa chấm tự động (trình duyệt không hỗ trợ)","secRest":"Phần B–G: giáo viên chấm ({m} điểm)","answer":"Trả lời","blank":"(bỏ trống)","res":{"ok":"đúng","no":"sai","blank":"bỏ trống"},"noCrypto":"Trình duyệt này không chấm tự động được phần A. Hãy gửi file bài làm cho giáo viên.","written":"Phần B–G: đã làm đủ {d}/{n} câu — giáo viên sẽ chấm ({m} điểm). Hãy tải file bài làm và gửi cho giáo viên.","copied":"Đã sao chép bài làm.","copyFail":"Không sao chép được — hãy dùng nút Tải file.","confirmRestart":"Xóa toàn bộ bài làm hiện tại và làm lại từ đầu?"}}</script>
+<script>(() => {
+  'use strict';
+  const D = JSON.parse(document.getElementById('quiz-data').textContent);
+  const T = D.ui;
+  const KEY = (D.store || 'igcse9_u3test90_') + D.lang + '_' + D.build;
+  const MAX_TEXT = 4000;
+  const MAX_CELL = 120;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const SK = 16; // parallelogram skew, must match the generator
+  const $ = (s) => document.querySelector(s);
+  const hasCrypto = !!(window.crypto && crypto.subtle && crypto.getRandomValues);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => String(o[k]));
+
+  function el(tag, props, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else e.setAttribute(k, v);
+    }
+    for (const c of kids) if (c != null) e.append(c);
+    return e;
+  }
+  function sv(tag, attrs, ...kids) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, String(v));
+    for (const c of kids) if (c != null) e.append(c);
+    return e;
+  }
+  function load() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage may be blocked */ } }
+  function rng(seedStr) {
+    let h = 1779033703 ^ seedStr.length;
+    for (let i = 0; i < seedStr.length; i++) { h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    let a = h >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  async function sha256(s) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  const pad = (n) => String(n).padStart(2, '0');
+  const fmt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); };
+  const Q = D.questions;
+  const parts = Q.flatMap((q) => q.parts);
+  const mcqs = parts.filter((p) => p.type === 'mcq');
+  const totalMarks = Q.reduce((n, q) => n + q.marks, 0);
+  const mcqMarks = mcqs.length;
+  const qNo = new Map(Q.map((q, i) => [q.id, i + 1]));
+  const marksTxt = (m) => m + ' ' + (m === 1 ? T.mark : T.marks);
+
+  let S = load();
+  let tick = null;
+  let submitting = false;
+
+  function show(id) { for (const s of ['start', 'exam', 'result']) $('#' + s).classList.toggle('hidden', s !== id); $('#bar').classList.toggle('hidden', id !== 'exam'); window.scrollTo(0, 0); }
+
+  // ---------- flowchart / structure diagram (terminator, process, input/output, decision, plain text) ----------
+  function flow(f) {
+    const svg = sv('svg', { class: 'fc', viewBox: '0 0 ' + f.w + ' ' + f.h, role: 'img', 'aria-label': f.alt });
+    svg.style.maxWidth = f.w + 'px';
+    const mid = 'ah-' + f.id;
+    svg.append(sv('defs', {}, sv('marker', { id: mid, viewBox: '0 0 10 10', refX: 9.5, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' },
+      sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#222' }))));
+    for (const e of f.edges) {
+      const line = sv('polyline', { points: e.p.map((p) => p.join(',')).join(' '), fill: 'none', stroke: '#222', 'stroke-width': 1.6, 'stroke-linejoin': 'round' });
+      if (e.arrow) line.setAttribute('marker-end', 'url(#' + mid + ')');
+      svg.append(line);
+      if (e.lab) svg.append(sv('text', { x: e.lab.x, y: e.lab.y, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#12355b', 'font-family': 'Segoe UI, Arial, sans-serif' }, e.lab.t));
+    }
+    for (const n of f.nodes) {
+      const x0 = n.x - n.w / 2, y0 = n.y - n.h / 2, x1 = n.x + n.w / 2, y1 = n.y + n.h / 2;
+      const st = { fill: n.blank ? '#fff7e6' : '#fff', stroke: '#222', 'stroke-width': 1.6 };
+      if (n.k === 'term') svg.append(sv('rect', Object.assign({ x: x0, y: y0, width: n.w, height: n.h, rx: n.h / 2, ry: n.h / 2 }, st)));
+      else if (n.k === 'proc' || n.k === 'box') svg.append(sv('rect', Object.assign({ x: x0, y: y0, width: n.w, height: n.h }, st)));
+      else if (n.k === 'io') svg.append(sv('polygon', Object.assign({ points: [[x0 + SK, y0], [x1, y0], [x1 - SK, y1], [x0, y1]].map((p) => p.join(',')).join(' ') }, st)));
+      else if (n.k === 'dec') svg.append(sv('polygon', Object.assign({ points: [[n.x, y0], [x1, n.y], [n.x, y1], [x0, n.y]].map((p) => p.join(',')).join(' ') }, st)));
+      if (!n.t) continue;
+      const lines = n.t.split('\n');
+      const lh = 17;
+      const sans = n.k === 'txt' || n.k === 'box' || n.blank;
+      const txt = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': n.blank ? 22 : (n.k === 'txt' ? 16 : 14), 'font-weight': (n.blank || n.k === 'txt') ? 700 : 400, fill: '#111', 'font-family': sans ? 'Segoe UI, Arial, sans-serif' : 'Consolas, Courier New, monospace' });
+      lines.forEach((l, i) => {
+        const ts = sv('tspan', { x: n.x, y: n.y - (lines.length - 1) * lh / 2 + i * lh });
+        l.split('←').forEach((seg, j) => { if (j) ts.append(sv('tspan', { 'font-family': 'Segoe UI Symbol, Arial, sans-serif', 'font-size': 17 }, '←')); ts.append(seg); });
+        txt.append(ts);
+      });
+      svg.append(txt);
+    }
+    return svg;
+  }
+  function block(b) {
+    if (b.p != null) return el('p', { text: b.p });
+    if (b.pre != null) { // the ← glyph is tiny in Consolas, so draw it in a symbol font
+      const pre = el('pre');
+      b.pre.split('←').forEach((seg, j) => { if (j) pre.append(el('span', { class: 'arw', text: '←' })); pre.append(seg); });
+      return pre;
+    }
+    if (b.ul) return el('ul', {}, ...b.ul.map((t) => el('li', { text: t })));
+    if (b.fig) return flow(b.fig);
+    if (b.table) {
+      return el('table', {}, el('thead', {}, el('tr', {}, ...b.table.head.map((h) => el('th', { text: h })))),
+        el('tbody', {}, ...b.table.rows.map((r) => el('tr', {}, ...r.map((c, i) => el(i ? 'td' : 'th', { text: c }))))));
+    }
+    return null;
+  }
+
+  // ---------- start ----------
+  function initStart() {
+    $('#nq').textContent = String(Q.length);
+    $('#tm').textContent = String(totalMarks);
+    $('#mins').textContent = String(D.minutes);
+    const tb = $('#plan tbody');
+    for (const s of D.sections) {
+      const qs = Q.filter((q) => q.sec === s.id);
+      const m = qs.reduce((n, q) => n + q.marks, 0);
+      tb.append(el('tr', {}, el('td', { text: s.title }), el('td', { text: String(qs.length) }), el('td', { text: String(m) })));
+    }
+    $('#go').addEventListener('click', () => {
+      const name = $('#name').value.trim().replace(/\s+/g, ' ');
+      const cls = $('#cls').value.trim().replace(/\s+/g, ' ');
+      if (name.length < 2 || name.length > 60) { $('#serr').textContent = T.errName; return; }
+      if (cls.length > 30) { $('#serr').textContent = T.errCls; return; }
+      const now = Date.now();
+      const seed = hasCrypto ? Array.from(crypto.getRandomValues(new Uint32Array(2)), (x) => x.toString(16)).join('') : String(now);
+      S = { name, cls, seed, start: now, end: now + D.minutes * 60000, answers: {}, submitted: false };
+      save();
+      startExam();
+    });
+  }
+
+  // ---------- exam ----------
+  function partInput(q, p, no) {
+    const box = el('div', { class: 'part' });
+    if (p.type !== 'mcq' && (p.label || p.prompt)) {
+      box.append(el('p', { class: 'pp' }, p.label ? el('b', { text: p.label + ' ' }) : null, document.createTextNode(p.prompt || ''),
+        q.parts.length > 1 ? el('span', { class: 'pm', text: ' [' + p.marks + ']' }) : null));
+    }
+    if (p.type === 'mcq') {
+      const order = p.opts.map((_, i) => i);
+      const r = rng(S.seed + '|' + p.id);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      order.forEach((oi, k) => {
+        const inp = el('input', { type: 'radio', name: 'r-' + p.id, value: String(oi) });
+        if (S.answers[p.id] === oi) inp.checked = true;
+        inp.addEventListener('change', () => { S.answers[p.id] = oi; save(); refresh(); });
+        box.append(el('label', { class: 'opt' }, inp, el('span', { text: 'ABCD'[k] + '. ' + p.opts[oi] })));
+      });
+    } else if (p.type === 'text') {
+      const ta = el('textarea', { 'aria-label': T.ariaAnswer + ' ' + no + (p.label ? ' ' + p.label : ''), maxlength: String(MAX_TEXT), rows: String(p.rows || 4), spellcheck: 'false', placeholder: p.code ? T.phCode : T.phText });
+      if (p.code) ta.className = 'code';
+      ta.value = typeof S.answers[p.id] === 'string' ? S.answers[p.id] : '';
+      ta.addEventListener('input', () => { S.answers[p.id] = ta.value.slice(0, MAX_TEXT); save(); refresh(); });
+      if (p.code) ta.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Tab' || ev.shiftKey) return;
+        ev.preventDefault();
+        const a = ta.selectionStart, b = ta.selectionEnd;
+        ta.value = ta.value.slice(0, a) + '   ' + ta.value.slice(b);
+        ta.selectionStart = ta.selectionEnd = a + 3;
+        ta.dispatchEvent(new Event('input'));
+      });
+      box.append(ta);
+    } else if (p.type === 'grid') {
+      const prev = Array.isArray(S.answers[p.id]) ? S.answers[p.id] : [];
+      const vals = [];
+      let k = 0;
+      const tbody = el('tbody');
+      p.rows.forEach((row, ri) => {
+        const tr = el('tr');
+        row.forEach((cell, ci) => {
+          if (cell != null) { tr.append(el('td', { class: 'fx', text: cell })); return; }
+          const idx = k++;
+          vals[idx] = typeof prev[idx] === 'string' ? prev[idx] : '';
+          const inp = el('input', { type: 'text', maxlength: String(MAX_CELL), autocomplete: 'off', spellcheck: 'false', 'aria-label': fill(T.ariaCell, { no, col: p.cols[ci], row: ri + 1 }) });
+          inp.value = vals[idx];
+          inp.addEventListener('input', () => { vals[idx] = inp.value.slice(0, MAX_CELL); S.answers[p.id] = vals.slice(); save(); refresh(); });
+          tr.append(el('td', {}, inp));
+        });
+        tbody.append(tr);
+      });
+      const ths = p.cols.map((c, i) => { const th = el('th', { text: c }); if (p.colw && p.colw[i]) th.style.width = p.colw[i]; return th; });
+      box.append(el('div', { class: 'tw' }, el('table', { class: 'ans' }, el('thead', {}, el('tr', {}, ...ths)), tbody)));
+    }
+    return box;
+  }
+  function buildExam() {
+    const root = $('#questions');
+    root.textContent = '';
+    const pal = $('#pal');
+    pal.textContent = '';
+    let sec = null;
+    for (const q of Q) {
+      const no = qNo.get(q.id);
+      if (q.sec !== sec) {
+        sec = q.sec;
+        const s = D.sections.find((x) => x.id === sec);
+        root.append(el('h2', { text: s.title }));
+        if (s.note) root.append(el('p', { class: 'secnote', text: s.note }));
+      }
+      const card = el('div', { class: 'q', id: 'q-' + q.id });
+      card.append(el('div', { class: 'qh' }, el('span', { class: 'no', text: T.question + ' ' + no }),
+        el('span', { class: 'lv lv' + q.level, text: T.levels[q.level] }),
+        el('span', { class: 'tag', text: q.topic + ' · ' + marksTxt(q.marks) })));
+      const body = el('div', { class: 'body' });
+      for (const b of q.stem) { const n = block(b); if (n) body.append(n); }
+      card.append(body);
+      for (const p of q.parts) card.append(partInput(q, p, no));
+      root.append(card);
+      const b = el('button', { type: 'button', 'data-q': q.id, 'aria-label': T.goTo + ' ' + no, text: q.id });
+      b.addEventListener('click', () => document.getElementById('q-' + q.id).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      pal.append(b);
+    }
+  }
+  function isDone(p) {
+    const a = S.answers[p.id];
+    if (p.type === 'mcq') return typeof a === 'number';
+    if (p.type === 'grid') return Array.isArray(a) && a.some((v) => typeof v === 'string' && v.trim() !== '');
+    return typeof a === 'string' && a.trim().length > 0;
+  }
+  const qDone = (q) => q.parts.every(isDone);
+  function refresh() {
+    let n = 0;
+    for (const b of document.querySelectorAll('#pal button')) {
+      const q = Q.find((x) => x.id === b.getAttribute('data-q'));
+      const d = qDone(q); b.classList.toggle('done', d); if (d) n++;
+    }
+    $('#prog').textContent = fill(T.answered, { n, total: Q.length });
+  }
+  function startExam() {
+    $('#who').textContent = S.name + (S.cls ? ' · ' + S.cls : '');
+    buildExam(); refresh(); show('exam');
+    const t = $('#timer');
+    const upd = () => {
+      const left = S.end - Date.now();
+      t.textContent = fmt(left);
+      t.classList.toggle('low', left <= 5 * 60000);
+      if (left <= 0) { clearInterval(tick); submit(true); }
+    };
+    upd(); tick = setInterval(upd, 1000);
+  }
+
+  // ---------- submit / result ----------
+  async function submit(auto) {
+    if (submitting || S.submitted) return;
+    if (!auto) {
+      const left = Q.filter((q) => !qDone(q)).length;
+      if (!confirm(left ? fill(T.confirmLeft, { n: left }) : T.confirmSubmit)) return;
+    }
+    submitting = true;
+    clearInterval(tick);
+    S.submitted = true;
+    S.submittedAt = Math.min(Date.now(), S.end);
+    let score = 0; const graded = hasCrypto; const marks = {};
+    if (hasCrypto) {
+      for (const p of mcqs) {
+        const a = S.answers[p.id];
+        if (typeof a !== 'number') { marks[p.id] = 'blank'; continue; }
+        const ok = Number.isInteger(a) && p.opts[a] !== undefined && (await sha256(D.salt + '|' + p.id + '|' + p.opts[a])) === p.h;
+        marks[p.id] = ok ? 'ok' : 'no'; if (ok) score++;
+      }
+    }
+    S.result = { score, total: mcqMarks, graded, marks };
+    save();
+    submitting = false;
+    showResult();
+  }
+  function gridText(p, a) {
+    const vals = Array.isArray(a) ? a : [];
+    const out = ['   | ' + p.cols.join(' | ')];
+    let k = 0;
+    for (const row of p.rows) {
+      const cells = row.map((c) => (c != null ? c : String(vals[k++] || '').trim()));
+      if (row.every((c) => c == null) && cells.every((c) => c === '')) continue; // skip empty trace-table rows
+      out.push('   | ' + cells.join(' | '));
+    }
+    return out.join('\n');
+  }
+  function exportText() {
+    const r = S.result; const L = [];
+    const tt = fmt(S.submittedAt - S.start) + ' / ' + D.minutes + ':00';
+    L.push(T.exportTitle + ' [build ' + D.build + ']');
+    L.push(T.name + ': ' + S.name); L.push(T.cls + ': ' + (S.cls || T.notGiven));
+    L.push(T.timeTaken + ': ' + tt);
+    L.push(T.secA + ': ' + (r.graded ? r.score + '/' + r.total : T.notAuto));
+    L.push(fill(T.secRest, { m: totalMarks - mcqMarks }));
+    L.push('');
+    for (const q of Q) {
+      const no = qNo.get(q.id);
+      L.push('Q' + no + ' [' + q.id + ' · ' + q.topic + ' · ' + T.levels[q.level] + ' · ' + marksTxt(q.marks) + '] ' + q.title);
+      for (const p of q.parts) {
+        const a = S.answers[p.id];
+        if (p.type === 'mcq') {
+          L.push('   ' + T.answer + ': ' + (typeof a === 'number' ? p.opts[a] : T.blank) + (r.graded ? '  -> ' + T.res[r.marks[p.id]] : ''));
+          continue;
+        }
+        if (p.label || q.parts.length > 1) L.push(' ' + (p.label || '') + ' [' + p.marks + ']');
+        if (p.type === 'grid') L.push(isDone(p) ? gridText(p, a) : '   ' + T.blank);
+        else L.push(isDone(p) ? a.replace(/\r\n?/g, '\n').split('\n').map((x) => '   ' + x).join('\n') : '   ' + T.blank);
+      }
+      L.push('');
+    }
+    return L.join('\n');
+  }
+  function showResult() {
+    const r = S.result; const box = $('#res'); box.textContent = '';
+    $('#rname').textContent = S.name + (S.cls ? ' · ' + S.cls : '');
+    $('#rscore').textContent = r.graded ? r.score + '/' + r.total : '—';
+    $('#rtime').textContent = T.timeTaken + ': ' + fmt(S.submittedAt - S.start) + ' / ' + D.minutes + ':00';
+    $('#rnote').textContent = r.graded ? '' : T.noCrypto;
+    if (r.graded) {
+      for (const p of mcqs) {
+        const m = r.marks[p.id];
+        box.append(el('span', { class: m, text: p.id + (m === 'ok' ? ' ✓' : m === 'no' ? ' ✗' : ' –') }));
+      }
+    }
+    const wr = Q.filter((q) => q.sec !== 'A');
+    $('#rwr').textContent = fill(T.written, { d: wr.filter(qDone).length, n: wr.length, m: totalMarks - mcqMarks });
+    show('result');
+  }
+  function download() {
+    const safe = S.name.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').replace(/[^\p{L}\p{N}]+/gu, '_').slice(0, 40) || 'student';
+    const blob = new Blob([exportText()], { type: 'text/plain;charset=utf-8' });
+    const a = el('a', { href: URL.createObjectURL(blob), download: (D.fileTag || 'u3-test90') + '-' + D.lang + '_' + safe + '.txt' });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(exportText()); $('#toast').textContent = T.copied; }
+    catch { $('#toast').textContent = T.copyFail; }
+  }
+
+  // ---------- wiring ----------
+  initStart();
+  for (const id of ['#submit', '#submit2']) $(id).addEventListener('click', () => submit(false));
+  $('#dl').addEventListener('click', download);
+  $('#cp').addEventListener('click', copy);
+  $('#again').addEventListener('click', () => {
+    if (!confirm(T.confirmRestart)) return;
+    try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+    S = null; location.reload();
+  });
+  window.addEventListener('beforeunload', (e) => { if (S && !S.submitted && !$('#exam').classList.contains('hidden')) { e.preventDefault(); e.returnValue = ''; } });
+
+  if (S && S.submitted && S.result) showResult();
+  else if (S && !S.submitted) startExam(); // if time already ran out, the first tick auto-submits
+  else show('start');
+})();
+</script>
+</body></html>
